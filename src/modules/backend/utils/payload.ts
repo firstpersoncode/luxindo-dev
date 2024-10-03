@@ -11,7 +11,7 @@ export const payload = {
     );
 
     const { data } = await axios.get(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/${collection}${search}`
+      `${process.env.NEXT_PUBLIC_BACKEND_APP_URL}/api/${collection}${search}`
     );
     return data;
   },
@@ -24,7 +24,7 @@ export const payload = {
     );
 
     const { data } = await axios.get(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/globals/${slug}${search}`
+      `${process.env.NEXT_PUBLIC_BACKEND_APP_URL}/api/globals/${slug}${search}`
     );
     return data;
   },

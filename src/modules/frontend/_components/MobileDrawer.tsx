@@ -5,61 +5,71 @@ import {
   VStack,
   Flex,
   Box,
-} from '@chakra-ui/react'
-import { HamburgerIcon } from '@chakra-ui/icons'
-import { useEffect, useMemo, useRef } from 'react'
-import { useContextProvider } from '@/modules/frontend/globals/providers'
-import NavItem from './NavItem'
-import LanguageSelector from './LanguageSelector'
-import CurrencySelector from './CurrencySelector'
-import Modal from './Modal'
+} from '@chakra-ui/react';
+import { HamburgerIcon } from '@chakra-ui/icons';
+import { useEffect, useMemo, useRef } from 'react';
+import { useContextProvider } from '@/modules/frontend/globals/providers';
+import NavItem from './NavItem';
+import LanguageSelector from './LanguageSelector';
+
+import dynamic from 'next/dynamic';
+
+const Modal = dynamic(() => import('./Modal'), { ssr: false });
+
+const CurrencySelector = dynamic(() => import('./CurrencySelector'), {
+  ssr: false,
+});
 
 export default function MobileDrawer() {
-  const { isOpen, onOpen, onClose } = useDisclosure()
-  const btnRef = useRef(null)
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const btnRef = useRef(null);
 
-  const { data, isRouteChanging } = useContextProvider()
-  const header = useMemo(() => data?.header, [data?.header])
+  const { data, isRouteChanging } = useContextProvider();
+  const header = useMemo(() => data?.header, [data?.header]);
 
   useEffect(() => {
     if (isRouteChanging) {
-      onClose()
+      onClose();
     }
-  }, [isRouteChanging])
+  }, [isRouteChanging]);
 
   return (
     <>
       <Button
         ref={btnRef}
         display={{ base: 'flex', md: 'flex', lg: 'none' }}
-        alignItems="center"
-        gap="8px"
+        alignItems='center'
+        gap='8px'
         minW={0}
-        variant="link"
-        color="white"
+        variant='link'
+        color='white'
         onClick={onOpen}
       >
-        <Text fontSize="12px">MENU</Text>
+        <Text fontSize='12px'>MENU</Text>
         <HamburgerIcon width={'20px'} height={'20px'} />
       </Button>
 
-      <Modal isOpen={isOpen} onClose={onClose} size="full">
+      <Modal isOpen={isOpen} onClose={onClose} size='full'>
         <VStack
-          minH="100vh"
+          minH='100vh'
           pt='200px'
-          pb="64px"
+          pb='64px'
           px={{ base: '18px', md: '64px' }}
-          justifyContent="space-between"
-          alignItems="flex-start"
+          justifyContent='space-between'
+          alignItems='flex-start'
         >
-          <VStack alignItems="flex-start" gap={{base: "18px", md: "32px"}} color="white">
+          <VStack
+            alignItems='flex-start'
+            gap={{ base: '18px', md: '32px' }}
+            color='white'
+          >
             {header?.navigations?.map((item: any, index: number) => (
               <NavItem key={index} {...item} />
             ))}
           </VStack>
-          <Flex alignItems="center" color="white">
+          <Flex alignItems='center' color='white'>
             <LanguageSelector />
-            <Box mx="8px">•</Box>
+            <Box mx='8px'>•</Box>
             <CurrencySelector />
           </Flex>
         </VStack>
@@ -87,5 +97,5 @@ export default function MobileDrawer() {
         </DrawerContent>
       </Drawer> */}
     </>
-  )
+  );
 }
