@@ -1,0 +1,57 @@
+import { Box, Button, Container, Text } from '@chakra-ui/react'
+import Link from 'next/link'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import PropertyCard from '@/modules/frontend/_components/Card'
+import Image from '@/modules/frontend/_components/Image'
+
+const List: React.FC<any> = ({ title, cta, cta_page_slug, properties }) => {
+  const { locale } = useContextProvider()
+
+  return (
+    <Box py="48px" bg="brand.surface">
+      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
+        <Text
+          className="aerotis"
+          py={{ base: '32px', lg: '48px' }}
+          textAlign="right"
+          fontSize={{ base: '36px', md: '48px', lg: '64px' }}
+        >
+          {title}
+        </Text>
+        <Box
+          display="grid"
+          gridAutoRows={{ base: '0fr', lg: '1fr' }}
+          gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
+          gap="18px"
+        >
+          {properties.map((property: any, index: number) => (
+            <Box key={index} sx={{ '& .link': { display: 'grid', height: '100%' } }}>
+              <Link className="link" href={`/${property.slug}`} locale={locale}>
+                <PropertyCard key={index} {...property} />
+              </Link>
+            </Box>
+          ))}
+        </Box>
+        <Box textAlign="center">
+          <Link href={cta_page_slug}>
+            <Button
+              my="32px"
+              py="25px"
+              borderRadius={0}
+              textTransform="uppercase"
+              className="cormorant"
+              fontSize="24px"
+              bg="brand.primary"
+              color="white"
+              rightIcon={<Image src="/icons/arrow_forward.png" width={25} height={25} />}
+            >
+              {cta}
+            </Button>
+          </Link>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
+
+export default List

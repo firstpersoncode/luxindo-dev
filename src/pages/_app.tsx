@@ -1,6 +1,7 @@
-import "@/styles/globals.css";
-import type { AppProps } from "next/app";
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
+import '@/modules/frontend/globals/styles.css'
 
-export default function App({ Component, pageProps }: AppProps) {
-  return <Component {...pageProps} />;
-}
+import { Frontend_App } from '@/modules/frontend'
+
+export default Frontend_App
