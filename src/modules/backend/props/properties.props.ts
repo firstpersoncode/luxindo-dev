@@ -111,7 +111,9 @@ function getBlocks(resp: any, data: any) {
 
   blocks.push({
     blockType: 'Related',
-    properties: data.related_properties,
+    properties: data.related_properties.slice(0, 2),
+    area_1: data.area_1,
+    area_2: data.area_2,
   });
 
   blocks.push({

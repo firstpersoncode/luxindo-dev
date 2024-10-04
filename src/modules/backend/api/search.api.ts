@@ -80,6 +80,10 @@ export const search = async (req: NextRequest) => {
     })
   }
 
+  if (query.agent_id) {
+    where.and.push({ "agent.id": { equals: Number(query.agent_id) } })
+  }
+
   const properties = await payload.find({
     collection: 'properties',
     sort: query.sort || 'price',

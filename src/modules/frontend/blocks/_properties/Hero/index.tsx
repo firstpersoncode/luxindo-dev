@@ -41,6 +41,7 @@ const Hero: React.FC<HeroProps> = ({
 
     return Number(price);
   }, [price, currency, _currency, exchangeRateIDR_USD, exchangeRateUSD_IDR]);
+
   return (
     <Flex
       width='100%'
@@ -93,9 +94,9 @@ const Hero: React.FC<HeroProps> = ({
                     Converted using {currency} conversion rate at{' '}
                     <strong>
                       {(currency === 'IDR'
-                        ? exchangeRateIDR_USD
-                        : exchangeRateUSD_IDR
-                      ).toLocaleString()}
+                        ? exchangeRateUSD_IDR
+                        : exchangeRateIDR_USD
+                      )}
                     </strong>
                   </Text>
                 )}

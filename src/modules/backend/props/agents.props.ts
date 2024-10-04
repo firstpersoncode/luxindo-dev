@@ -56,7 +56,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     };
   }
 
-  getBlocks(resp, data);
+  await getBlocks(resp, data);
 
   for (const getBlockProps of BLOCKS_HANDLERS) {
     await getBlockProps(resp, ctx, data, payload);
@@ -69,18 +69,34 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
   return resp;
 };
 
-function getBlocks(resp: any, data: any) {
+async function getBlocks(resp: any, data: any) {
   const blocks: any[] = [];
-  // blocks.push({
-  //   blockType: 'Hero',
-  //   title: data.title,
-  //   type: data.type,
-  //   price: data.price,
-  //   currency: data.currency,
-  //   exchangeRateIDR_USD: resp.props.appContext.exchangeRateIDR_USD,
-  //   exchangeRateUSD_IDR: resp.props.appContext.exchangeRateUSD_IDR,
-  //   images: data.images,
-  // });
+  blocks.push({
+    blockType: 'HeroAgent',
+    name: data.name,
+    title: data.title,
+    image: data.image,
+  });
+
+  blocks.push({
+    blockType: 'ContactAgent',
+    image: data.image,
+  });
+
+  const properties = await payload.find({
+    collection: 'properties',
+    where: { 'agent.id': { equals: data.id } },
+    page: 1,
+    limit: 10,
+    locale: 'en',
+    fallbackLocale: 'en',
+  })
+
+  blocks.push({
+    blockType: 'ListProperties',
+    agent_id: data.id,
+    properties: properties.docs,
+  });
 
   // blocks.push({
   //   blockType: 'Info',

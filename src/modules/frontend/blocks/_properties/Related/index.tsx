@@ -1,56 +1,70 @@
-import React from 'react';
-import { Box, Flex, Text, VStack, Button, Image } from '@chakra-ui/react';
+import { Box, Button, Container, Text } from '@chakra-ui/react';
+import Link from 'next/link';
+import { useContextProvider } from '@/modules/frontend/globals/providers';
 import PropertyCard from '@/modules/frontend/_components/Card';
+import Image from '@/modules/frontend/_components/Image';
 
-interface Property {
-  id: string;
-  image: string;
-  title: string;
-  type: string;
-  price: number;
-  landSize: number;
-  buildingSize: number;
-  bedrooms: number;
-  bathrooms: number;
-}
+const List: React.FC<any> = ({ area_1, area_2, properties }) => {
+  const { locale, getLocale } = useContextProvider();
 
-interface RelatedListProps {
-  properties: Property[];
-}
-
-const RelatedList: React.FC<RelatedListProps> = ({ properties }) => {
   return (
-    <Box bg="#F9F7F5" py="128px">
-      <VStack spacing="80px" align="stretch">
+    <Box py='48px' bg='brand.surface'>
+      <Container px={{ base: '24px', md: '48px' }} maxW='container.xl'>
         <Text
-          fontSize="64px"
-          fontWeight="400"
-          textAlign="right"
-          color="#333333"
+          className='aerotis'
+          py={{ base: '32px', lg: '48px' }}
+          textAlign='right'
+          fontSize={{ base: '36px', md: '48px', lg: '64px' }}
         >
           You Might Like
         </Text>
-        <Flex flexWrap="wrap" justifyContent="space-between" gap="24px">
-          {properties.map((property) => (
-            <PropertyCard key={property.id} {...property} />
-          ))}
-        </Flex>
-        <Button
-          alignSelf="center"
-          bg="#C1A283"
-          color="#FFFFFF"
-          fontSize="24px"
-          fontWeight="600"
-          px="16px"
-          py="8px"
-          borderRadius="0"
-          rightIcon={<Image src="https://cdn.builder.io/api/v1/image/assets/TEMP/05e5816b80b9af901e8cb5cbaba966f7a900a74025a8a68a24913990c608a8f0?placeholderIfAbsent=true&apiKey=a9b95505e95b4a99931826297eec4185" alt="" boxSize="24px" />}
+        <Box
+          display='grid'
+          gridAutoRows={{ base: '0fr', lg: '1fr' }}
+          gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
+          gap='18px'
         >
-          VIEW MORE
-        </Button>
-      </VStack>
+          {properties.map((property: any, index: number) => (
+            <Box
+              key={index}
+              sx={{ '& .link': { display: 'grid', height: '100%' } }}
+            >
+              <Link className='link' href={`/${property.slug}`} locale={locale}>
+                <PropertyCard key={index} {...property} />
+              </Link>
+            </Box>
+          ))}
+        </Box>
+        <Box textAlign='center'>
+          <Link
+            href={{
+              pathname: '/properties',
+              query: {
+                ...(area_1 ? { area_1 } : {}),
+                ...(area_2 ? { area_2 } : {}),
+              },
+            }}
+          >
+            <Button
+              my='32px'
+              py='25px'
+              borderRadius={0}
+              textTransform='uppercase'
+              className='cormorant'
+              fontSize='24px'
+              bg='brand.primary'
+              color='white'
+              rightIcon={
+                <Image src='/icons/arrow_forward.png' width={25} height={25} />
+              }
+            >
+              {getLocale('View More')}
+            </Button>
+          </Link>
+        </Box>
+      </Container>
     </Box>
   );
 };
 
-export default RelatedList;
+export default List;

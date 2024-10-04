@@ -19,4 +19,9 @@ export const BLOCKS: { [x: string]: any } = {
   Related: dynamic(() => import('./_properties/Related')),
   Map: dynamic(() => import('./_properties/Map')),
   Contact: dynamic(() => import('./_properties/Contact')),
+
+  // Agents
+  HeroAgent: dynamic(() => import('./_agents/HeroAgent')),
+  ContactAgent: dynamic(() => import('./_agents/ContactAgent')),
+  ListProperties: dynamic(() => import('./_agents/ListProperties')),
 }

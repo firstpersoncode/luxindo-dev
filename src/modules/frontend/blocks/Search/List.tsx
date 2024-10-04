@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
-import { Box, CircularProgress, Text, VStack } from '@chakra-ui/react'
+import { Box, CircularProgress, Progress, Text, VStack } from '@chakra-ui/react'
 import { useContextProvider } from './providers'
 import Link from 'next/link'
 import PropertyCard from '@/modules/frontend/_components/Card'
 
 const PropertyList: React.FC = () => {
-  const { docs, locale, isLoading, handleNextPage, getLocale } = useContextProvider()
+  const { docs, locale, isLoading, isFirstLoad, handleNextPage, getLocale } = useContextProvider()
 
   useEffect(() => {
     const nextPage = document.getElementById('NextPage')
@@ -28,16 +28,17 @@ const PropertyList: React.FC = () => {
   }, [isLoading, handleNextPage])
 
   return (
-    <>
+    <Box my="32px">
+      {isLoading && <Progress size="xs" isIndeterminate colorScheme='primary' />}
       <Box
         display="grid"
         gridAutoRows={{ base: '0fr', lg: '1fr' }}
         gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
         gap="18px"
-        // opacity={isLoading ? 0.3 : 1}
-        // transition="all 0.3s ease-in-out"
-        // filter={isLoading ? 'blur(2px)' : 'none'}
-        my="32px"
+        opacity={isLoading && isFirstLoad ? 0.3 : 1}
+        transition="all 0.3s ease-in-out"
+        filter={isLoading && isFirstLoad ? 'blur(2px)' : 'none'}
+        pointerEvents={isFirstLoad ? 'none' : 'auto'}
       >
         {docs.map((property: any, index: number) => (
           <Box key={index} sx={{ '& .link': { display: 'grid', height: '100%' } }}>
@@ -56,7 +57,7 @@ const PropertyList: React.FC = () => {
           </Text>
         )}
       </VStack>
-    </>
+    </Box>
   )
 }
 

@@ -9,6 +9,7 @@ import debounce from 'lodash.debounce'
 export interface IContext {
   isReady?: boolean
   isLoading?: boolean
+  isFirstLoad?: boolean
   title: string
   subtitle?: string
   totalDocs: number
@@ -31,6 +32,7 @@ export interface IContext {
 const context: IContext = {
   isReady: false,
   isLoading: true,
+  isFirstLoad: true,
   totalDocs: 0,
   docs: [],
   image: null,
@@ -45,6 +47,7 @@ const context: IContext = {
     price_start: MIN_PRICE,
     price_end: MAX_PRICE,
     sort: 'price',
+    agent_id: null
   },
   locale: 'en',
   locales: {},
@@ -65,6 +68,7 @@ const useController = (_context: IContext) => {
   const { replace, asPath } = useRouter()
   const [isReady, setIsReady] = useState(_context.isReady)
   const [isLoading, setIsLoading] = useState(_context.isLoading)
+  const [isFirstLoad, setIsFirstLoad] = useState(_context.isFirstLoad)
   const [docs, setDocs] = useState(_context.docs)
   const [totalDocs, setTotalDocs] = useState(_context.totalDocs)
   const [filter, _setFilter] = useState(_context.filter)
@@ -87,6 +91,7 @@ const useController = (_context: IContext) => {
       price_start: searchParams.get('price_start'),
       price_end: searchParams.get('price_end'),
       sort: searchParams.get('sort'),
+      agent_id: searchParams.get('agent_id'),
     }
 
     Object.keys(_filter).forEach((key) => {
@@ -121,6 +126,7 @@ const useController = (_context: IContext) => {
         }
         setTimeout(() => {
           setIsLoading(false)
+          setIsFirstLoad(false)
         }, 1000)
       }, 500),
     [
@@ -210,6 +216,7 @@ const useController = (_context: IContext) => {
     ..._context,
     isReady,
     isLoading,
+    isFirstLoad,
     docs,
     totalDocs,
     filter,

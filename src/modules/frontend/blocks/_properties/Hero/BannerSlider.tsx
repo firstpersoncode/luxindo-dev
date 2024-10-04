@@ -1,5 +1,4 @@
 import { Box } from '@chakra-ui/react';
-import { useContextProvider } from './providers';
 import Image from '@/modules/frontend/_components/Image';
 import Slider from 'react-slick';
 
