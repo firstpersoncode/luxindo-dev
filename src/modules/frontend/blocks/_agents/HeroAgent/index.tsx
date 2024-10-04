@@ -12,7 +12,7 @@ interface HeroAgentProps {
 const HeroAgent: React.FC<HeroAgentProps> = ({ image, title, name }) => {
   const { locale, getLocale } = useContextProvider();
   return (
-    <Box position='relative' minHeight='900px' width='100%'>
+    <Box position='relative' h='65vh' width='100%'>
       {image?.url && (
         <Image
           src={image.url}

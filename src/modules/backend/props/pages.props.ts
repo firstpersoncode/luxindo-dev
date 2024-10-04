@@ -19,10 +19,15 @@ export const getPaths = async () => {
   return data.docs
     .filter((d) => d.slug !== 'index')
     .map((d: any) => {
-      return locales.map((locale) => ({
+      // return locales.map((locale) => ({
+      //   params: { slugs: d.slug.split('/') },
+      //   locale,
+      // }))
+
+      return {
         params: { slugs: d.slug.split('/') },
-        locale,
-      }))
+        locale: 'en',
+      }
     })
     .flat()
 }

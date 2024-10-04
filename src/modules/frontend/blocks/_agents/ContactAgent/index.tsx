@@ -8,8 +8,8 @@ import {
   Input,
   Textarea,
   Button,
-  Image,
 } from '@chakra-ui/react';
+import Image from '@/modules/frontend/_components/Image';
 
 interface ContactAgentProps {
   image: any;
@@ -23,7 +23,7 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ image }) => {
           <Text fontSize='30px' fontWeight='500' color='#333'>
             CONTACT AGENT
           </Text>
-          <VStack as='form' spacing={8}>
+          <VStack as='form' alignItems="flex-start" spacing={8}>
             <InputField label='YOUR NAME' placeholder='e.g. John Thomas' />
             <Flex gap={6}>
               <InputField
@@ -59,9 +59,9 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ image }) => {
             <Image
               src={image.url}
               alt={image.alt || ''}
-              objectFit='contain'
-              w='100%'
-              h='auto'
+
+              width={240}
+              height={240}
             />
           </Box>
         )}

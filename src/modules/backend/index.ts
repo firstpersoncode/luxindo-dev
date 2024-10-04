@@ -62,3 +62,17 @@ export const Backend_getStaticProps = async (ctx: GetStaticPropsContext) => {
   const handler = GET_PROPS[collectionName];
   return handler(res, ctx);
 };
+
+export const Backend_404_getStaticProps = async (
+  ctx: GetStaticPropsContext
+) => {
+  const res = await appProps(ctx);
+  return res;
+};
+
+export const Backend_500_getStaticProps = async (
+  ctx: GetStaticPropsContext
+) => {
+  const res = await appProps(ctx);
+  return res;
+};

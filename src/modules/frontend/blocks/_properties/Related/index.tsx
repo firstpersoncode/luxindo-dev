@@ -4,7 +4,7 @@ import { useContextProvider } from '@/modules/frontend/globals/providers';
 import PropertyCard from '@/modules/frontend/_components/Card';
 import Image from '@/modules/frontend/_components/Image';
 
-const List: React.FC<any> = ({ area_1, area_2, properties }) => {
+const List: React.FC<any> = ({ type, ownership, area_1, area_2, properties }) => {
   const { locale, getLocale } = useContextProvider();
 
   return (
@@ -40,6 +40,8 @@ const List: React.FC<any> = ({ area_1, area_2, properties }) => {
             href={{
               pathname: '/properties',
               query: {
+                ...(type ? { type } : {}),
+                ...(ownership ? { ownership } : {}),
                 ...(area_1 ? { area_1 } : {}),
                 ...(area_2 ? { area_2 } : {}),
               },

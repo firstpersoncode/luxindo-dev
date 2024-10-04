@@ -3,6 +3,7 @@ import { useRouter } from 'next/router'
 import Views from './views'
 import AppLayout from './globals'
 import NotFoundPage from './views/404'
+import InternalErrorPage from './views/500'
 
 export const Frontend_App = ({ Component, pageProps }: AppProps) => {
   const { asPath, locale } = useRouter()
@@ -19,4 +20,8 @@ export const Frontend_View = (props: any) => {
 
 export const Frontend_404_View = () => {
   return <NotFoundPage />
+}
+
+export const Frontend_500_View = () => {
+  return <InternalErrorPage />
 }
