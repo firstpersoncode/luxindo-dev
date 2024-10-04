@@ -12,7 +12,7 @@ import {
 } from '@chakra-ui/react';
 
 interface ContactAgentProps {
-  image: string;
+  image: any;
 }
 
 const ContactAgent: React.FC<ContactAgentProps> = ({ image }) => {
