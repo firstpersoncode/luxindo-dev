@@ -157,9 +157,6 @@ const useController = (_context: IContext) => {
   }, [createFetchList, isAutoSearch])
 
   useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false)
-    }, 1000)
     setIsReady(true)
   }, [])
 
