@@ -56,7 +56,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     };
   }
 
-  mapBlocks(resp, data);
+  getBlocks(resp, data);
 
   for (const getBlockProps of BLOCKS_HANDLERS) {
     await getBlockProps(resp, ctx, data, payload);
@@ -69,7 +69,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
   return resp;
 };
 
-function mapBlocks(resp: any, data: any) {
+function getBlocks(resp: any, data: any) {
   const blocks: any[] = [];
   // blocks.push({
   //   blockType: 'Hero',

@@ -56,7 +56,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     };
   }
 
-  mapBlocks(resp, data);
+  getBlocks(resp, data);
 
   for (const getBlockProps of BLOCKS_HANDLERS) {
     await getBlockProps(resp, ctx, data, payload);
@@ -69,9 +69,9 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
   return resp;
 };
 
-function mapBlocks(resp: any, data: any) {
-  const sections = [];
-  sections.push({
+function getBlocks(resp: any, data: any) {
+  const blocks = [];
+  blocks.push({
     blockType: 'Hero',
     title: data.title,
     type: data.type,
@@ -82,7 +82,7 @@ function mapBlocks(resp: any, data: any) {
     images: data.images,
   });
 
-  sections.push({
+  blocks.push({
     blockType: 'Info',
     amenities: data.amenities,
     spaces: data.spaces,
@@ -99,7 +99,7 @@ function mapBlocks(resp: any, data: any) {
     descriptions: data.descriptions,
   });
 
-  sections.push({
+  blocks.push({
     blockType: 'Gallery',
     images: data.images?.filter((image: any) => !!image.file?.url) || [],
     video: data.video,
@@ -109,12 +109,12 @@ function mapBlocks(resp: any, data: any) {
       )?.navigations || [],
   });
 
-  sections.push({
+  blocks.push({
     blockType: 'Related',
     properties: data.related_properties,
   });
 
-  sections.push({
+  blocks.push({
     blockType: 'Map',
     lat: data.lat,
     lng: data.lng,
@@ -127,7 +127,7 @@ function mapBlocks(resp: any, data: any) {
       ?.navigations.find((nav: any) => nav.title?.toLowerCase() === 'contact')
       ?.value || '';
 
-  sections.push({
+  blocks.push({
     blockType: 'Contact',
     agentName: data.agent?.name,
     agentTitle: data.agent?.title,
@@ -142,5 +142,5 @@ function mapBlocks(resp: any, data: any) {
     ],
   });
 
-  data.sections = [...sections, ...(data.sections || [])];
+  data.sections = [...blocks, ...(data.sections || [])];
 }
