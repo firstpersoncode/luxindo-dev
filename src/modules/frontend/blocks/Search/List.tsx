@@ -34,9 +34,9 @@ const PropertyList: React.FC = () => {
         gridAutoRows={{ base: '0fr', lg: '1fr' }}
         gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
         gap="18px"
-        opacity={isLoading ? 0.3 : 1}
-        transition="all 0.3s ease-in-out"
-        filter={isLoading ? 'blur(2px)' : 'none'}
+        // opacity={isLoading ? 0.3 : 1}
+        // transition="all 0.3s ease-in-out"
+        // filter={isLoading ? 'blur(2px)' : 'none'}
         my="32px"
       >
         {docs.map((property: any, index: number) => (

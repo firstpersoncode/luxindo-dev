@@ -21,12 +21,13 @@ const SectionSlider: React.FC<any> = ({ title, items }) => {
               arrows: true,
               dots: false,
               infinite: true,
-              speed: 1000,
+              speed: 5000,
               slidesToShow: 1,
               slidesToScroll: 1,
               nextArrow: <NextArrow />,
               prevArrow: <PrevArrow />,
               autoplay: true,
+              autoplaySpeed: 10000,
               pauseOnHover: true,
             }}
           >

@@ -11,4 +11,12 @@ export const BLOCKS: { [x: string]: any } = {
   SectionShowCase: dynamic(() => import('./SectionShowCase')),
   SectionCTA: dynamic(() => import('./SectionCTA')),
   Margin: dynamic(() => import('./Margin')),
+
+  // Properties
+  Hero: dynamic(() => import('./_properties/Hero')),
+  Info: dynamic(() => import('./_properties/Info')),
+  Gallery: dynamic(() => import('./_properties/Gallery')),
+  Related: dynamic(() => import('./_properties/Related')),
+  Map: dynamic(() => import('./_properties/Map')),
+  Contact: dynamic(() => import('./_properties/Contact')),
 }
