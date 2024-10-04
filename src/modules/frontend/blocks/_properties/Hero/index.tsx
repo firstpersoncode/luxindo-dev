@@ -17,7 +17,6 @@ interface HeroProps {
   type: string;
   price: number;
   currency: string;
-  conversion_rate: string;
   images: any[];
   exchangeRateIDR_USD: number;
   exchangeRateUSD_IDR: number;
@@ -28,12 +27,12 @@ const Hero: React.FC<HeroProps> = ({
   type,
   price,
   currency: _currency,
-  conversion_rate,
   images,
   exchangeRateIDR_USD,
   exchangeRateUSD_IDR,
 }) => {
   const { currency, getLocale } = useContextProvider();
+
   const convertedPrice = useMemo(() => {
     if (_currency === 'IDR' && currency === 'USD')
       return Number(price) * exchangeRateIDR_USD;
@@ -52,17 +51,15 @@ const Hero: React.FC<HeroProps> = ({
       justifyContent='center'
       padding='300px 0'
     >
-        
-
       <BannerSlider images={images} />
 
       <Box
-        position="absolute"
+        position='absolute'
         top={0}
         left={0}
-        width="100%"
-        height="100%"
-        bg="black"
+        width='100%'
+        height='100%'
+        bg='black'
         opacity={0.75}
       />
 
@@ -81,7 +78,7 @@ const Hero: React.FC<HeroProps> = ({
           </Text>
           <Tooltip
             minW='400px'
-            bg="brand.background"
+            bg='brand.background'
             isDisabled={!price || currency === _currency}
             label={
               <Box padding='12px 16px'>
@@ -94,7 +91,12 @@ const Hero: React.FC<HeroProps> = ({
                     <strong>{price.toLocaleString()}</strong>
                     <br />
                     Converted using {currency} conversion rate at{' '}
-                    <strong>{conversion_rate.toLocaleString()}</strong>
+                    <strong>
+                      {(currency === 'IDR'
+                        ? exchangeRateIDR_USD
+                        : exchangeRateUSD_IDR
+                      ).toLocaleString()}
+                    </strong>
                   </Text>
                 )}
               </Box>
@@ -106,14 +108,14 @@ const Hero: React.FC<HeroProps> = ({
               borderRadius={0}
               color='white'
               gap='8px'
-              fontSize="30px"
+              fontSize='30px'
             >
               {!!convertedPrice ? (
-                <Text className="cormorant" fontWeight='semibold'>
+                <Text className='cormorant' fontWeight='semibold'>
                   {currency} {Math.round(convertedPrice).toLocaleString()}
                 </Text>
               ) : (
-                <Text className="cormorant" fontWeight='semibold'>
+                <Text className='cormorant' fontWeight='semibold'>
                   {getLocale('Contact Us for pricing')}
                 </Text>
               )}

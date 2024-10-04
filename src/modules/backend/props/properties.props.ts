@@ -77,10 +77,6 @@ function mapSections(resp: any, data: any) {
     type: data.type,
     price: data.price,
     currency: data.currency,
-    conversion_rate:
-      data.currency === 'IDR'
-        ? resp.props.appContext.exchangeRateIDR_USD
-        : resp.props.appContext.exchangeRateUSD_IDR,
     exchangeRateIDR_USD: resp.props.appContext.exchangeRateIDR_USD,
     exchangeRateUSD_IDR: resp.props.appContext.exchangeRateUSD_IDR,
     images: data.images,
