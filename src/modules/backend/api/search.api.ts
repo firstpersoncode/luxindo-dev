@@ -6,7 +6,8 @@ export const search = async (req: NextRequest) => {
   const { searchParams } = req.nextUrl
   const query = Object.fromEntries(searchParams.entries())
   let where: any = {}
-  where.and = [{ type: { exists: true } }]
+  // where.and = [{ type: { exists: true } }]
+  where.and = []
   if (query.type) {
     const types = query.type.split('|')
     where.and.push({ type: { in: types } })
@@ -65,7 +66,8 @@ export const search = async (req: NextRequest) => {
   }
 
   if (query.price_end) {
-    let priceEndIDR = currency === 'IDR' ? Number(query.price_end) : Number(query.price_end) * usdToIdr
+    let priceEndIDR =
+      currency === 'IDR' ? Number(query.price_end) : Number(query.price_end) * usdToIdr
     let priceEndUSD =
       currency === 'USD' ? Number(query.price_end) : Number(query.price_end) * idrToUsd
     where.and.push({
@@ -81,7 +83,7 @@ export const search = async (req: NextRequest) => {
   }
 
   if (query.agent_id) {
-    where.and.push({ "agent.id": { equals: Number(query.agent_id) } })
+    where.and.push({ 'agent.id': { equals: Number(query.agent_id) } })
   }
 
   const properties = await payload.find({
@@ -89,7 +91,7 @@ export const search = async (req: NextRequest) => {
     sort: query.sort || 'price',
     page: Number(query.page ?? 1),
     limit: 10,
-    where,
+    ...(where.and?.length ? { where } : {}),
     locale: 'en',
     fallbackLocale: 'en',
   })
