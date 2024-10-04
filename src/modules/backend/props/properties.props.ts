@@ -1,7 +1,7 @@
 import { locales } from '@/modules/locales';
 import { GetStaticPropsContext } from 'next';
 
-import { getProps as getSearchBlockProps } from './block.search.props';
+import { getProps as getSearchBlockProps } from './blocks/block.search.props';
 import { payload } from '../utils/payload';
 // import { NextResponse } from 'next/server'
 
@@ -56,7 +56,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     };
   }
 
-  mapSections(resp, data);
+  mapBlocks(resp, data);
 
   for (const getBlockProps of BLOCKS_HANDLERS) {
     await getBlockProps(resp, ctx, data, payload);
@@ -64,12 +64,12 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
 
   resp.props.context = JSON.parse(JSON.stringify({ data }));
   resp.props.collectionName = 'Properties';
-  // resp.props.revalidate = 60
+  resp.props.revalidate = 60;
 
   return resp;
 };
 
-function mapSections(resp: any, data: any) {
+function mapBlocks(resp: any, data: any) {
   const sections = [];
   sections.push({
     blockType: 'Hero',
@@ -131,6 +131,7 @@ function mapSections(resp: any, data: any) {
     blockType: 'Contact',
     agentName: data.agent?.name,
     agentTitle: data.agent?.title,
+    pageUrl: `/${data.agent?.slug || '#'}`,
     image: data.agent?.image,
     agent: data.agent,
     email_addresses: [
@@ -140,8 +141,6 @@ function mapSections(resp: any, data: any) {
       ) || []),
     ],
   });
-
- 
 
   data.sections = [...sections, ...(data.sections || [])];
 }
