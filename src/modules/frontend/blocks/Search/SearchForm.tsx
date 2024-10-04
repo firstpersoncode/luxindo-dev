@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from 'react';
 import {
   Flex,
   Text,
@@ -6,22 +6,29 @@ import {
   Button,
   Box,
   VStack,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
   useBreakpointValue,
   Divider,
-} from '@chakra-ui/react'
-import Image from '@/modules/frontend/_components/Image'
-import { useContextProvider } from './providers'
-import { LOCATIONS, PROPERTY_OWNERSHIP, PROPERTY_TYPES } from '@/modules/options'
-import PriceRange from '@/modules/frontend/_components/PriceRange'
-import CheckBoxSelect from '@/modules/frontend/_components/CheckBoxSelect'
-import CheckBoxTreeSelect from '@/modules/frontend/_components/CheckBoxTreeSelect'
-import dynamic from 'next/dynamic'
-import { ChevronDownIcon } from '@chakra-ui/icons'
-const Modal = dynamic(() => import('@/modules/frontend/_components/Modal'), { ssr: false })
+  useDisclosure,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverBody,
+} from '@chakra-ui/react';
+import Image from '@/modules/frontend/_components/Image';
+import { useContextProvider } from './providers';
+import {
+  LOCATIONS,
+  PROPERTY_OWNERSHIP,
+  PROPERTY_TYPES,
+} from '@/modules/options';
+import PriceRange from '@/modules/frontend/_components/PriceRange';
+import CheckBoxSelect from '@/modules/frontend/_components/CheckBoxSelect';
+import CheckBoxTreeSelect from '@/modules/frontend/_components/CheckBoxTreeSelect';
+import dynamic from 'next/dynamic';
+import { ChevronDownIcon } from '@chakra-ui/icons';
+const Modal = dynamic(() => import('@/modules/frontend/_components/Modal'), {
+  ssr: false,
+});
 
 const SearchField: React.FC<any> = ({
   icon,
@@ -59,33 +66,33 @@ const SearchField: React.FC<any> = ({
   ) : (
     <>
       {icon && (
-        <Flex alignItems="start" gap="8px">
-          <Image src={icon} alt="" width={16} height={16} />
-          <Text fontSize="12px" fontWeight={500} textTransform="uppercase">
+        <Flex alignItems='start' gap='8px'>
+          <Image src={icon} alt='' width={16} height={16} />
+          <Text fontSize='12px' fontWeight={500} textTransform='uppercase'>
             {label}
           </Text>
         </Flex>
       )}
       <Flex
-        marginTop="16px"
-        flexDirection="column"
-        fontSize="12px"
+        marginTop='16px'
+        flexDirection='column'
+        fontSize='12px'
         fontWeight={400}
-        position="relative"
-        overflow="hidden"
+        position='relative'
+        overflow='hidden'
       >
         <Input
-          variant="flushed"
+          variant='flushed'
           value={value as string}
           placeholder={placeholder}
           onChange={onChange}
         />
       </Flex>
     </>
-  )
+  );
 
 const Form: React.FC = () => {
-  const { getLocale, filter, setFilter, currency } = useContextProvider()
+  const { getLocale, filter, setFilter, currency } = useContextProvider();
 
   const iconLocation = useBreakpointValue(
     {
@@ -94,8 +101,8 @@ const Form: React.FC = () => {
     },
     {
       fallback: 'lg',
-    },
-  )
+    }
+  );
 
   const iconKey = useBreakpointValue(
     {
@@ -104,8 +111,8 @@ const Form: React.FC = () => {
     },
     {
       fallback: 'lg',
-    },
-  )
+    }
+  );
 
   const iconType = useBreakpointValue(
     {
@@ -114,8 +121,8 @@ const Form: React.FC = () => {
     },
     {
       fallback: 'lg',
-    },
-  )
+    }
+  );
 
   const iconPrice = useBreakpointValue(
     {
@@ -124,21 +131,21 @@ const Form: React.FC = () => {
     },
     {
       fallback: 'lg',
-    },
-  )
+    }
+  );
 
   return (
     <Flex
-      w="100%"
+      w='100%'
       alignItems={{ base: 'flex-start', lg: 'center' }}
-      gap="24px"
+      gap='24px'
       flexDir={{ base: 'column', lg: 'row' }}
-      flexWrap="wrap"
+      flexWrap='wrap'
       color={{ base: 'white', lg: 'brand.secondary' }}
     >
       <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
         <SearchField
-          icon="/icons/space_dashboard_black.png"
+          icon='/icons/space_dashboard_black.png'
           label={getLocale('Area')}
           placeholder={getLocale('Any')}
           isSelect
@@ -151,7 +158,7 @@ const Form: React.FC = () => {
 
       <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
         <SearchField
-          icon="/icons/bed_black.png"
+          icon='/icons/bed_black.png'
           label={getLocale('Bedroom')}
           placeholder={getLocale('Any')}
           isSelect
@@ -203,7 +210,7 @@ const Form: React.FC = () => {
 
       <Box minW={{ base: '100%', lg: 'auto' }} flexGrow={1}>
         <SearchField
-          icon="/icons/nest_multi_room_black.png"
+          icon='/icons/nest_multi_room_black.png'
           label={getLocale('Features')}
           placeholder={getLocale('Any')}
           isSelect
@@ -229,31 +236,37 @@ const Form: React.FC = () => {
         />
       </Box>
     </Flex>
-  )
-}
+  );
+};
 
 const Actions: React.FC = () => {
-  const { cta, getLocale, handleSearch, setIsAutoSearch } = useContextProvider()
-  const [open, setOpen] = useState(false)
+  const { cta, getLocale, handleSearch, setIsAutoSearch } =
+    useContextProvider();
+  const [open, setOpen] = useState(false);
   return (
     <>
       <Button
         alignSelf={{ base: 'flex-start' }}
-        variant="link"
-        fontSize="24px"
+        variant='link'
+        fontSize='24px'
         fontWeight={600}
-        padding="18px"
-        w="100%"
-        justifyContent="flex-start"
-        gap="12px"
+        padding='18px'
+        w='100%'
+        justifyContent='flex-start'
+        gap='12px'
         onClick={() => {
-          setOpen(true)
-          setIsAutoSearch(false)
+          setOpen(true);
+          setIsAutoSearch(false);
         }}
         display={{ base: 'flex', md: 'flex', lg: 'none' }}
       >
-        <Image src="/icons/search_black.png" alt="Search" width={24} height={24} />
-        <Text className="cormorant" textTransform="uppercase">
+        <Image
+          src='/icons/search_black.png'
+          alt='Search'
+          width={24}
+          height={24}
+        />
+        <Text className='cormorant' textTransform='uppercase'>
           {cta || getLocale('Search Property')}
         </Text>
       </Button>
@@ -261,82 +274,109 @@ const Actions: React.FC = () => {
       <Modal
         isOpen={open}
         onClose={() => {
-          setOpen(false)
+          setOpen(false);
         }}
-        size="full"
+        size='full'
       >
         <VStack
-          minH="100vh"
+          minH='100vh'
           pt={{ base: '100px', md: '200px' }}
           pb={{ base: '32px', md: '64px' }}
           px={{ base: '32px', md: '64px' }}
-          justifyContent="space-between"
-          alignItems="flex-start"
+          justifyContent='space-between'
+          alignItems='flex-start'
         >
           <Form />
           <Button
-            backgroundColor="brand.primary"
-            color="white"
-            fontSize="24px"
+            backgroundColor='brand.primary'
+            color='white'
+            fontSize='24px'
             fontWeight={600}
-            padding="8px 16px"
-            gap="12px"
+            padding='8px 16px'
+            gap='12px'
             onClick={() => {
-              setOpen(false)
-              handleSearch()
+              setOpen(false);
+              handleSearch();
             }}
           >
-            <Image src="/icons/search.png" alt="Search" width={24} height={24} />
-            <Text className="cormorant" textTransform="uppercase">
+            <Image
+              src='/icons/search.png'
+              alt='Search'
+              width={24}
+              height={24}
+            />
+            <Text className='cormorant' textTransform='uppercase'>
               {cta || getLocale('Search Property')}
             </Text>
           </Button>
         </VStack>
       </Modal>
     </>
-  )
-}
+  );
+};
 
 const SortForm: React.FC = () => {
-  const { getLocale, filter, setFilter } = useContextProvider()
+  const { getLocale, filter, setFilter } = useContextProvider();
   const MENU = [
     { value: 'createdAt', label: getLocale('Newest') },
     { value: '-createdAt', label: getLocale('Oldest') },
     { value: 'price', label: getLocale('Price (Lowest First)') },
     { value: '-price', label: getLocale('Price (Highest First)') },
-  ]
+  ];
+
+  const { isOpen, onToggle, onClose } = useDisclosure();
+
   return (
-    <Menu>
-      <MenuButton textTransform="uppercase">
-        <Flex alignItems="center" gap="8px">
-          <Image src="/icons/swap_vert.png" width={20} height={20} />
-          <Text fontSize="12px" textTransform="uppercase">
-            {getLocale('Sort By')}: {MENU.find((m) => m.value === filter.sort)?.label}
+    <Popover
+      returnFocusOnClose={false}
+      isOpen={isOpen}
+      onClose={onClose}
+      placement='bottom'
+    >
+      <PopoverTrigger>
+        <Flex onClick={onToggle} alignItems='center' gap='8px'>
+          <Image src='/icons/swap_vert.png' alt="" width={20} height={20} />
+          <Text fontSize='12px' textTransform='uppercase'>
+            {getLocale('Sort By')}:{' '}
+            {MENU.find((m) => m.value === filter.sort)?.label}
           </Text>
           <ChevronDownIcon />
         </Flex>
-      </MenuButton>
-      <MenuList>
-        {MENU.map((item: any, index: number) => (
-          <MenuItem
-            bg={item.value === filter.sort ? 'brand.primary' : undefined}
-            color={item.value === filter.sort ? 'white' : undefined}
-            key={index}
-            onClick={() => setFilter({ sort: item.value })}
-          >
-            {item.label}
-          </MenuItem>
-        ))}
-      </MenuList>
-    </Menu>
-  )
-}
+      </PopoverTrigger>
+      <PopoverContent width='auto' borderRadius={0} >
+        <PopoverBody padding={0}>
+          <Flex direction='column'>
+            {MENU.map((item: any, index: number) => (
+              <Button
+                borderRadius={0}
+                justifyContent="flex-start"
+                variant="link"
+                padding="18px"
+                bg={item.value === filter.sort ? 'brand.primary' : undefined}
+                color={item.value === filter.sort ? 'white' : undefined}
+                key={index}
+                onClick={() => {
+                  setFilter({ sort: item.value });
+                  onClose();
+                }}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </Flex>
+        </PopoverBody>
+      </PopoverContent>
+    </Popover>
+  );
+
+  
+};
 
 const SearchForm: React.FC = () => {
-  const { totalDocs, getLocale } = useContextProvider()
+  const { totalDocs, getLocale } = useContextProvider();
   return (
-    <Flex bg="white" as="form" flexDirection="column" width="100%">
-      <Box padding="36px" display={{ base: 'none', md: 'none', lg: 'block' }}>
+    <Flex bg='white' as='form' flexDirection='column' width='100%'>
+      <Box padding='36px' display={{ base: 'none', md: 'none', lg: 'block' }}>
         <Form />
       </Box>
       <Actions />
@@ -345,16 +385,16 @@ const SearchForm: React.FC = () => {
         padding={{ base: '18px', lg: '36px' }}
         alignItems={{ base: 'flex-start', lg: 'center' }}
         flexDir={{ base: 'column', md: 'row' }}
-        justifyContent="space-between"
-        gap="18px"
+        justifyContent='space-between'
+        gap='18px'
       >
         <SortForm />
-        <Text textTransform="uppercase" color="brand.secondary" fontSize="12px">
+        <Text textTransform='uppercase' color='brand.secondary' fontSize='12px'>
           {getLocale('Showing')} {totalDocs} {getLocale('Results')}
         </Text>
       </Flex>
     </Flex>
-  )
-}
+  );
+};
 
-export default SearchForm
+export default SearchForm;
