@@ -104,6 +104,7 @@ async function getBlocks(resp: any, data: any) {
       (space: any) => space.title?.toLowerCase() === 'leasehold valid until',
     )?.value,
     descriptions: data.descriptions,
+    currency: data.currency,
   })
 
   blocks.push({
@@ -159,7 +160,7 @@ async function getBlocks(resp: any, data: any) {
   data.sections = [...blocks, ...(data.sections || [])]
 }
 
-async function getRelatedProperties(data, currRelated = [], scale = 100) {
+async function getRelatedProperties(data: any, currRelated: any[] = [], scale = 100) {
   const and = []
   if (data.type) {
     and.push({ type: { equals: data.type } })

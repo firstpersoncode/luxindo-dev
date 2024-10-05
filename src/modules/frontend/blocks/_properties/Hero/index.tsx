@@ -48,7 +48,7 @@ const Hero: React.FC<HeroProps> = ({
       flexDirection='column'
       color='#FFF'
       position='relative'
-      h='65vh'
+      h='80vh'
       justifyContent='center'
       padding='300px 0'
     >

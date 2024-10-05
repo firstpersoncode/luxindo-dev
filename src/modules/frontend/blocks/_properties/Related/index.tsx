@@ -57,7 +57,7 @@ const List: React.FC<any> = ({ type, ownership, area_1, area_2, properties }) =>
               bg='brand.primary'
               color='white'
               rightIcon={
-                <Image src='/icons/arrow_forward.png' width={25} height={25} />
+                <Image src='/icons/arrow_forward.png' alt="" width={25} height={25} />
               }
             >
               {getLocale('View More')}
