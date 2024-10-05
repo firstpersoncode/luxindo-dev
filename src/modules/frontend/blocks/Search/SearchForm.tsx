@@ -250,29 +250,24 @@ const Actions: React.FC = () => {
   const { cta, getLocale, handleSearch, setIsAutoSearch, filter } = useContextProvider()
   const [open, setOpen] = useState(false)
 
-  const selectedFilters = useMemo(
-    () =>
-      {
+  const selectedFilters = useMemo(() => {
+    const filteredFields = Object.keys(filter)
+      .filter((key) =>
+        Array.isArray(filter[key])
+          ? filter[key].length > 0
+          : filter[key] &&
+            !['all', 'any', '0', MIN_PRICE, MAX_PRICE, String(MAX_PRICE)].includes(filter[key]),
+      )
+      .filter((f) => !['sort', 'area_2', 'agent_id'].includes(f))
 
-        const filteredFields = Object.keys(filter)
-        .filter((key) =>
-          Array.isArray(filter[key])
-            ? filter[key].length > 0
-            : filter[key] &&
-              !['all', 'any', '0', MIN_PRICE, MAX_PRICE, String(MAX_PRICE)].includes(filter[key]),
-        )
-        .filter((f) => !['sort', 'area_2', 'agent_id'].includes(f))
+    let total = 0
+    filteredFields.forEach((field) => {
+      if (Array.isArray(filter[field])) total += filter[field].length
+      else total++
+    })
 
-        let total = 0
-        filteredFields.forEach((field) => {
-          if (Array.isArray(filter[field])) total += filter[field].length
-          else total++
-        })
-
-        return total
-      },
-    [filter],
-  )
+    return total
+  }, [filter])
 
   return (
     <>
@@ -298,11 +293,13 @@ const Actions: React.FC = () => {
             {cta || getLocale('Search Property')}
           </Text>
         </Flex>
-        <Badge bg="red" borderRadius="8px" padding="4px 8px">
-          <Text fontWeight="semibold" color="white">
-            {selectedFilters}
-          </Text>
-        </Badge>
+        {selectedFilters > 0 && (
+          <Badge bg="red" borderRadius="8px" padding="4px 8px">
+            <Text fontWeight="semibold" color="white">
+              {selectedFilters}
+            </Text>
+          </Badge>
+        )}
       </Button>
 
       <Modal
@@ -435,8 +432,13 @@ const SearchForm: React.FC = () => {
           padding="18px"
           minH="150px"
         >
-          <CircularProgress size="30px" isIndeterminate color="brand.secondary" />
-          <Text textTransform="uppercase" className="cormorant" fontSize="24px">
+          <CircularProgress size="30px" isIndeterminate color="brand.primary" />
+          <Text
+            textTransform="uppercase"
+            className="cormorant"
+            color="brand.secondary"
+            fontSize={{ base: '18px', lg: '24px' }}
+          >
             {getLocale('Loading Results')}
           </Text>
         </Flex>

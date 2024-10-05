@@ -28,6 +28,7 @@ const HeroAgent: React.FC<HeroAgentProps> = ({ image, title, name }) => {
         display='flex'
         alignItems='center'
         justifyContent='center'
+        px={{ base: '24px', md: '48px' }}
       >
         <VStack spacing={4} align='center'>
           <Heading as='h2' fontSize='90px' fontWeight='400' color='#FFFFFF'>

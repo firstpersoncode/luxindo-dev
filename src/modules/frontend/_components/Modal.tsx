@@ -21,9 +21,20 @@ export default function Modal({ isOpen, onClose, size, children }: SizeExamplePr
       <ModalOverlay />
 
       <ModalContent backgroundColor="rgba(0,0,0,0.25)" backdropFilter="blur(10px)">
-        <ModalBody>{children}</ModalBody>
+        {children}
       </ModalContent>
-      <Flex onClick={onClose} zIndex={2000} position="fixed" right="18px" top="18px" alignItems="center">
+      <Flex
+        onClick={onClose}
+        zIndex={2000}
+        position="fixed"
+        top={0}
+        left={0}
+        right={0}
+        padding="18px"
+        bg="rgba(0,0,0,0.25)"
+        alignItems="center"
+        justifyContent="flex-end"
+      >
         <Text color="white" textTransform="uppercase">
           Close
         </Text>

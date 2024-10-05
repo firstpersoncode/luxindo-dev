@@ -9,7 +9,7 @@ interface PropertyFeatureProps {
 const PropertyFeature: React.FC<PropertyFeatureProps> = ({ title, icon }) => (
   <HStack spacing={2}>
     {icon?.url && <Image src={icon.url} alt={icon.alt || ''} boxSize='20px' />}
-    <Text fontSize='12px' fontWeight='500' letterSpacing='1.2px'>
+    <Text fontSize='12px' textTransform="uppercase" fontWeight='500'>
       {title}
     </Text>
   </HStack>

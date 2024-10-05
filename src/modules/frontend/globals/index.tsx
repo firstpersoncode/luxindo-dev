@@ -1,6 +1,6 @@
-// import 'slick-carousel/slick/slick.css'
-// import 'slick-carousel/slick/slick-theme.css'
-// import './styles.css'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
+import './styles.css'
 
 import Header from '@/modules/frontend/_components/Header'
 import Footer from '@/modules/frontend/_components/Footer'

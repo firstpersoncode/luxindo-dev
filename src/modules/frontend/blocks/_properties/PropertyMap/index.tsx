@@ -1,36 +1,28 @@
-import React from 'react';
-import { Box, Flex, Image } from '@chakra-ui/react';
+import React from 'react'
+import { Box, Container, Flex, Image } from '@chakra-ui/react'
 
 interface MapComponentProps {
-  lat: string;
-  lng: string;
+  lat: string
+  lng: string
 }
 
 const MapComponent: React.FC<MapComponentProps> = ({ lat, lng }) => {
-  // const iframeUrl = `https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d246.5064742521046!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sid!4v1728074526285!5m2!1sen!2sid`;
   return (
-    <Flex
-      width='100%'
-      flexDirection='column'
-      alignItems='center'
-      justifyContent='start'
-    >
-      {/* <iframe
-        src={iframeUrl}
-        width='600'
-        height='450'
-        allowfullscreen=''
-        loading='lazy'
-        referrerpolicy='no-referrer-when-downgrade'
-      ></iframe> */}
-       <iframe
-        src={`https://maps.google.com/maps?q=${lat}, ${lng}&z=15&output=embed`}
-        width="600"
-        height="450"
-        loading="lazy"
-      ></iframe>
-    </Flex>
-  );
-};
+    <Box bg="brand.surface">
+      <Container  px={{ base: '24px', md: '48px' }} maxW="container.xl" mb="-100px">
+        <Box position="relative" width="100%" margin="80px auto 0" pb="56%">
+          <Box position="absolute" width="100%" height="100%" top={0} left={0}>
+            <iframe
+              src={`https://maps.google.com/maps?q=${lat}, ${lng}&z=15&output=embed`}
+              width="100%"
+              height="100%"
+              loading="lazy"
+            ></iframe>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
+  )
+}
 
-export default MapComponent;
+export default MapComponent

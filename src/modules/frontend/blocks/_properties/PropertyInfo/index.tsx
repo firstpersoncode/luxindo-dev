@@ -1,59 +1,56 @@
-import React from 'react';
-import {
-  Box,
-  Flex,
-  Text,
-  VStack,
-  HStack,
-  Divider,
-  Container,
-} from '@chakra-ui/react';
-import PropertyFeature from './PropertyFeature';
-import PropertyStat from './PropertyStat';
-import Link from 'next/link';
-import Image from '@/modules/frontend/_components/Image';
+import React from 'react'
+import { Box, Flex, Text, VStack, HStack, Divider, Container, Grid } from '@chakra-ui/react'
+import PropertyFeature from './PropertyFeature'
+import PropertyStat from './PropertyStat'
+import Link from 'next/link'
+import Image from '@/modules/frontend/_components/Image'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
 
 interface InfoProps {
-  amenities: any[];
-  spaces: any[];
-  plans: any[];
-  sku: string;
-  socmeds: any[];
-  ownership: string;
-  valid_until: string;
-  descriptions: string;
-  currency: string;
+  amenities: any[]
+  info: any[]
+  sku: string
+  socmeds: any[]
+  ownership: string
+  valid_until: string
+  descriptions: string
+  currency: string
 }
 
 const Info: React.FC<InfoProps> = ({
   sku,
   amenities,
-  spaces,
-  plans,
+  info,
   ownership,
   valid_until,
   descriptions,
   currency,
   socmeds,
 }) => {
+  const { getLocale } = useContextProvider()
   return (
-    <Box bg='brand.surface' position='relative'>
-      <Container maxWidth='container.xl'>
-        <Box mt='-200px'>
-          <Flex justifyContent='space-between' flexWrap='wrap' mb={6}>
-            <Box>
-              <Text fontSize='16px' fontWeight='500' color='white'>
-                REFERENCE CODE:
+    <Box bg="brand.surface" position="relative">
+      <Container  px={{ base: '24px', md: '48px' }} maxWidth="container.xl">
+        <Box mt="-200px">
+          <Flex
+            display={{ base: 'none', lg: 'flex' }}
+            justifyContent="space-between"
+            flexWrap="wrap"
+            mb="32px"
+          >
+            <Flex alignItems="center" gap="18px">
+              <Text fontSize="16px" fontWeight="500" color="white">
+                {getLocale('REFERENCE CODE:')}
               </Text>
-              <Text fontSize='24px' fontWeight='600' color='white'>
+              <Text className="cormorant" fontSize="24px" fontWeight="600" color="white">
                 {sku}
               </Text>
-            </Box>
-            <Box>
-              <Text fontSize='16px' fontWeight='500' color='white'>
-                SHARE
+            </Flex>
+            <Flex alignItems="flex-start" gap="18px">
+              <Text fontSize="16px" fontWeight="500" color="white">
+                {getLocale('SHARE')}
               </Text>
-              <HStack spacing={4}>
+              <HStack spacing="18px">
                 {socmeds.map((socmed, index) => (
                   <Link key={index} href={socmed.value}>
                     {socmed.icon?.url && (
@@ -67,52 +64,87 @@ const Info: React.FC<InfoProps> = ({
                   </Link>
                 ))}
               </HStack>
-            </Box>
+            </Flex>
           </Flex>
 
-          <Box bg='white' p={8}>
-            <Flex justifyContent='space-between' flexWrap='wrap'>
-              {[...spaces, ...plans].map((stat, index) => (
+          <Box bg="white" p={8}>
+            <Grid
+              templateColumns={{
+                base: 'repeat(2, 1fr)',
+                md: 'repeat(3, 1fr)',
+                lg: 'repeat(6, 1fr)',
+              }}
+              gap="18px"
+            >
+              {info.map((stat, index) => (
                 <PropertyStat key={index} {...stat} />
               ))}
-            </Flex>
+            </Grid>
 
-            <Box bg='#F6F1ED' mt={14} p={4} position='relative'>
-              <Flex justifyContent='space-between' alignItems='center'>
-                <HStack>
-                  <Text fontSize='12px' fontWeight='500' letterSpacing='1.2px'>
-                    OWNERSHIP
+            <Box bg="brand.surface" mt={14} p={4} position="relative">
+              <Flex justifyContent="space-between" alignItems="flex-start" flexWrap="wrap">
+                <HStack mb="18px">
+                  <Image src="/icons/key_black.png" width={24} height={24} />
+                  <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px">
+                    {getLocale('OWNERSHIP')}
                   </Text>
                 </HStack>
-                <Box textAlign='right'>
-                  <Text fontSize='24px' fontWeight='700' color='#257BDF'>
+                <Box textAlign={{ base: 'left', lg: 'right' }}>
+                  <Text
+                    fontSize="24px"
+                    textTransform="uppercase"
+                    className="cormorant"
+                    fontWeight="700"
+                    color="#257BDF"
+                  >
                     {ownership}
                   </Text>
-                  <Text fontSize='14px' mt={2}>
-                    {valid_until}
-                  </Text>
+                  {valid_until && (
+                    <Text fontSize="14px" mt={2}>
+                      Valid until {valid_until}
+                    </Text>
+                  )}
                 </Box>
               </Flex>
             </Box>
 
-            <Box dangerouslySetInnerHTML={{ __html: descriptions }} />
+            <Box
+              my="32px"
+              sx={{
+                "& p": {
+                  mb: "18px"
+                },
+                '& ul': {
+                  ml: '18px',
+                  mb: "18px"
+                },
+              }}
+              dangerouslySetInnerHTML={{ __html: descriptions }}
+            />
 
-            <Text mt={8} fontWeight='600' fontSize='14px'>
-              Original listing currency is in {currency}.
+            <Text mt={8} fontWeight="600" fontSize="14px">
+              {getLocale("Original listing currency is in")} {currency}.
             </Text>
 
-            <Divider my={14} borderColor='#DCE0E5' />
+            <Divider my={14} borderColor="#DCE0E5" />
 
-            <Flex flexWrap='wrap' gap={10}>
+            <Grid
+              templateColumns={{
+                base: 'repeat(1, 1fr)',
+                md: 'repeat(2, 1fr)',
+                lg: 'repeat(3, 1fr)',
+              }}
+              gap="18px"
+            >
               {amenities.map((feature, index) => (
                 <PropertyFeature key={index} {...feature} />
               ))}
-            </Flex>
+            </Grid>
           </Box>
         </Box>
       </Container>
     </Box>
-  );
-};
+  )
+}
 
-export default Info;
+export default Info
