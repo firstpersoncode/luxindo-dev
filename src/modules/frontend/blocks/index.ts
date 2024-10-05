@@ -13,15 +13,15 @@ export const BLOCKS: { [x: string]: any } = {
   Margin: dynamic(() => import('./Margin')),
 
   // Properties
-  Hero: dynamic(() => import('./_properties/Hero')),
-  Info: dynamic(() => import('./_properties/Info')),
-  Gallery: dynamic(() => import('./_properties/Gallery')),
-  Related: dynamic(() => import('./_properties/Related')),
-  Map: dynamic(() => import('./_properties/Map')),
-  Contact: dynamic(() => import('./_properties/Contact')),
+  PropertyHero: dynamic(() => import('./_properties/PropertyHero')),
+  PropertyInfo: dynamic(() => import('./_properties/PropertyInfo')),
+  PropertyGallery: dynamic(() => import('./_properties/PropertyGallery')),
+  PropertyRelated: dynamic(() => import('./_properties/PropertyRelated')),
+  PropertyMap: dynamic(() => import('./_properties/PropertyMap')),
+  PropertyContact: dynamic(() => import('./_properties/PropertyContact')),
 
   // Agents
-  HeroAgent: dynamic(() => import('./_agents/HeroAgent')),
-  ContactAgent: dynamic(() => import('./_agents/ContactAgent')),
-  ListProperties: dynamic(() => import('./_agents/ListProperties')),
+  AgentHero: dynamic(() => import('./_agents/AgentHero')),
+  AgentContact: dynamic(() => import('./_agents/AgentContact')),
+  AgentListProperties: dynamic(() => import('./_agents/AgentListProperties')),
 }

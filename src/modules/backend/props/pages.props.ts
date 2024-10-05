@@ -2,7 +2,7 @@ import { locales } from '@/modules/locales'
 import { GetStaticPropsContext } from 'next'
 
 import { getProps as getSearchBlockProps } from './blocks/block.search.props'
-import { payload } from '../utils/payload'
+import { payload } from '@/app/payload.config'
 // import { NextResponse } from 'next/server'
 
 export const getPaths = async () => {

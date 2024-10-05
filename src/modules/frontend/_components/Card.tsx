@@ -80,6 +80,7 @@ const PropertyCard: React.FC<any> = ({
             pt='48px'
             pb='18px'
             transition={'all 0.3s'}
+            display={{ base: 'none', md: 'block' }}
           >
             <Flex gap='48px'>
               {infos.map((info: any, index: number) => (

@@ -3,7 +3,6 @@ import Providers, { useContextProvider } from './providers'
 import { BLOCKS } from '@/modules/frontend/blocks'
 import { Text, VStack } from '@chakra-ui/react'
 import Head from 'next/head'
-import { motion } from 'framer-motion'
 
 export default function Page({ ...props }: any) {
   return (
@@ -14,21 +13,21 @@ export default function Page({ ...props }: any) {
 }
 
 function Layout() {
-  const { data } = useContextProvider()
+  const { data, isRouteChanging } = useContextProvider()
   return (
     <>
       <MetaData />
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ ease: 'easeInOut', duration: 0.75 }}
+      <VStack
+        transition="opacity .75s ease-in-out"
+        opacity={isRouteChanging ? 0 : 1}
+        gap={0}
+        minH="100vh"
+        alignItems="stretch"
       >
-        <VStack gap={0} minH="100vh" alignItems="stretch">
-          {data.sections.map((block: any) => (
-            <MapBlock key={block.id} {...block} />
-          ))}
-        </VStack>
-      </motion.div>
+        {data.sections.map((block: any) => (
+          <MapBlock key={block.id} {...block} />
+        ))}
+      </VStack>
     </>
   )
 }

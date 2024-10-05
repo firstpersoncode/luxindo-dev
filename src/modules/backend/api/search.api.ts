@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { LOCATIONS } from '@/modules/options'
-import { payload } from '../utils/payload'
+import { payload } from '@/app/payload.config'
 
 export const search = async (req: NextRequest) => {
   const { searchParams } = req.nextUrl

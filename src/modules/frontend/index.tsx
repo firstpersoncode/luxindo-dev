@@ -23,5 +23,6 @@ export const Frontend_404_View = () => {
 }
 
 export const Frontend_500_View = () => {
-  return <InternalErrorPage />
+  // return <InternalErrorPage />
+  return <NotFoundPage />
 }

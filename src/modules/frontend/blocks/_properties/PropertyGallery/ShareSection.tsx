@@ -15,7 +15,7 @@ const ShareSection: React.FC<any> = ({ socmeds }) => {
         SHARE THIS PROPERTY
       </Text>
       <Flex bg="brand.background" gap='16px'>
-        {socmeds.map((socmed, index) => (
+        {socmeds.map((socmed: any, index: number) => (
           <Link key={index} href={socmed.value}>
             <Image
               src={socmed.icon?.url}

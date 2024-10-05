@@ -1,6 +1,6 @@
 import { GetStaticPropsContext } from 'next'
 import axios from 'axios'
-import { payload } from '../utils/payload'
+import { payload } from '@/app/payload.config'
 
 export const appProps = async (ctx: GetStaticPropsContext) => {
   const header = await payload.findGlobal({

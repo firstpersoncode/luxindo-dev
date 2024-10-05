@@ -2,7 +2,7 @@ import { locales } from '@/modules/locales';
 import { GetStaticPropsContext } from 'next';
 
 import { getProps as getSearchBlockProps } from './blocks/block.search.props';
-import { payload } from '../utils/payload';
+import { payload } from '@/app/payload.config';
 // import { NextResponse } from 'next/server'
 
 export const getPaths = async () => {
@@ -17,14 +17,19 @@ export const getPaths = async () => {
   });
 
   return data.docs
-    .filter((d) => d.slug !== 'index')
+    // .filter((d) => d.slug !== 'index')
     .map((d: any) => {
-      return locales.map((locale) => ({
-        params: { slugs: d.slug.split('/') },
-        locale,
-      }));
+      // return locales.map((locale) => ({
+      //   params: { slugs: d.slug.split('/') },
+      //   locale,
+      // }))
+
+      return {
+        params: { slugs: d.slug.split('/').filter((s: string) => s !== 'index') },
+        locale: 'en',
+      }
     })
-    .flat();
+    .flat()
 };
 
 const BLOCKS_HANDLERS = [getSearchBlockProps];
@@ -64,7 +69,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
 
   resp.props.context = JSON.parse(JSON.stringify({ data }));
   resp.props.collectionName = 'agents';
-  // resp.props.revalidate = 60
+  resp.props.revalidate = 60
 
   return resp;
 };
@@ -72,14 +77,14 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
 async function getBlocks(resp: any, data: any) {
   const blocks: any[] = [];
   blocks.push({
-    blockType: 'HeroAgent',
+    blockType: 'AgentHero',
     name: data.name,
     title: data.title,
     image: data.image,
   });
 
   blocks.push({
-    blockType: 'ContactAgent',
+    blockType: 'AgentContact',
     image: data.image,
   });
 
@@ -93,70 +98,10 @@ async function getBlocks(resp: any, data: any) {
   })
 
   blocks.push({
-    blockType: 'ListProperties',
+    blockType: 'AgentListProperties',
     agent_id: data.id,
     properties: properties.docs,
   });
-
-  // blocks.push({
-  //   blockType: 'Info',
-  //   amenities: data.amenities,
-  //   spaces: data.spaces,
-  //   plans: data.plans,
-  //   sku: data.sku,
-  //   socmeds:
-  //     resp.props.appContext.data.footer?.navigation_groups?.find(
-  //       (group: any) => group.label === 'Social'
-  //     )?.navigations || [],
-  //   ownership: data.ownership,
-  //   valid_until: data.spaces?.find(
-  //     (space: any) => space.title?.toLowerCase() === 'leasehold valid until'
-  //   )?.value,
-  //   descriptions: data.descriptions,
-  // });
-
-  // blocks.push({
-  //   blockType: 'Gallery',
-  //   images: data.images?.filter((image: any) => !!image.file?.url) || [],
-  //   video: data.video,
-  //   socmeds:
-  //     resp.props.appContext.data.footer?.navigation_groups?.find(
-  //       (group: any) => group.label?.toLowerCase() === 'social'
-  //     )?.navigations || [],
-  // });
-
-  // blocks.push({
-  //   blockType: 'Related',
-  //   agents: data.related_agents,
-  // });
-
-  // blocks.push({
-  //   blockType: 'Map',
-  //   lat: data.lat,
-  //   lng: data.lng,
-  //   address: data.address,
-  // });
-
-  // const footer_contact =
-  //   resp.props.appContext.data.footer?.navigation_groups
-  //     ?.find((group: any) => group.label?.toLowerCase() === 'contact')
-  //     ?.navigations.find((nav: any) => nav.title?.toLowerCase() === 'contact')
-  //     ?.value || '';
-
-  // blocks.push({
-  //   blockType: 'Contact',
-  //   agentName: data.agent?.name,
-  //   agentTitle: data.agent?.title,
-  //   image: data.agent?.image,
-  //   agent: data.agent,
-  //   email_addresses: [
-  //     footer_contact,
-  //     ...(data.agent.contacts?.filter((contact: any) =>
-  //       contact.title?.toLowerCase?.()?.includes?.('email')
-  //     ) || []),
-  //   ],
-  // });
-
  
 
   data.sections = [...blocks, ...(data.sections || [])];

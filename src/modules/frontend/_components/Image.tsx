@@ -16,6 +16,10 @@ export default function Image(props: any) {
   //   />
   // )
   return (
-    <NextImage {...props} src={`${process.env.NEXT_PUBLIC_BACKEND_APP_URL}${props.src}`} unoptimized={!['prod', 'production'].includes(process.env.NODE_ENV)} />
+    <NextImage
+      {...props}
+      src={`${process.env.NEXT_PUBLIC_BACKEND_APP_URL}${props.src}`}
+      unoptimized={!['prod', 'production'].includes(process.env.NODE_ENV)}
+    />
   )
 }

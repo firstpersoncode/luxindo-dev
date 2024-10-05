@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { locales } from '@/modules/locales'
-import { payload } from './payload'
+import { payload } from '@/app/payload.config'
 
 const generateSite = (path: string) => {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL
