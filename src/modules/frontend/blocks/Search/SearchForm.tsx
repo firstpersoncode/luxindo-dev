@@ -259,6 +259,7 @@ const Actions: React.FC = () => {
           setIsAutoSearch(false);
         }}
         display={{ base: 'flex', md: 'flex', lg: 'none' }}
+        borderRadius={0}
       >
         <Image
           src='/icons/search_black.png'
@@ -298,6 +299,7 @@ const Actions: React.FC = () => {
               setOpen(false);
               handleSearch();
             }}
+            borderRadius={0}
           >
             <Image
               src='/icons/search.png'

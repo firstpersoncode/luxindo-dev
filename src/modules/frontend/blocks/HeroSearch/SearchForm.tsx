@@ -161,6 +161,7 @@ const Actions: React.FC = () => {
         gap="12px"
         onClick={handleSearch}
         display={{ base: 'none', md: 'none', lg: 'flex' }}
+        borderRadius={0}
       >
         <Image src="/icons/search.png" alt="Search" width={24} height={24} />
         <Text className="cormorant" textTransform="uppercase">
@@ -179,6 +180,7 @@ const Actions: React.FC = () => {
         gap="12px"
         onClick={() => setOpen(true)}
         display={{ base: 'flex', md: 'flex', lg: 'none' }}
+        borderRadius={0}
       >
         <Image src="/icons/search.png" alt="Search" width={24} height={24} />
         <Text className="cormorant" textTransform="uppercase">
@@ -207,6 +209,7 @@ const Actions: React.FC = () => {
               setOpen(false)
               handleSearch()
             }}
+            borderRadius={0}
           >
             <Image src="/icons/search.png" alt="Search" width={24} height={24} />
             <Text className="cormorant" textTransform="uppercase">
