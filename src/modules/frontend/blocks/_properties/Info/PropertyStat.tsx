@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Text, Image, VStack } from '@chakra-ui/react';
 
 interface PropertyStatProps {
-  label: string;
+  title: string;
   value: number | string;
   icon: any;
 }
