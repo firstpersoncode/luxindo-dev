@@ -14,7 +14,7 @@ import {
 import Image from '@/modules/frontend/_components/Image'
 import Modal from '@/modules/frontend/_components/Modal'
 import Slider from 'react-slick'
-import { ChevronLeftIcon, ChevronRightIcon, RepeatIcon } from '@chakra-ui/icons'
+import { AddIcon, ChevronLeftIcon, ChevronRightIcon, MinusIcon, RepeatIcon } from '@chakra-ui/icons'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 
 interface GalleryComponentProps {
@@ -23,6 +23,7 @@ interface GalleryComponentProps {
 
 const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
   const { isOpen, onToggle, onClose } = useDisclosure()
+  const [scale, setScale] = useState(1)
   const [initialSlide, setInitialSlide] = useState(0)
   const { getLocale } = useContextProvider()
   return (
@@ -66,35 +67,74 @@ const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
       </Container>
 
       <Modal isOpen={isOpen} onClose={onClose} size="full">
-        {images.length > 0 && (
-          <Slider
-            {...{
-              initialSlide,
-              arrows: true,
-              dots: false,
-              infinite: true,
-              // speed: 5000,
-              slidesToShow: 1,
-              slidesToScroll: 1,
-              nextArrow: <NextArrow />,
-              prevArrow: <PrevArrow />,
-              // autoplay: true,
-              // autoplaySpeed: 10000,
-              // pauseOnHover: true,
-            }}
+        <Box position="relative">
+          {images.length > 0 && (
+            <Slider
+              {...{
+                initialSlide,
+                arrows: scale === 1,
+                dots: false,
+                infinite: true,
+                // speed: 5000,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                nextArrow: <NextArrow />,
+                prevArrow: <PrevArrow />,
+                touchMove: scale === 1,
+                swipe: scale === 1,
+                // autoplay: true,
+                // autoplaySpeed: 10000,
+                // pauseOnHover: true,
+              }}
+            >
+              {images.map((item: any, index: number) => (
+                <Box position="relative" w="100%" h="100vh" overflow="auto" key={index}>
+                  <Box
+                    position="absolute"
+                    top={0}
+                    left={0}
+                    right={0}
+                    bottom={0}
+                    transform={`scale(${scale})`}
+                    transformOrigin={'center left'}
+                  >
+                    <Image
+                      src={item.file?.url}
+                      alt={item.file.alt || ''}
+                      fill
+                      style={{ objectFit: 'contain' }}
+                    />
+                  </Box>
+                </Box>
+              ))}
+            </Slider>
+          )}
+
+          <VStack
+            display={{ base: 'flex', xl: 'none' }}
+            alignItems={'flex-end'}
+            position="fixed"
+            bottom={'32px'}
+            right={'32px'}
           >
-            {images.map((item: any, index: number) => (
-              <Box position="relative" w="100%" h="100vh" overflow="hidden" key={index}>
-                <Image
-                  src={item.file?.url}
-                  alt={item.file.alt || ''}
-                  fill
-                  style={{ objectFit: 'contain' }}
-                />
-              </Box>
-            ))}
-          </Slider>
-        )}
+            <Button
+              bg="brand.primary"
+              color="white"
+              onClick={() => setScale((v) => (v += 0.5))}
+              leftIcon={<AddIcon />}
+            >
+              Zoom In
+            </Button>
+            <Button
+              bg="brand.primary"
+              color="white"
+              onClick={() => setScale((v) => (v > 1 ? (v -= 0.5) : v))}
+              leftIcon={<MinusIcon />}
+            >
+              Zoom Out
+            </Button>
+          </VStack>
+        </Box>
       </Modal>
     </>
   )

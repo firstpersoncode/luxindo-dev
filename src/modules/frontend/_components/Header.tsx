@@ -15,7 +15,7 @@ const Header: React.FC = () => {
       top="0"
       left="0"
       right="0"
-      zIndex={500}
+      zIndex={40}
       backgroundColor={isScrolledToTop ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.75)'}
       transition="background-color 0.3s"
       backdropFilter={isScrolledToTop ? 'none' : 'blur(8px)'}
