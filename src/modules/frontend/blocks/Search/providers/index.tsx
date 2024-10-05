@@ -46,7 +46,7 @@ const context: IContext = {
     area_2: [],
     sku: '',
     price_start: MIN_PRICE,
-    price_end: MAX_PRICES["idr"],
+    price_end: MAX_PRICES['idr'],
     sort: 'price',
     agent_id: null,
   },
@@ -72,6 +72,7 @@ const useController = (_context: IContext) => {
   const [docs, setDocs] = useState(_context.docs)
   const [totalDocs, setTotalDocs] = useState(_context.totalDocs)
   const [filter, _setFilter] = useState(_context.filter)
+  const [lastFilter, setLastFilter] = useState(_context.filter)
   const [isAutoSearch, setIsAutoSearch] = useState(true)
 
   const [page, setPage] = useState(1)
@@ -107,6 +108,16 @@ const useController = (_context: IContext) => {
   const createFetchList = useCallback(
     (p: number) =>
       debounce(async () => {
+        const isDirty = JSON.stringify(filter) !== JSON.stringify(lastFilter)
+
+        if (!isDirty) {
+          setTimeout(() => {
+            setIsLoading(false)
+            if (p === 1) setIsFirstLoad(false)
+          }, 1000)
+          return
+        }
+
         // if (isLoading) return
         setIsLoading(true)
         const res = await search({
@@ -127,11 +138,13 @@ const useController = (_context: IContext) => {
         setTimeout(() => {
           setIsLoading(false)
           setIsFirstLoad(false)
+          setLastFilter({ ...filter })
         }, 1000)
       }, 500),
     [
       // isLoading,
       filter,
+      lastFilter,
       _context.currency,
       _context.exchange_rates,
     ],
