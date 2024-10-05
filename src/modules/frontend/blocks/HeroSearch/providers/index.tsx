@@ -30,7 +30,7 @@ const context: IContext = {
     area_2: [],
     sku: '',
     price_start: MIN_PRICE,
-    price_end: MAX_PRICES['idr'],
+    price_end: MAX_PRICES['usd'],
   },
   title: '',
   cta: '',
