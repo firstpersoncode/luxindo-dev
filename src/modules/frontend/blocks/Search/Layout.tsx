@@ -14,7 +14,7 @@ const Layout: React.FC<any> = () => {
         display='flex'
         alignItems='center'
         justifyContent='center'
-        h='65vh'
+        h='80vh'
         w='100%'
         bg='brand.background'
       >
