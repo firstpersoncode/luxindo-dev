@@ -23,7 +23,7 @@ export default function Modal({ isOpen, onClose, size, children }: SizeExamplePr
       <ModalContent backgroundColor="rgba(0,0,0,0.25)" backdropFilter="blur(10px)">
         <ModalBody>{children}</ModalBody>
       </ModalContent>
-      <Flex zIndex={2000} position="fixed" right="18px" top="18px" alignItems="center">
+      <Flex onClick={onClose} zIndex={2000} position="fixed" right="18px" top="18px" alignItems="center">
         <Text color="white" textTransform="uppercase">
           Close
         </Text>
