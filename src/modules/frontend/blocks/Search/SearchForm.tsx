@@ -17,6 +17,7 @@ import {
   CircularProgress,
   Progress,
   Badge,
+  Portal,
 } from '@chakra-ui/react'
 import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from './providers'
@@ -251,14 +252,25 @@ const Actions: React.FC = () => {
 
   const selectedFilters = useMemo(
     () =>
-      Object.keys(filter)
+      {
+
+        const filteredFields = Object.keys(filter)
         .filter((key) =>
           Array.isArray(filter[key])
             ? filter[key].length > 0
             : filter[key] &&
               !['all', 'any', '0', MIN_PRICE, MAX_PRICE, String(MAX_PRICE)].includes(filter[key]),
         )
-        .filter((f) => !['sort', 'area_2', 'agent_id'].includes(f)),
+        .filter((f) => !['sort', 'area_2', 'agent_id'].includes(f))
+
+        let total = 0
+        filteredFields.forEach((field) => {
+          if (Array.isArray(filter[field])) total += filter[field].length
+          else total++
+        })
+
+        return total
+      },
     [filter],
   )
 
@@ -288,7 +300,7 @@ const Actions: React.FC = () => {
         </Flex>
         <Badge bg="red" borderRadius="8px" padding="4px 8px">
           <Text fontWeight="semibold" color="white">
-            {selectedFilters.length}
+            {selectedFilters}
           </Text>
         </Badge>
       </Button>
@@ -357,29 +369,31 @@ const SortForm: React.FC = () => {
           <ChevronDownIcon />
         </Flex>
       </PopoverTrigger>
-      <PopoverContent width="auto" borderRadius={0}>
-        <PopoverBody padding={0}>
-          <Flex direction="column">
-            {MENU.map((item: any, index: number) => (
-              <Button
-                borderRadius={0}
-                justifyContent="flex-start"
-                variant="link"
-                padding="18px"
-                bg={item.value === filter.sort ? 'brand.primary' : undefined}
-                color={item.value === filter.sort ? 'white' : undefined}
-                key={index}
-                onClick={() => {
-                  setFilter({ sort: item.value })
-                  onClose()
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </Flex>
-        </PopoverBody>
-      </PopoverContent>
+      <Portal>
+        <PopoverContent width="auto" borderRadius={0}>
+          <PopoverBody padding={0}>
+            <Flex direction="column">
+              {MENU.map((item: any, index: number) => (
+                <Button
+                  borderRadius={0}
+                  justifyContent="flex-start"
+                  variant="link"
+                  padding="18px"
+                  bg={item.value === filter.sort ? 'brand.primary' : undefined}
+                  color={item.value === filter.sort ? 'white' : undefined}
+                  key={index}
+                  onClick={() => {
+                    setFilter({ sort: item.value })
+                    onClose()
+                  }}
+                >
+                  {item.label}
+                </Button>
+              ))}
+            </Flex>
+          </PopoverBody>
+        </PopoverContent>
+      </Portal>
     </Popover>
   )
 }
