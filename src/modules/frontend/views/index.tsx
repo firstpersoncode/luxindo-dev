@@ -13,17 +13,11 @@ export default function Page({ ...props }: any) {
 }
 
 function Layout() {
-  const { data, isRouteChanging } = useContextProvider()
+  const { data } = useContextProvider()
   return (
     <>
       <MetaData />
-      <VStack
-        transition="opacity .75s ease-in-out"
-        opacity={isRouteChanging ? 0 : 1}
-        gap={0}
-        minH="100vh"
-        alignItems="stretch"
-      >
+      <VStack gap={0} minH="100vh" alignItems="stretch">
         {data.sections.map((block: any) => (
           <MapBlock key={block.id} {...block} />
         ))}
