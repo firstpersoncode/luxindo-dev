@@ -1,4 +1,4 @@
-import { LOCATIONS, MAX_PRICE } from '@/modules/options'
+import { LOCATIONS, MAX_PRICES } from '@/modules/options'
 import { GetStaticPropsContext } from 'next'
 
 export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any, payload: any) => {
@@ -56,8 +56,8 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
     // if (filter.price_end) where.and.push({ price: { less_than_equal: filter.price_end } })
     const appContext = resp.props.appContext
     const currency = appContext.currency
-    const idrToUsd = Number(appContext.exchangeRateIDR_USD)
-    const usdToIdr = Number(appContext.exchangeRateUSD_IDR)
+    const idrToUsd = Number(appContext.exchange_rates.idr.usd)
+    const usdToIdr = Number(appContext.exchange_rates.usd.idr)
 
     if (filter.price_start) {
       let priceStartIDR =
@@ -66,62 +66,40 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
         currency === 'USD' ? Number(filter.price_start) : Number(filter.price_start) * idrToUsd
       where.and.push({
         or: [
+          { price: { exists: false } },
+          { currency: { exists: false } },
+          { price: { equals: 0 } },
           {
-            or: [
-              { price: { exists: false } },
-              { currency: { exists: false } },
-              { price: { equals: 0 } },
-              {
-                and: [
-                  { price: { greater_than_equal: priceStartIDR } },
-                  { currency: { equals: 'IDR' } },
-                ],
-              },
+            and: [
+              { price: { greater_than_equal: priceStartIDR } },
+              { currency: { equals: 'IDR' } },
             ],
           },
           {
-            or: [
-              { price: { exists: false } },
-              { currency: { exists: false } },
-              { price: { equals: 0 } },
-              {
-                and: [
-                  { price: { greater_than_equal: priceStartUSD } },
-                  { currency: { equals: 'USD' } },
-                ],
-              },
+            and: [
+              { price: { greater_than_equal: priceStartUSD } },
+              { currency: { equals: 'USD' } },
             ],
           },
         ],
       })
     }
 
-    if (filter.price_end && Number(filter.price_end) !== MAX_PRICE) {
+    if (filter.price_end && Number(filter.price_end) !== MAX_PRICES[currency.toLowerCase()]) {
       let priceEndIDR =
         currency === 'IDR' ? Number(filter.price_end) : Number(filter.price_end) * usdToIdr
       let priceEndUSD =
         currency === 'USD' ? Number(filter.price_end) : Number(filter.price_end) * idrToUsd
       where.and.push({
         or: [
+          { price: { exists: false } },
+          { currency: { exists: false } },
+          { price: { equals: 0 } },
           {
-            or: [
-              { price: { exists: false } },
-              { currency: { exists: false } },
-              { price: { equals: 0 } },
-              {
-                and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
-              },
-            ],
+            and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
           },
           {
-            or: [
-              { price: { exists: false } },
-              { currency: { exists: false } },
-              { price: { equals: 0 } },
-              {
-                and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
-              },
-            ],
+            and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
           },
         ],
       })

@@ -2,7 +2,13 @@ import React, { useState } from 'react'
 import { Flex, Text, Input, Button, Box, VStack } from '@chakra-ui/react'
 import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from './providers'
-import { LOCATIONS, PROPERTY_OWNERSHIP, PROPERTY_TYPES } from '@/modules/options'
+import {
+  LOCATIONS,
+  MAX_PRICES,
+  PRICING_STEPS,
+  PROPERTY_OWNERSHIP,
+  PROPERTY_TYPES,
+} from '@/modules/options'
 import PriceRange from '@/modules/frontend/_components/PriceRange'
 import CheckBoxSelect from '@/modules/frontend/_components/CheckBoxSelect'
 import CheckBoxTreeSelect from '@/modules/frontend/_components/CheckBoxTreeSelect'
@@ -133,8 +139,8 @@ const Form: React.FC = () => {
           label={getLocale('Price Range')}
           placeholder={getLocale('Any')}
           start={filter.price_start as number}
-          end={filter.price_end as number}
-          step={100000000}
+          end={filter.price_end || (MAX_PRICES[currency.toLowerCase()] as number)}
+          step={PRICING_STEPS[currency.toLowerCase()]}
           onChange={([start, end]: any) =>
             setFilter({ price_start: Number(start), price_end: Number(end) })
           }

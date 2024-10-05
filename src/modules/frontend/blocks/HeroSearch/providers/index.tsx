@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { LOCALES } from '@/modules/locales'
 import { useContextProvider as useGlobalContextProvider } from '@/modules/frontend/globals/providers'
 import { useRouter } from 'next/router'
-import { MAX_PRICE, MIN_PRICE } from '@/modules/options'
+import { DEFAULT_CURRENCY, MAX_PRICES, MIN_PRICE } from '@/modules/options'
 
 export interface IContext {
   isReady?: boolean
@@ -30,7 +30,7 @@ const context: IContext = {
     area_2: [],
     sku: '',
     price_start: MIN_PRICE,
-    price_end: MAX_PRICE,
+    price_end: MAX_PRICES['idr'],
   },
   title: '',
   cta: '',
@@ -38,7 +38,7 @@ const context: IContext = {
   search_page_slug: '/search',
   locale: 'en',
   locales: {},
-  currency: 'IDR',
+  currency: DEFAULT_CURRENCY,
   handleSearch: () => {},
   setFilter: () => {},
   getLocale: () => '',

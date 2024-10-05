@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { LOCALES } from '@/modules/locales'
 import { useContextProvider as useGlobalContextProvider } from '@/modules/frontend/globals/providers'
 import { useRouter } from 'next/router'
-import { MAX_PRICE, MIN_PRICE } from '@/modules/options'
+import { DEFAULT_CURRENCY, MAX_PRICES, MIN_PRICE } from '@/modules/options'
 import { search } from './search.service'
 import debounce from 'lodash.debounce'
 
@@ -20,8 +20,9 @@ export interface IContext {
   locales: { [x: string]: { [y: string]: string } }
   cta?: string
   currency: string
-  exchangeRateIDR_USD: number
-  exchangeRateUSD_IDR: number
+  // exchangeRateIDR_USD: number
+  // exchangeRateUSD_IDR: number
+  exchange_rates: any
   handleSearch: () => void
   handleNextPage: () => void
   setFilter: (params: any) => void
@@ -45,16 +46,15 @@ const context: IContext = {
     area_2: [],
     sku: '',
     price_start: MIN_PRICE,
-    price_end: MAX_PRICE,
+    price_end: MAX_PRICES["idr"],
     sort: 'price',
-    agent_id: null
+    agent_id: null,
   },
   locale: 'en',
   locales: {},
   cta: '',
-  currency: 'IDR',
-  exchangeRateIDR_USD: 0.000066,
-  exchangeRateUSD_IDR: 14000,
+  currency: DEFAULT_CURRENCY,
+  exchange_rates: {},
   handleSearch: () => {},
   handleNextPage: () => {},
   setFilter: () => {},
@@ -113,8 +113,8 @@ const useController = (_context: IContext) => {
           ...filter,
           page: p,
           currency: _context.currency,
-          idr_usd: _context.exchangeRateIDR_USD,
-          usd_idr: _context.exchangeRateUSD_IDR,
+          idr_usd: _context.exchange_rates.idr.usd,
+          usd_idr: _context.exchange_rates.usd.idr,
         })
         if (res?.docs) {
           setDocs((arr) => {
@@ -133,8 +133,7 @@ const useController = (_context: IContext) => {
       // isLoading,
       filter,
       _context.currency,
-      _context.exchangeRateIDR_USD,
-      _context.exchangeRateUSD_IDR,
+      _context.exchange_rates,
     ],
   )
 
@@ -229,15 +228,14 @@ export default function Providers({
   children,
   context: _context,
 }: Readonly<{ children: React.ReactNode; context?: IContext }>) {
-  const { locale, currency, exchangeRateUSD_IDR, exchangeRateIDR_USD } = useGlobalContextProvider()
+  const { locale, currency, exchange_rates } = useGlobalContextProvider()
   const value = useController({
     ...context,
     ..._context,
     locale,
     locales: LOCALES,
     currency,
-    exchangeRateUSD_IDR,
-    exchangeRateIDR_USD,
+    exchange_rates,
   })
 
   return <Context.Provider value={value}>{children}</Context.Provider>

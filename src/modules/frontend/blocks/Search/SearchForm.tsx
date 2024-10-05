@@ -24,8 +24,9 @@ import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from './providers'
 import {
   LOCATIONS,
-  MAX_PRICE,
+  MAX_PRICES,
   MIN_PRICE,
+  PRICING_STEPS,
   PROPERTY_OWNERSHIP,
   PROPERTY_TYPES,
 } from '@/modules/options'
@@ -266,8 +267,8 @@ const Form: React.FC = () => {
               label={getLocale('Price Range')}
               placeholder={getLocale('Any')}
               start={filter.price_start as number}
-              end={filter.price_end as number}
-              step={100000000}
+              end={filter.price_end || (MAX_PRICES[currency.toLowerCase()] as number)}
+              step={PRICING_STEPS[currency.toLowerCase()]}
               onChange={([start, end]: any) =>
                 setFilter({ price_start: Number(start), price_end: Number(end) })
               }
@@ -283,7 +284,7 @@ const Form: React.FC = () => {
 }
 
 const Actions: React.FC = () => {
-  const { cta, getLocale, handleSearch, setIsAutoSearch, filter } = useContextProvider()
+  const { cta, getLocale, handleSearch, setIsAutoSearch, filter, currency } = useContextProvider()
   const [open, setOpen] = useState(false)
 
   const selectedFilters = useMemo(() => {
@@ -292,7 +293,14 @@ const Actions: React.FC = () => {
         Array.isArray(filter[key])
           ? filter[key].length > 0
           : filter[key] &&
-            !['all', 'any', '0', MIN_PRICE, MAX_PRICE, String(MAX_PRICE)].includes(filter[key]),
+            ![
+              'all',
+              'any',
+              '0',
+              MIN_PRICE,
+              MAX_PRICES[currency.toLowerCase()],
+              String(MAX_PRICES[currency.toLowerCase()]),
+            ].includes(filter[key]),
       )
       .filter((f) => !['sort', 'area_2', 'agent_id'].includes(f))
 

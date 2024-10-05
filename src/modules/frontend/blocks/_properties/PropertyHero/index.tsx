@@ -10,8 +10,9 @@ interface HeroProps {
   price: number
   currency: string
   images: any[]
-  exchangeRateIDR_USD: number
-  exchangeRateUSD_IDR: number
+  // exchangeRateIDR_USD: number
+  // exchangeRateUSD_IDR: number
+  exchange_rates: any
 }
 
 const Hero: React.FC<HeroProps> = ({
@@ -20,17 +21,21 @@ const Hero: React.FC<HeroProps> = ({
   price,
   currency: _currency,
   images,
-  exchangeRateIDR_USD,
-  exchangeRateUSD_IDR,
+  // exchangeRateIDR_USD,
+  // exchangeRateUSD_IDR,
+  exchange_rates,
 }) => {
   const { currency, getLocale } = useContextProvider()
 
   const convertedPrice = useMemo(() => {
-    if (_currency === 'IDR' && currency === 'USD') return Number(price) * exchangeRateIDR_USD
-    if (_currency === 'USD' && currency === 'IDR') return Number(price) * exchangeRateUSD_IDR
+    // if (_currency === 'IDR' && currency === 'USD') return Number(price) * exchangeRateIDR_USD
+    // if (_currency === 'USD' && currency === 'IDR') return Number(price) * exchangeRateUSD_IDR
+
+    if (_currency && _currency !== currency)
+      return Number(price) * exchange_rates[_currency.toLowerCase()][currency.toLowerCase()]
 
     return Number(price)
-  }, [price, currency, _currency, exchangeRateIDR_USD, exchangeRateUSD_IDR])
+  }, [price, currency, _currency, exchange_rates])
 
   return (
     <Flex
@@ -54,7 +59,7 @@ const Hero: React.FC<HeroProps> = ({
         opacity={0.75}
       />
 
-      <Container  px={{ base: '24px', md: '48px' }} maxW="container.xl">
+      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
         <VStack spacing={4} position="relative" alignItems="center">
           <Text fontSize={{ base: '48px', lg: '60px' }} className="aerotis" textAlign="center">
             {type}
@@ -71,19 +76,21 @@ const Hero: React.FC<HeroProps> = ({
             <Tooltip
               minW="400px"
               bg="brand.background"
-              isDisabled={!price || currency === _currency}
+              isDisabled={!price || !_currency || currency === _currency}
               label={
                 <Box padding="12px 16px">
-                  <Text fontSize="14px" fontWeight="500">
-                    Original listing currency is in {_currency}
-                  </Text>
-                  {!!price && (
+                  {!!_currency && (
+                    <Text fontSize="14px" fontWeight="500">
+                      Original listing currency is in {_currency}
+                    </Text>
+                  )}
+                  {!!price && !!_currency && (
                     <Text fontSize="14px" marginTop="16px">
                       Listed at {_currency} <strong>{price.toLocaleString()}</strong>
                       <br />
                       Converted using {currency} conversion rate at{' '}
                       <strong>
-                        {currency === 'IDR' ? exchangeRateUSD_IDR : exchangeRateIDR_USD}
+                        {exchange_rates[_currency.toLowerCase()][currency.toLowerCase()]}
                       </strong>
                     </Text>
                   )}

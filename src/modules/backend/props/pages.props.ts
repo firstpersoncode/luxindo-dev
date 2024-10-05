@@ -61,6 +61,8 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     }
   }
 
+  if (data.currency) resp.props.appContext.currency = data.currency
+
   if (BLOCKS_HANDLERS.length) {
     for (const getBlockProps of BLOCKS_HANDLERS) {
       await getBlockProps(resp, ctx, data, payload)

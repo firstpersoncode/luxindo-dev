@@ -1,6 +1,16 @@
 export const MIN_PRICE = 0
-export const MAX_PRICE = 100000000000
-// export const MAX_PRICE = 1000000000000
+
+export const DEFAULT_CURRENCY = 'USD'
+
+export const PRICING_STEPS: any = {
+  idr: 100000000,
+  usd: 10000,
+}
+
+export const MAX_PRICES: any = {
+  idr: 100000000000,
+  usd: 10000000,
+}
 
 export const PROPERTY_TYPES = [
   {
@@ -1164,7 +1174,6 @@ export const LOCATIONS = [
         label: 'Watukarung',
         value: 'Watukarung',
       },
-      
     ],
     value: 'EAST JAVA',
   },
@@ -1191,7 +1200,6 @@ export const LOCATIONS = [
         label: 'Negara',
         value: 'Negara',
       },
-     
     ],
     value: 'JEMBRANA AREA',
   },

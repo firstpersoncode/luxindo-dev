@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { LOCATIONS, MAX_PRICE } from '@/modules/options'
+import { DEFAULT_CURRENCY, LOCATIONS, MAX_PRICES } from '@/modules/options'
 import { payload } from '@/app/payload.config'
 
 export const search = async (req: NextRequest) => {
@@ -44,7 +44,7 @@ export const search = async (req: NextRequest) => {
   // if (query.price_start) where.and.push({ price: { greater_than_equal: query.price_start } })
   // if (query.price_end) where.and.push({ price: { less_than_equal: query.price_end } })
 
-  const currency = query.currency || 'IDR'
+  const currency = query.currency || DEFAULT_CURRENCY
   const idrToUsd = Number(query.idr_usd)
   const usdToIdr = Number(query.usd_idr)
 
@@ -55,76 +55,34 @@ export const search = async (req: NextRequest) => {
       currency === 'USD' ? Number(query.price_start) : Number(query.price_start) * idrToUsd
     where.and.push({
       or: [
-        // {
-        //   and: [{ price: { greater_than_equal: priceStartIDR } }, { currency: { equals: 'IDR' } }],
-        // },
-        // {
-        //   and: [{ price: { greater_than_equal: priceStartUSD } }, { currency: { equals: 'USD' } }],
-        // },
-
+        { price: { exists: false } },
+        { currency: { exists: false } },
+        { price: { equals: 0 } },
         {
-          or: [
-            { price: { exists: false } },
-            { currency: { exists: false } },
-            { price: { equals: 0 } },
-            {
-              and: [
-                { price: { greater_than_equal: priceStartIDR } },
-                { currency: { equals: 'IDR' } },
-              ],
-            },
-          ],
+          and: [{ price: { greater_than_equal: priceStartIDR } }, { currency: { equals: 'IDR' } }],
         },
         {
-          or: [
-            { price: { exists: false } },
-            { currency: { exists: false } },
-            { price: { equals: 0 } },
-            {
-              and: [
-                { price: { greater_than_equal: priceStartUSD } },
-                { currency: { equals: 'USD' } },
-              ],
-            },
-          ],
+          and: [{ price: { greater_than_equal: priceStartUSD } }, { currency: { equals: 'USD' } }],
         },
       ],
     })
   }
 
-  if (query.price_end && Number(query.price_end) !== MAX_PRICE) {
+  if (query.price_end && Number(query.price_end) !== MAX_PRICES[currency.toLowerCase()]) {
     let priceEndIDR =
       currency === 'IDR' ? Number(query.price_end) : Number(query.price_end) * usdToIdr
     let priceEndUSD =
       currency === 'USD' ? Number(query.price_end) : Number(query.price_end) * idrToUsd
     where.and.push({
       or: [
-        // {
-        //   and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
-        // },
-        // {
-        //   and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
-        // },
-
+        { price: { exists: false } },
+        { currency: { exists: false } },
+        { price: { equals: 0 } },
         {
-          or: [
-            { price: { exists: false } },
-            { currency: { exists: false } },
-            { price: { equals: 0 } },
-            {
-              and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
-            },
-          ],
+          and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
         },
         {
-          or: [
-            { price: { exists: false } },
-            { currency: { exists: false } },
-            { price: { equals: 0 } },
-            {
-              and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
-            },
-          ],
+          and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
         },
       ],
     })

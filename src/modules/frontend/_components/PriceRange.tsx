@@ -17,7 +17,7 @@ import {
 } from '@chakra-ui/react'
 import Image from './Image'
 import { ChevronDownIcon } from '@chakra-ui/icons'
-import { MAX_PRICE, MIN_PRICE } from '@/modules/options'
+import { DEFAULT_CURRENCY, MAX_PRICES, MIN_PRICE } from '@/modules/options'
 
 const PriceRange: React.FC<any> = ({
   icon,
@@ -32,8 +32,7 @@ const PriceRange: React.FC<any> = ({
   onClose,
 }) => {
   const min = MIN_PRICE
-  const max = MAX_PRICE
-
+  const max = MAX_PRICES[currency ? currency.toLowerCase() : DEFAULT_CURRENCY.toLowerCase()]
   return (
     <Popover onOpen={onOpen} onClose={onClose}>
       <PopoverTrigger>
@@ -55,7 +54,7 @@ const PriceRange: React.FC<any> = ({
               variant="flushed"
               readOnly
               value={
-                start > min || end < max
+                Number(start) > min || Number(end) < max
                   ? [start, end]
                       .map((p) => Number(p).toLocaleString().replace(/,/g, '.'))
                       .join(' - ')
@@ -80,7 +79,7 @@ const PriceRange: React.FC<any> = ({
         <PopoverArrow />
         <PopoverBody background="brand.background" p="18px">
           <VStack spacing={4} align="stretch" width="100%">
-            <HStack gap="8px">
+            {/* <HStack gap="8px">
               <Text color="white" fontSize="16px" fontWeight="400">
                 from{' '}
                 {Number(start ?? min)
@@ -94,7 +93,7 @@ const PriceRange: React.FC<any> = ({
                   .toLocaleString()
                   .replace(/,/g, '.')}
               </Text>
-            </HStack>
+            </HStack> */}
             <Flex>
               <RangeSlider
                 value={[start ?? min, end ?? max]}

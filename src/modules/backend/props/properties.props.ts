@@ -65,6 +65,8 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext) => {
     }
   }
 
+  if (data.currency) resp.props.appContext.currency = data.currency
+
   await getBlocks(resp, data)
 
   for (const getBlockProps of BLOCKS_HANDLERS) {
@@ -86,8 +88,9 @@ async function getBlocks(resp: any, data: any) {
     type: data.type,
     price: data.price,
     currency: data.currency,
-    exchangeRateIDR_USD: resp.props.appContext.exchangeRateIDR_USD,
-    exchangeRateUSD_IDR: resp.props.appContext.exchangeRateUSD_IDR,
+    exchange_rates: resp.props.appContext.exchange_rates,
+    // exchangeRateIDR_USD: resp.props.appContext.exchangeRateIDR_USD,
+    // exchangeRateUSD_IDR: resp.props.appContext.exchangeRateUSD_IDR,
     images: data.images,
   })
 

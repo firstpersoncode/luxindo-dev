@@ -1,10 +1,11 @@
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
-import createPersistedState from 'use-persisted-state';
+// import createPersistedState from 'use-persisted-state'
 import { LOCALES } from '@/modules/locales'
+import { DEFAULT_CURRENCY } from '@/modules/options'
 
-const useCurrencyState = createPersistedState('currency')
+// const useCurrencyState = createPersistedState('currency')
 
 export interface IContext {
   isReady?: boolean
@@ -13,8 +14,9 @@ export interface IContext {
   isScrolledToTop?: boolean
   locales: { [key: string]: { [key: string]: string } }
   locale: string
-  exchangeRateIDR_USD: number
-  exchangeRateUSD_IDR: number
+  // exchangeRateIDR_USD: number
+  // exchangeRateUSD_IDR: number
+  exchange_rates: any
   data: any
   currency: string
   setLocale: (locale: string) => void
@@ -29,9 +31,8 @@ const context: IContext = {
   isScrolledToTop: true,
   locale: 'en',
   locales: {},
-  currency: 'IDR',
-  exchangeRateIDR_USD: 0.000066,
-  exchangeRateUSD_IDR: 14000,
+  currency: DEFAULT_CURRENCY,
+  exchange_rates: { idr: { usd: 0.000066 }, usd: { idr: 14000 } },
   data: {
     appUrl: '',
     header: {},
@@ -51,7 +52,7 @@ const useController = (_context: IContext) => {
   const [locale, setLocale] = useState(_context.locale)
 
   const router = useRouter()
-  const [currency, setCurrency] = useCurrencyState(_context.currency)
+  const [currency, setCurrency] = useState(_context.currency)
 
   useEffect(() => {
     setTimeout(() => {
