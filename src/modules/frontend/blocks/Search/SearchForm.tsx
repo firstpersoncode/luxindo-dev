@@ -49,8 +49,9 @@ const SearchField: React.FC<any> = ({
   subValues,
   onChange,
   disabled,
-}) =>
-  isSelect ? (
+}) => {
+  const { setIsAutoSearch } = useContextProvider()
+  return isSelect ? (
     <CheckBoxSelect
       icon={icon}
       label={label}
@@ -59,6 +60,8 @@ const SearchField: React.FC<any> = ({
       values={value as string[]}
       onChange={onChange}
       disabled={disabled}
+      onOpen={() => setIsAutoSearch(false)}
+      onClose={() => setIsAutoSearch(true)}
     />
   ) : isTreeSelect ? (
     <CheckBoxTreeSelect
@@ -70,6 +73,8 @@ const SearchField: React.FC<any> = ({
       subValues={subValues as string[]}
       onChange={onChange}
       disabled={disabled}
+      onOpen={() => setIsAutoSearch(false)}
+      onClose={() => setIsAutoSearch(true)}
     />
   ) : (
     <>
@@ -81,13 +86,7 @@ const SearchField: React.FC<any> = ({
           </Text>
         </Flex>
       )}
-      <Flex
-        marginTop="16px"
-        fontSize="12px"
-        fontWeight={400}
-        position="relative"
-        overflow="hidden"
-      >
+      <Flex marginTop="16px" fontSize="12px" fontWeight={400} position="relative" overflow="hidden">
         <Input
           variant="flushed"
           value={value as string}
@@ -99,15 +98,16 @@ const SearchField: React.FC<any> = ({
           aria-label="Clear"
           variant="link"
           padding={0}
-          icon={<CloseIcon w={"10px"} h={"10px"} />}
+          icon={<CloseIcon w={'10px'} h={'10px'} />}
           onClick={() => onChange({ target: { value: '' } })}
         />
       </Flex>
     </>
   )
+}
 
 const Form: React.FC = () => {
-  const { getLocale, filter, setFilter, currency } = useContextProvider()
+  const { getLocale, filter, setFilter, currency, setIsAutoSearch } = useContextProvider()
 
   const iconReference = useBreakpointValue(
     {
@@ -272,6 +272,8 @@ const Form: React.FC = () => {
                 setFilter({ price_start: Number(start), price_end: Number(end) })
               }
               currency={currency}
+              onOpen={() => setIsAutoSearch(false)}
+              onClose={() => setIsAutoSearch(true)}
             />
           </Box>
         </>
@@ -450,7 +452,13 @@ const SearchForm: React.FC = () => {
             gap="18px"
           >
             {!filter.sku && <SortForm />}
-            <Text flex={1} textAlign="right" textTransform="uppercase" color="brand.secondary" fontSize="12px">
+            <Text
+              flex={1}
+              textAlign="right"
+              textTransform="uppercase"
+              color="brand.secondary"
+              fontSize="12px"
+            >
               {getLocale('Showing')} {totalDocs} {getLocale('Results')}
             </Text>
           </Flex>

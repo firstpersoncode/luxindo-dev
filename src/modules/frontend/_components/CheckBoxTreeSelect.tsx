@@ -22,10 +22,20 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon, MinusIcon } from '@chakra-ui
 import Image from './Image'
 import { useEffect, useState } from 'react'
 
-
-const CheckBoxTreeSelect: React.FC<any> = ({ icon, label, placeholder, options, values = [], subValues = [], onChange, disabled }) => {
+const CheckBoxTreeSelect: React.FC<any> = ({
+  icon,
+  label,
+  placeholder,
+  options,
+  values = [],
+  subValues = [],
+  onChange,
+  disabled,
+  onOpen,
+  onClose,
+}) => {
   return (
-    <Popover>
+    <Popover onOpen={onOpen} onClose={onClose}>
       <PopoverTrigger>
         <Box pointerEvents={disabled ? 'none' : 'auto'} opacity={disabled ? 0.25 : 1}>
           {icon && (
@@ -152,12 +162,7 @@ const CheckBoxTreeSelect: React.FC<any> = ({ icon, label, placeholder, options, 
 
 export default CheckBoxTreeSelect
 
-function Option({
-  option,
-  values = [],
-  subValues = [],
-  onChange,
-}: any) {
+function Option({ option, values = [], subValues = [], onChange }: any) {
   const [isOpen, setIsOpen] = useState(false)
   const isSelected = !!values.length && values.includes(option.value)
   const hasChildren = option.children && option.children.length > 0

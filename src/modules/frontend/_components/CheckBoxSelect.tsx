@@ -20,9 +20,19 @@ import {
 import { ChevronDownIcon } from '@chakra-ui/icons'
 import Image from './Image'
 
-const CheckBoxSelect: React.FC<any> = ({ icon, label, placeholder, options, values = [], onChange, disabled }) => {
+const CheckBoxSelect: React.FC<any> = ({
+  icon,
+  label,
+  placeholder,
+  options,
+  values = [],
+  onChange,
+  disabled,
+  onOpen,
+  onClose,
+}) => {
   return (
-    <Popover>
+    <Popover onOpen={onOpen} onClose={onClose}>
       <PopoverTrigger>
         <Box pointerEvents={disabled ? 'none' : 'auto'} opacity={disabled ? 0.25 : 1}>
           {icon && (

@@ -28,12 +28,14 @@ const PriceRange: React.FC<any> = ({
   step,
   onChange,
   currency,
+  onOpen,
+  onClose,
 }) => {
   const min = MIN_PRICE
   const max = MAX_PRICE
 
   return (
-    <Popover>
+    <Popover onOpen={onOpen} onClose={onClose}>
       <PopoverTrigger>
         <Box>
           <Flex alignItems="start" gap="8px">
