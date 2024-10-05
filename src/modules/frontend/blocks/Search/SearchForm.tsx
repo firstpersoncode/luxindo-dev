@@ -18,6 +18,7 @@ import {
   Progress,
   Badge,
   Portal,
+  IconButton,
 } from '@chakra-ui/react'
 import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from './providers'
@@ -32,7 +33,7 @@ import PriceRange from '@/modules/frontend/_components/PriceRange'
 import CheckBoxSelect from '@/modules/frontend/_components/CheckBoxSelect'
 import CheckBoxTreeSelect from '@/modules/frontend/_components/CheckBoxTreeSelect'
 import dynamic from 'next/dynamic'
-import { ChevronDownIcon } from '@chakra-ui/icons'
+import { ChevronDownIcon, CloseIcon, DeleteIcon } from '@chakra-ui/icons'
 const Modal = dynamic(() => import('@/modules/frontend/_components/Modal'), {
   ssr: false,
 })
@@ -82,7 +83,6 @@ const SearchField: React.FC<any> = ({
       )}
       <Flex
         marginTop="16px"
-        flexDirection="column"
         fontSize="12px"
         fontWeight={400}
         position="relative"
@@ -94,12 +94,30 @@ const SearchField: React.FC<any> = ({
           placeholder={placeholder}
           onChange={onChange}
         />
+
+        <IconButton
+          aria-label="Clear"
+          variant="link"
+          padding={0}
+          icon={<CloseIcon w={"10px"} h={"10px"} />}
+          onClick={() => onChange({ target: { value: '' } })}
+        />
       </Flex>
     </>
   )
 
 const Form: React.FC = () => {
   const { getLocale, filter, setFilter, currency } = useContextProvider()
+
+  const iconReference = useBreakpointValue(
+    {
+      base: '/icons/quick_reference_all.png',
+      lg: '/icons/quick_reference_all_black.png',
+    },
+    {
+      fallback: 'lg',
+    },
+  )
 
   const iconLocation = useBreakpointValue(
     {
@@ -150,98 +168,114 @@ const Form: React.FC = () => {
       flexWrap="wrap"
       color={{ base: 'white', lg: 'brand.secondary' }}
     >
-      <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
-        <SearchField
-          icon="/icons/space_dashboard_black.png"
-          label={getLocale('Area')}
-          placeholder={getLocale('Any')}
-          isSelect
-          value={[]}
-          options={[]}
-          onChange={({ values, subValues }: any) => null}
-          disabled
-        />
-      </Box>
+      {filter.sku ? (
+        <Box w="100%" flexGrow={1}>
+          <Box w={{ base: '100%', lg: '250px' }}>
+            <SearchField
+              icon={iconReference}
+              label={getLocale('REF. NO')}
+              placeholder={getLocale('e.g. RV392')}
+              value={filter.sku}
+              onChange={(e: any) => setFilter({ sku: e.target.value })}
+            />
+          </Box>
+        </Box>
+      ) : (
+        <>
+          <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
+            <SearchField
+              icon="/icons/space_dashboard_black.png"
+              label={getLocale('Area')}
+              placeholder={getLocale('Any')}
+              isSelect
+              value={[]}
+              options={[]}
+              onChange={({ values, subValues }: any) => null}
+              disabled
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
-        <SearchField
-          icon="/icons/bed_black.png"
-          label={getLocale('Bedroom')}
-          placeholder={getLocale('Any')}
-          isSelect
-          value={[]}
-          options={[]}
-          onChange={({ values, subValues }: any) => null}
-          disabled
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
+            <SearchField
+              icon="/icons/bed_black.png"
+              label={getLocale('Bedroom')}
+              placeholder={getLocale('Any')}
+              isSelect
+              value={[]}
+              options={[]}
+              onChange={({ values, subValues }: any) => null}
+              disabled
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
-        <SearchField
-          icon={iconLocation}
-          label={getLocale('Location')}
-          placeholder={getLocale('Any')}
-          isTreeSelect
-          value={filter.area_1}
-          subValues={filter.area_2}
-          options={LOCATIONS}
-          onChange={({ values, subValues }: any) =>
-            setFilter({ area_1: values, area_2: subValues })
-          }
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
+            <SearchField
+              icon={iconLocation}
+              label={getLocale('Location')}
+              placeholder={getLocale('Any')}
+              isTreeSelect
+              value={filter.area_1}
+              subValues={filter.area_2}
+              options={LOCATIONS}
+              onChange={({ values, subValues }: any) =>
+                setFilter({ area_1: values, area_2: subValues })
+              }
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
-        <SearchField
-          icon={iconKey}
-          label={getLocale('Ownership')}
-          placeholder={getLocale('Any')}
-          isSelect
-          value={filter.ownership}
-          options={PROPERTY_OWNERSHIP.map((o) => o.value)}
-          onChange={(items: any) => setFilter({ ownership: items })}
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: '250px' }} flexGrow={1}>
+            <SearchField
+              icon={iconKey}
+              label={getLocale('Ownership')}
+              placeholder={getLocale('Any')}
+              isSelect
+              value={filter.ownership}
+              options={PROPERTY_OWNERSHIP.map((o) => o.value)}
+              onChange={(items: any) => setFilter({ ownership: items })}
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: 'auto' }} flexGrow={1}>
-        <SearchField
-          icon={iconType}
-          label={getLocale('Type')}
-          placeholder={getLocale('Any')}
-          isSelect
-          value={filter.type}
-          options={PROPERTY_TYPES.map((t) => t.value)}
-          onChange={(items: any) => setFilter({ type: items })}
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: 'auto' }} flexGrow={1}>
+            <SearchField
+              icon={iconType}
+              label={getLocale('Type')}
+              placeholder={getLocale('Any')}
+              isSelect
+              value={filter.type}
+              options={PROPERTY_TYPES.map((t) => t.value)}
+              onChange={(items: any) => setFilter({ type: items })}
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: 'auto' }} flexGrow={1}>
-        <SearchField
-          icon="/icons/nest_multi_room_black.png"
-          label={getLocale('Features')}
-          placeholder={getLocale('Any')}
-          isSelect
-          value={[]}
-          options={[]}
-          onChange={({ values, subValues }: any) => null}
-          disabled
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: 'auto' }} flexGrow={1}>
+            <SearchField
+              icon="/icons/nest_multi_room_black.png"
+              label={getLocale('Features')}
+              placeholder={getLocale('Any')}
+              isSelect
+              value={[]}
+              options={[]}
+              onChange={({ values, subValues }: any) => null}
+              disabled
+            />
+          </Box>
 
-      <Box minW={{ base: '100%', lg: '545px' }} flexGrow={1}>
-        <PriceRange
-          icon={iconPrice}
-          label={getLocale('Price Range')}
-          placeholder={getLocale('Any')}
-          start={filter.price_start as number}
-          end={filter.price_end as number}
-          step={100000000}
-          onChange={([start, end]: any) =>
-            setFilter({ price_start: Number(start), price_end: Number(end) })
-          }
-          currency={currency}
-        />
-      </Box>
+          <Box minW={{ base: '100%', lg: '545px' }} flexGrow={1}>
+            <PriceRange
+              icon={iconPrice}
+              label={getLocale('Price Range')}
+              placeholder={getLocale('Any')}
+              start={filter.price_start as number}
+              end={filter.price_end as number}
+              step={100000000}
+              onChange={([start, end]: any) =>
+                setFilter({ price_start: Number(start), price_end: Number(end) })
+              }
+              currency={currency}
+            />
+          </Box>
+        </>
+      )}
     </Flex>
   )
 }
@@ -396,7 +430,7 @@ const SortForm: React.FC = () => {
 }
 
 const SearchForm: React.FC = () => {
-  const { totalDocs, getLocale, isLoading } = useContextProvider()
+  const { totalDocs, filter, getLocale, isLoading } = useContextProvider()
   return (
     <Box position="relative" zIndex={2}>
       <Collapse in={!isLoading}>
@@ -415,8 +449,8 @@ const SearchForm: React.FC = () => {
             justifyContent="space-between"
             gap="18px"
           >
-            <SortForm />
-            <Text textTransform="uppercase" color="brand.secondary" fontSize="12px">
+            {!filter.sku && <SortForm />}
+            <Text flex={1} textAlign="right" textTransform="uppercase" color="brand.secondary" fontSize="12px">
               {getLocale('Showing')} {totalDocs} {getLocale('Results')}
             </Text>
           </Flex>
