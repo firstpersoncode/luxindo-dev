@@ -15,6 +15,7 @@ import {
   Box,
   Divider,
   Button,
+  Portal,
 } from '@chakra-ui/react'
 
 import { ChevronDownIcon } from '@chakra-ui/icons'
@@ -107,46 +108,48 @@ const CheckBoxSelect: React.FC<any> = ({
           </Flex>
         </Box>
       </PopoverTrigger>
-      <PopoverContent border="none" minW={{ base: '90vw', md: '80vw', lg: '200px' }}>
-        <PopoverArrow />
-        <PopoverBody background="brand.background" p={0} color="white">
-          <Stack p="18px" mt={1} maxH="250px" overflowY="auto" gap="18px">
-            {options.map((option: any, i: number) => (
-              <Checkbox
-                key={i}
-                isChecked={values.includes(option)}
-                colorScheme="primary"
-                onChange={() => {
-                  const currValues = [...values]
-                  if (currValues.includes(option)) {
-                    onChange(currValues.filter((item) => item !== option))
-                  } else {
-                    onChange([...currValues, option])
-                  }
-                }}
-              >
-                <Text fontSize="xs">{option}</Text>
-              </Checkbox>
-            ))}
-          </Stack>
-          <Divider />
-          <Button
-            variant="link"
-            w="full"
-            p="18px"
-            onClick={() => onChange([])}
-            fontSize="xs"
-            gap="4px"
-          >
-            <Box w="20px" h="20px" position="relative">
-              <Image src="/icons/cancel.png" alt="Clear" fill />
-            </Box>
-            <Text color="white" textTransform="uppercase">
-              Clear
-            </Text>
-          </Button>
-        </PopoverBody>
-      </PopoverContent>
+      <Portal>
+        <PopoverContent border="none" minW={{ base: '90vw', md: '80vw', lg: '200px' }}>
+          <PopoverArrow />
+          <PopoverBody background="brand.background" p={0} color="white">
+            <Stack p="18px" mt={1} maxH="250px" overflowY="auto" gap="18px">
+              {options.map((option: any, i: number) => (
+                <Checkbox
+                  key={i}
+                  isChecked={values.includes(option)}
+                  colorScheme="primary"
+                  onChange={() => {
+                    const currValues = [...values]
+                    if (currValues.includes(option)) {
+                      onChange(currValues.filter((item) => item !== option))
+                    } else {
+                      onChange([...currValues, option])
+                    }
+                  }}
+                >
+                  <Text fontSize="xs">{option}</Text>
+                </Checkbox>
+              ))}
+            </Stack>
+            <Divider />
+            <Button
+              variant="link"
+              w="full"
+              p="18px"
+              onClick={() => onChange([])}
+              fontSize="xs"
+              gap="4px"
+            >
+              <Box w="20px" h="20px" position="relative">
+                <Image src="/icons/cancel.png" alt="Clear" fill />
+              </Box>
+              <Text color="white" textTransform="uppercase">
+                Clear
+              </Text>
+            </Button>
+          </PopoverBody>
+        </PopoverContent>
+      </Portal>
     </Popover>
   )
 }

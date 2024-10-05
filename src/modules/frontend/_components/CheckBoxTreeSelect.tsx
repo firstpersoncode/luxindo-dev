@@ -16,6 +16,7 @@ import {
   Divider,
   Button,
   HStack,
+  Portal,
 } from '@chakra-ui/react'
 
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, MinusIcon } from '@chakra-ui/icons'
@@ -115,47 +116,49 @@ const CheckBoxTreeSelect: React.FC<any> = ({
           </Flex>
         </Box>
       </PopoverTrigger>
-      <PopoverContent border="none" minW={{ base: '90vw', md: '80vw', lg: '50vw' }} color="white">
-        <PopoverArrow />
-        <PopoverBody background="brand.background" p={0}>
-          <HStack
-            flexWrap="wrap"
-            alignItems="flex-start"
-            p="18px"
-            mt={1}
-            maxH="400px"
-            overflowY="auto"
-            gap="18px"
-            flexDirection={{ base: 'row', md: 'row', lg: 'row' }}
-          >
-            {options.map((option: any, i: number) => (
-              <Option
-                key={i}
-                option={option}
-                values={values}
-                subValues={subValues}
-                onChange={onChange}
-              />
-            ))}
-          </HStack>
-          <Divider />
-          <Button
-            variant="link"
-            w="full"
-            p="18px"
-            onClick={() => onChange({ values: [], subValues: [] })}
-            fontSize="xs"
-            gap="4px"
-          >
-            <Box w="20px" h="20px" position="relative">
-              <Image src="/icons/cancel.png" alt="Clear" fill />
-            </Box>
-            <Text color="white" textTransform="uppercase">
-              Clear
-            </Text>
-          </Button>
-        </PopoverBody>
-      </PopoverContent>
+      <Portal>
+        <PopoverContent border="none" minW={{ base: '90vw', md: '80vw', lg: '50vw' }} color="white">
+          <PopoverArrow />
+          <PopoverBody background="brand.background" p={0}>
+            <HStack
+              flexWrap="wrap"
+              alignItems="flex-start"
+              p="18px"
+              mt={1}
+              maxH="400px"
+              overflowY="auto"
+              gap="18px"
+              flexDirection={{ base: 'row', md: 'row', lg: 'row' }}
+            >
+              {options.map((option: any, i: number) => (
+                <Option
+                  key={i}
+                  option={option}
+                  values={values}
+                  subValues={subValues}
+                  onChange={onChange}
+                />
+              ))}
+            </HStack>
+            <Divider />
+            <Button
+              variant="link"
+              w="full"
+              p="18px"
+              onClick={() => onChange({ values: [], subValues: [] })}
+              fontSize="xs"
+              gap="4px"
+            >
+              <Box w="20px" h="20px" position="relative">
+                <Image src="/icons/cancel.png" alt="Clear" fill />
+              </Box>
+              <Text color="white" textTransform="uppercase">
+                Clear
+              </Text>
+            </Button>
+          </PopoverBody>
+        </PopoverContent>
+      </Portal>
     </Popover>
   )
 }

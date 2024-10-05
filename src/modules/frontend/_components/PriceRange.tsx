@@ -14,6 +14,7 @@ import {
   RangeSliderThumb,
   HStack,
   Box,
+  Portal,
 } from '@chakra-ui/react'
 import Image from './Image'
 import { ChevronDownIcon } from '@chakra-ui/icons'
@@ -75,11 +76,12 @@ const PriceRange: React.FC<any> = ({
           </Flex>
         </Box>
       </PopoverTrigger>
-      <PopoverContent border="none" minW={{ base: '100vw', md: '500px' }}>
-        <PopoverArrow />
-        <PopoverBody background="brand.background" p="18px">
-          <VStack spacing={4} align="stretch" width="100%">
-            {/* <HStack gap="8px">
+      <Portal>
+        <PopoverContent border="none" minW={{ base: '100vw', md: '500px' }}>
+          <PopoverArrow />
+          <PopoverBody background="brand.background" p="18px">
+            <VStack spacing={4} align="stretch" width="100%">
+              {/* <HStack gap="8px">
               <Text color="white" fontSize="16px" fontWeight="400">
                 from{' '}
                 {Number(start ?? min)
@@ -94,33 +96,34 @@ const PriceRange: React.FC<any> = ({
                   .replace(/,/g, '.')}
               </Text>
             </HStack> */}
-            <Flex>
-              <RangeSlider
-                value={[start ?? min, end ?? max]}
-                min={min}
-                max={max}
-                step={step}
-                onChange={onChange}
-              >
-                <RangeSliderTrack bg="brand.secondary">
-                  <RangeSliderFilledTrack bg="brand.primary" />
-                </RangeSliderTrack>
-                <Steps />
-                <RangeSliderThumb position="relative" zIndex={3} boxSize={6} index={0}>
-                  <Box color="brand.primary">
-                    <Image src="/icons/group.png" alt="PRICE RANGE" width={16} height={16} />
-                  </Box>
-                </RangeSliderThumb>
-                <RangeSliderThumb position="relative" zIndex={3} boxSize={6} index={1}>
-                  <Box color="brand.primary">
-                    <Image src="/icons/group.png" alt="PRICE RANGE" width={16} height={16} />
-                  </Box>
-                </RangeSliderThumb>
-              </RangeSlider>
-            </Flex>
-          </VStack>
-        </PopoverBody>
-      </PopoverContent>
+              <Flex>
+                <RangeSlider
+                  value={[start ?? min, end ?? max]}
+                  min={min}
+                  max={max}
+                  step={step}
+                  onChange={onChange}
+                >
+                  <RangeSliderTrack bg="brand.secondary">
+                    <RangeSliderFilledTrack bg="brand.primary" />
+                  </RangeSliderTrack>
+                  <Steps />
+                  <RangeSliderThumb position="relative" zIndex={3} boxSize={6} index={0}>
+                    <Box color="brand.primary">
+                      <Image src="/icons/group.png" alt="PRICE RANGE" width={16} height={16} />
+                    </Box>
+                  </RangeSliderThumb>
+                  <RangeSliderThumb position="relative" zIndex={3} boxSize={6} index={1}>
+                    <Box color="brand.primary">
+                      <Image src="/icons/group.png" alt="PRICE RANGE" width={16} height={16} />
+                    </Box>
+                  </RangeSliderThumb>
+                </RangeSlider>
+              </Flex>
+            </VStack>
+          </PopoverBody>
+        </PopoverContent>
+      </Portal>
     </Popover>
   )
 }
