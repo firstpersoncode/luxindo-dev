@@ -1,5 +1,5 @@
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 // import createPersistedState from 'use-persisted-state'
 import { LOCALES } from '@/modules/locales'
@@ -109,7 +109,7 @@ export default function Providers({
   context: _context,
 }: Readonly<{ children: React.ReactNode; context?: IContext }>) {
   const value = useController({ ...context, ..._context, locales: LOCALES })
-
+  const ref = useRef<HTMLDivElement>(null)
   const theme = extendTheme({
     colors: {
       primary: {
@@ -124,11 +124,24 @@ export default function Providers({
         background: '#181818',
       },
     },
+    styles: { body: { '--toast-z-index': 'zIndices.toast' } },
   })
 
   return (
-    <ChakraProvider theme={theme} cssVarsRoot="body">
-      <Context.Provider value={value}>{children}</Context.Provider>
+    <ChakraProvider
+      portalZIndex={100}
+      toastOptions={{
+        portalProps: {
+          containerRef: ref,
+        },
+      }}
+      theme={theme}
+      cssVarsRoot="body"
+    >
+      <Context.Provider value={value}>
+        {children}
+        <div ref={ref} />
+      </Context.Provider>
     </ChakraProvider>
   )
 }
