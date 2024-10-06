@@ -50,10 +50,10 @@ const useController = (_context: IContext) => {
   const [isRouteChanging, setIsRouteChanging] = useState(_context.isRouteChanging)
   const [isScrolledToTop, setIsScrolledToTop] = useState(_context.isScrolledToTop)
   const [locale, setLocale] = useState(_context.locale)
-
+  const [previousPathname, setPreviousPathname] = useState('')
   const router = useRouter()
   const [currency, setCurrency] = useState(_context.currency)
-
+  // const [previousPathname, setPreviousPathname] = useState('')
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false)
@@ -66,13 +66,13 @@ const useController = (_context: IContext) => {
     }
     const handleRouteChangeComplete = () => {
       setIsRouteChanging(false)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     router.events.on('routeChangeStart', handleRouteChange)
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
     return () => {
       router.events.off('routeChangeStart', handleRouteChange)
       router.events.off('routeChangeComplete', handleRouteChangeComplete)
+      handleRouteChangeComplete()
     }
   }, [router])
 
@@ -107,7 +107,7 @@ const useController = (_context: IContext) => {
 export default function Providers({
   children,
   context: _context,
-}: Readonly<{ children: React.ReactNode; context?: IContext }>) {
+}: Readonly<{ children: React.ReactNode; context: IContext }>) {
   const value = useController({ ...context, ..._context, locales: LOCALES })
   const ref = useRef<HTMLDivElement>(null)
   const theme = extendTheme({

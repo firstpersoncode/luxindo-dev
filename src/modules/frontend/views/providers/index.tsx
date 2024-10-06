@@ -51,7 +51,7 @@ const useController = (_context: IContext) => {
 export default function Providers({
   children,
   context: _context,
-}: Readonly<{ children: React.ReactNode; context?: IContext }>) {
+}: Readonly<{ children: React.ReactNode; context: IContext }>) {
   const { locale, isRouteChanging } = useGlobalContextProvider()
   const value = useController({
     ...context,

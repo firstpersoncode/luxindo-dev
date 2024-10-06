@@ -23,11 +23,11 @@ export interface IContext {
   // exchangeRateIDR_USD: number
   // exchangeRateUSD_IDR: number
   exchange_rates: any
-  handleSearch: () => void
   handleNextPage: () => void
   setFilter: (params: any) => void
   getLocale: (key: string) => string
   setIsAutoSearch: (value: boolean) => void
+  setCurrency: (currency: string) => void
 }
 
 const context: IContext = {
@@ -49,39 +49,42 @@ const context: IContext = {
     price_end: MAX_PRICES['usd'],
     sort: 'price',
     agent_id: null,
+    currency: DEFAULT_CURRENCY,
   },
   locale: 'en',
   locales: {},
   cta: '',
   currency: DEFAULT_CURRENCY,
   exchange_rates: {},
-  handleSearch: () => {},
   handleNextPage: () => {},
   setFilter: () => {},
   getLocale: () => '',
   setIsAutoSearch: () => {},
+  setCurrency: () => {},
 }
 
 const Context = createContext(context)
 
 const useController = (_context: IContext) => {
-  const { replace, asPath } = useRouter()
+  const { replace, push, asPath } = useRouter()
+
   const [isReady, setIsReady] = useState(_context.isReady)
   const [isLoading, setIsLoading] = useState(_context.isLoading)
   const [isFirstLoad, setIsFirstLoad] = useState(_context.isFirstLoad)
   const [docs, setDocs] = useState(_context.docs)
   const [totalDocs, setTotalDocs] = useState(_context.totalDocs)
   const [filter, _setFilter] = useState(_context.filter)
-  const [lastFilter, setLastFilter] = useState(_context.filter)
+  const [lastFilter, setLastFilter] = useState(null)
   const [isAutoSearch, setIsAutoSearch] = useState(true)
 
-  const [page, setPage] = useState(1)
+  const [page, setPage] = useState(0)
   const [isLastPage, setIsLastPage] = useState(false)
+  const [isSearching, setIsSearching] = useState(false)
 
   const searchParams = useMemo(() => new URLSearchParams(asPath.split('?')[1]), [asPath])
 
   const qsFilter = useMemo(() => {
-    if (!searchParams) return {}
+    if (!searchParams) return { ..._context.filter }
 
     let _filter: any = {
       type: searchParams.get('type'),
@@ -93,12 +96,16 @@ const useController = (_context: IContext) => {
       price_end: searchParams.get('price_end'),
       sort: searchParams.get('sort'),
       agent_id: searchParams.get('agent_id'),
+      currency: searchParams.get('currency'),
     }
 
     Object.keys(_filter).forEach((key) => {
       if (!_filter[key] || _filter[key] === '0' || _filter[key] === 'any' || _filter[key] === 'all')
-        _filter[key] = _context.filter[key]
-      else if (key !== 'sku' && key !== 'sort' && isNaN(_filter[key]))
+        _filter[key] = _context.filter[key] || context.filter[key]
+      else if (
+        !['sort', 'sku', 'currency', 'agent_id', 'page'].includes(key) &&
+        isNaN(_filter[key])
+      )
         _filter[key] = _filter[key].includes('|') ? _filter[key].split('|') : [_filter[key]]
     })
 
@@ -106,111 +113,158 @@ const useController = (_context: IContext) => {
   }, [_context.filter, searchParams])
 
   const createFetchList = useCallback(
-    (p: number) =>
+    (filter: any, page: number) =>
       debounce(async () => {
-        const isDirty = JSON.stringify(filter) !== JSON.stringify(lastFilter)
-
-        if (!isDirty) {
-          setTimeout(() => {
-            setIsLoading(false)
-            if (p === 1) setIsFirstLoad(false)
-          }, 1000)
-          return
-        }
-
-        // if (isLoading) return
         setIsLoading(true)
+
         const res = await search({
           ...filter,
-          page: p,
-          currency: _context.currency,
+          page,
           idr_usd: _context.exchange_rates.idr.usd,
           usd_idr: _context.exchange_rates.usd.idr,
         })
         if (res?.docs) {
           setDocs((arr) => {
-            const currDocs = p > 1 ? [...arr, ...res.docs] : res.docs
+            const currDocs = page > 1 ? [...arr, ...res.docs] : res.docs
             if (currDocs.length === res.totalDocs) setIsLastPage(true)
             return currDocs
           })
           setTotalDocs(res.totalDocs)
         }
-        setTimeout(() => {
-          setIsLoading(false)
-          setIsFirstLoad(false)
-          setLastFilter({ ...filter })
-        }, 1000)
+        setIsLoading(false)
+        setIsFirstLoad(false)
+        setLastFilter(filter)
+        setIsSearching(false)
       }, 500),
-    [
-      // isLoading,
-      filter,
-      lastFilter,
-      _context.currency,
-      _context.exchange_rates,
-    ],
+    [_context.exchange_rates],
   )
-
-  useEffect(() => {
-    const _filter = { ...qsFilter }
-    _setFilter(_filter)
-  }, [qsFilter])
-
-  useEffect(() => {
-    if (!isAutoSearch) return
-    // if (isLoading) return
-    setIsLastPage(false)
-    const fetchList = createFetchList(1)
-    fetchList()
-    setPage(1)
-
-    return () => {
-      fetchList.cancel()
-    }
-  }, [createFetchList, isAutoSearch])
 
   useEffect(() => {
     setIsReady(true)
   }, [])
 
-  const handleSearch = async () => {
-    setIsLastPage(false)
-    let _filter = { ...filter }
-    Object.keys(_filter).forEach((key) => {
-      if (
-        !_filter[key] ||
-        (Array.isArray(_filter[key]) && !_filter[key].length) ||
-        _filter[key] === '0' ||
-        _filter[key] === 'any' ||
-        _filter[key] === 'all'
-      )
-        delete _filter[key]
-      else if (Array.isArray(_filter[key])) _filter[key] = _filter[key].join('|')
-    })
-    setPage(1)
-    replace(
-      {
-        pathname: asPath.split('?')[0],
-        query: _filter,
-      },
-      undefined,
-      { locale: _context.locale },
-    )
-  }
+  useEffect(() => {
+    if (!isReady) return
+    const _filter = { ...qsFilter }
+    // _setFilter((v: any) => ({ ...v, ..._filter }))
+    if (qsFilter.currency) _context.setCurrency(qsFilter.currency)
+    let fetchList: any
+    _setFilter((v: any) => {
+      let currFilter = { ...v, ...qsFilter }
 
-  const handleNextPage = useCallback(async () => {
-    if (isLastPage || isLoading) return
-    setPage((p) => Number(p) + 1)
-  }, [isLoading, isLastPage])
+      fetchList = createFetchList(_filter, 1)
+      fetchList()
+
+      return currFilter
+    })
+
+    return () => {
+      if (fetchList) fetchList.cancel()
+    }
+  }, [isReady, qsFilter, _context.setCurrency, createFetchList])
 
   useEffect(() => {
-    if (page <= 1) return
-    const fetchList = createFetchList(page)
+    _setFilter((v: any) => {
+      let price_start = v.price_start
+      if (price_start && v.currency && v.currency !== _context.currency) {
+        price_start = Math.round(
+          price_start *
+            _context.exchange_rates[v.currency.toLowerCase()][_context.currency.toLowerCase()],
+        )
+      }
+      let price_end = v.price_end
+      if (price_end && v.currency && v.currency !== _context.currency) {
+        price_end = Math.round(
+          price_end *
+            _context.exchange_rates[v.currency.toLowerCase()][_context.currency.toLowerCase()],
+        )
+      }
+
+      return { ...v, price_start, price_end, currency: _context.currency }
+    })
+  }, [_context.currency, _context.exchange_rates])
+
+  const isDirty = useMemo(() => {
+    console.log('_filter', filter)
+    console.log('_lastFilter', lastFilter)
+
+    if (!lastFilter) return true
+    if (Object.keys(lastFilter).length !== Object.keys(filter).length) return true
+    // let _filter = { ...filter }
+    // let _lastFilter: any = { ...lastFilter as any }
+
+    const sortFields = Object.keys(filter)
+    let _lastFilter: any = {}
+    Object.keys(filter).forEach((key) => {
+      if (sortFields.includes(key)) _lastFilter[key] = lastFilter[key]
+    })
+
+    return JSON.stringify(_lastFilter) !== JSON.stringify(filter)
+  }, [filter, lastFilter])
+
+  useEffect(() => {
+    if (!isAutoSearch) return
+    if (!isDirty) return
+
+    setIsLastPage(false)
+    setPage(1)
+    setIsSearching(true)
+  }, [isDirty, isAutoSearch])
+
+  useEffect(() => {
+    if (!isSearching) return
+    if (page === 1) return
+
+    const fetchList = createFetchList(filter, page)
     fetchList()
 
     return () => {
       fetchList.cancel()
+      setIsSearching(false)
     }
-  }, [page, createFetchList])
+  }, [isSearching, page, filter, createFetchList])
+
+  useEffect(() => {
+    if (isFirstLoad) return
+    if (!isSearching) return
+    if (page !== 1) return
+
+    let params = { ...filter }
+    Object.keys(params).forEach((key) => {
+      if (
+        !params[key] ||
+        (Array.isArray(params[key]) && !params[key].length) ||
+        params[key] === '0' ||
+        params[key] === 'any' ||
+        params[key] === 'all'
+      )
+        delete params[key]
+      else if (Array.isArray(params[key])) params[key] = params[key].join('|')
+    })
+
+    const qs =
+      '?' +
+      Object.keys(params)
+        .map((key) => key + '=' + encodeURIComponent(params[key]))
+        .join('&')
+
+    // setIsSearching(false)
+
+    push(
+      {
+        pathname: window.location.pathname,
+        search: qs ? qs : '',
+      },
+      undefined,
+      { shallow: true, scroll: false },
+    )
+  }, [isFirstLoad, isSearching, page, filter, push])
+
+  const handleNextPage = useCallback(() => {
+    if (isLastPage || isLoading) return
+    setPage((p) => Number(p) + 1)
+    setIsSearching(true)
+  }, [isLastPage, isLoading])
 
   const setFilter = (newFilter: any) => {
     _setFilter((v: any) => ({ ...v, ...newFilter }))
@@ -230,7 +284,6 @@ const useController = (_context: IContext) => {
     totalDocs,
     filter,
     setIsAutoSearch,
-    handleSearch,
     handleNextPage,
     setFilter,
     getLocale,
@@ -240,15 +293,25 @@ const useController = (_context: IContext) => {
 export default function Providers({
   children,
   context: _context,
-}: Readonly<{ children: React.ReactNode; context?: IContext }>) {
-  const { locale, currency, exchange_rates } = useGlobalContextProvider()
+}: Readonly<{ children: React.ReactNode; context: IContext }>) {
+  const { locale, currency, exchange_rates, setCurrency } = useGlobalContextProvider()
   const value = useController({
     ...context,
     ..._context,
+    // filter: Object.freeze(Object.assign({}, context.filter, _context.filter)),
+    // filter: {
+    //   ...context.filter,
+    //   ..._context.filter,
+    // },
+    // filter: {
+    //   ...context.filter,
+    //   ..._context.filter,
+    // },
     locale,
     locales: LOCALES,
     currency,
     exchange_rates,
+    setCurrency,
   })
 
   return <Context.Provider value={value}>{children}</Context.Provider>

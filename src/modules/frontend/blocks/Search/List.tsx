@@ -13,7 +13,7 @@ const PropertyList: React.FC = () => {
     // detect if scrolled to element id NextPage
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !isLoading) {
+        if (entries[0].isIntersecting) {
           handleNextPage()
         }
       },
@@ -25,7 +25,7 @@ const PropertyList: React.FC = () => {
     return () => {
       observer.disconnect()
     }
-  }, [isLoading, handleNextPage])
+  }, [handleNextPage])
 
   return (
     <Box my="32px">

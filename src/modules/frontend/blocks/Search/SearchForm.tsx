@@ -284,7 +284,7 @@ const Form: React.FC = () => {
 }
 
 const Actions: React.FC = () => {
-  const { cta, getLocale, handleSearch, setIsAutoSearch, filter, currency } = useContextProvider()
+  const { cta, getLocale, setIsAutoSearch, filter, currency } = useContextProvider()
   const [open, setOpen] = useState(false)
 
   const selectedFilters = useMemo(() => {
@@ -372,7 +372,6 @@ const Actions: React.FC = () => {
             gap="12px"
             onClick={() => {
               setOpen(false)
-              // handleSearch()
               setIsAutoSearch(true)
             }}
             borderRadius={0}

@@ -15,6 +15,7 @@ export interface IContext {
   locale: string
   locales: { [x: string]: { [y: string]: string } }
   currency: string
+  exchange_rates: any
   handleSearch: () => void
   setFilter: (params: any) => void
   getLocale: (key: string) => string
@@ -39,6 +40,7 @@ const context: IContext = {
   locale: 'en',
   locales: {},
   currency: DEFAULT_CURRENCY,
+  exchange_rates: {},
   handleSearch: () => {},
   setFilter: () => {},
   getLocale: () => '',
@@ -58,10 +60,31 @@ const useController = (_context: IContext) => {
     setIsReady(true)
   }, [])
 
-  const { asPath, push } = useRouter()
+  useEffect(() => {
+    _setFilter((v: any) => {
+      let price_start = v.price_start
+      if (price_start && v.currency && v.currency !== _context.currency) {
+        price_start = Math.round(
+          price_start *
+            _context.exchange_rates[v.currency.toLowerCase()][_context.currency.toLowerCase()],
+        )
+      }
+      let price_end = v.price_end
+      if (price_end && v.currency && v.currency !== _context.currency) {
+        price_end = Math.round(
+          price_end *
+            _context.exchange_rates[v.currency.toLowerCase()][_context.currency.toLowerCase()],
+        )
+      }
+
+      return { ...v, price_start, price_end, currency: _context.currency }
+    })
+  }, [_context.currency])
+
+  const { push } = useRouter()
 
   const handleSearch = async () => {
-    let _filter = { ...filter }
+    let _filter = { ...filter, currency: _context.currency, sort: 'price' }
     Object.keys(_filter).forEach((key) => {
       if (
         !_filter[key] ||
@@ -107,9 +130,16 @@ const useController = (_context: IContext) => {
 export default function Providers({
   children,
   context: _context,
-}: Readonly<{ children: React.ReactNode; context?: IContext }>) {
-  const { locale, currency } = useGlobalContextProvider()
-  const value = useController({ ...context, ..._context, locale, locales: LOCALES, currency })
+}: Readonly<{ children: React.ReactNode; context: IContext }>) {
+  const { locale, currency, exchange_rates } = useGlobalContextProvider()
+  const value = useController({
+    ...context,
+    ..._context,
+    locale,
+    locales: LOCALES,
+    currency,
+    exchange_rates,
+  })
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }

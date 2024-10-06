@@ -33,7 +33,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       <Box
         className={`${inter.variable} ${cormorant.variable} ${aerotis.variable}`}
         as="main"
-        transition={isRouteChanging ? 'all 5s' : 'all .5s'}
+        transition={isRouteChanging ? 'all 15s' : 'all .5s'}
         opacity={isRouteChanging ? 0.7 : 1}
         filter={isRouteChanging ? 'blur(1.5px) saturate(0)' : undefined}
       >
@@ -44,7 +44,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         <ContactButton />
         <Box
           opacity={isRouteChanging ? .3 : 0}
-          transition={isRouteChanging ? 'all 5s' : 'all .5s'}
+          transition={isRouteChanging ? 'all 15s' : 'all .5s'}
           bg="brand.primary"
           position="fixed"
           top={0} left={0} right={0} bottom={0}
@@ -55,7 +55,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
       {isRouteChanging && (
         <Box position="fixed" top={0} left={0} right={0}>
-          <Progress size="sm" isIndeterminate colorScheme="primary" />
+          <Progress size="xs" isIndeterminate colorScheme="primary" />
         </Box>
       )}
     </>
