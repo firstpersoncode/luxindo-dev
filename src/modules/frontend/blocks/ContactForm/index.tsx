@@ -1,77 +1,106 @@
-import React from 'react';
-import { Box, Container, Flex, VStack, Text, Input, Textarea, Button, Image } from '@chakra-ui/react';
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import TextInput from '@/modules/frontend/_components/TextInput'
+import Button from '@/modules/frontend/_components/Button'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import Link from 'next/link'
+import MailIcon from '@mui/icons-material/Mail'
+import PhoneIcon from '@mui/icons-material/Phone'
 
-interface ContactFormProps {}
-
-const ContactForm: React.FC<ContactFormProps> = () => {
+const ContactForm: React.FC<any> = ({ email_address, phone_number, title }) => {
+  const { getLocale } = useContextProvider()
   return (
-    <Box py="48px">
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <Flex direction={{ base: 'column', md: 'row' }} gap="40px">
-          <VStack align="flex-start" spacing="238px" flex={1}>
-            <Text fontSize="36px" fontWeight="500" color="#333">
-              CONTACT US
-            </Text>
-            <VStack align="flex-start" spacing="16px">
-              <Flex align="center" gap="8px">
-                <Image src="https://cdn.builder.io/api/v1/image/assets/TEMP/19e02f4ea61319c62247f1ed8a19f5c9d1ef70cefd167eb6364e1aa05af87726?placeholderIfAbsent=true&apiKey=a9b95505e95b4a99931826297eec4185" alt="" w="20px" h="20px" />
-                <Text fontSize="12px" textDecoration="underline" color="#333">
-                  +62 361 934 7277
-                </Text>
-              </Flex>
-              <Flex align="center" gap="8px">
-                <Image src="https://cdn.builder.io/api/v1/image/assets/TEMP/491672c10d5167fcccf290e761f7afa7baea8c51f6c6fccd074f6248b2499113?placeholderIfAbsent=true&apiKey=a9b95505e95b4a99931826297eec4185" alt="" w="20px" h="20px" />
-                <Text fontSize="12px" textDecoration="underline" color="#333">
-                  info@luxindoproperty.com
-                </Text>
-              </Flex>
-            </VStack>
-          </VStack>
-          <VStack align="stretch" spacing="32px" flex={1}>
-            <VStack align="stretch" spacing="16px">
-              <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px" textTransform="uppercase" color="#333">
-                YOUR NAME
-              </Text>
-              <Input placeholder="e.g. John Thomas" fontSize="12px" />
-            </VStack>
-            <Flex gap="48px">
-              <VStack align="stretch" spacing="16px" flex={1}>
-                <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px" textTransform="uppercase" color="#333">
-                  PHONE NUMBER
-                </Text>
-                <Input placeholder="e.g. +62 888 221223" fontSize="12px" />
-              </VStack>
-              <VStack align="stretch" spacing="16px" flex={1}>
-                <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px" textTransform="uppercase" color="#333">
-                  EMAIL
-                </Text>
-                <Input placeholder="e.g. teito@luxindoproperty.com" fontSize="12px" />
-              </VStack>
-            </Flex>
-            <VStack align="stretch" spacing="16px">
-              <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px" textTransform="uppercase" color="#333">
-                MESSAGE
-              </Text>
-              <Textarea placeholder="Type your message..." fontSize="12px" />
-            </VStack>
-            <Button
-              leftIcon={<Image src="https://cdn.builder.io/api/v1/image/assets/TEMP/2c47b988e8bfcb6cb610f9615c77961b998e758fd82abd0dbb7a17944f0f6441?placeholderIfAbsent=true&apiKey=a9b95505e95b4a99931826297eec4185" alt="" w="24px" h="24px" />}
-              bg="#C1A283"
-              color="#FFF"
-              fontSize="24px"
-              fontWeight="600"
-              px="16px"
-              py="8px"
-              alignSelf="flex-start"
-              borderRadius={0}
-            >
-              CONTACT
-            </Button>
-          </VStack>
-        </Flex>
+    <Box sx={{ background: (theme) => theme.palette.background.paper, pb: '300px' }}>
+      <Container maxWidth="lg" sx={{ px: { xs: '24px', md: '48px' } }}>
+        <Box
+          sx={{
+            background: 'white',
+            p: { xs: '18px', lg: '32px' },
+            mt: { xs: '-65px', lg: '-150px' },
+            position: 'relative',
+          }}
+        >
+          <Stack flexDirection={{ xs: 'column', md: 'row' }} alignItems="stretch" gap="48px">
+            <Stack flex={1} justifyContent="space-between">
+              <Typography
+                className="cormorant"
+                fontSize="30px"
+                fontWeight="500"
+                color="#333"
+                mb="32px"
+                textTransform="uppercase"
+              >
+                {title}
+              </Typography>
+
+              <Stack gap="8px">
+                <Link href={`tel:${phone_number}`}>
+                  <Stack flexDirection="row" alignItems="center" gap="8px">
+                    <PhoneIcon />
+                    <Typography fontSize="12px" sx={{ textDecoration: 'underline' }}>
+                      {phone_number}
+                    </Typography>
+                  </Stack>
+                </Link>
+                <Link href={`mailto:${email_address}`}>
+                  <Stack flexDirection="row" alignItems="center" gap="8px">
+                    <MailIcon />
+                    <Typography fontSize="12px" sx={{ textDecoration: 'underline' }}>
+                      {email_address}
+                    </Typography>
+                  </Stack>
+                </Link>
+              </Stack>
+            </Stack>
+            <Stack flex={1} alignItems="stretch" gap="24px">
+              <Stack gap="48px" flex={1} alignItems="stretch">
+                <Stack spacing="16px" alignItems="stretch">
+                  <TextInput
+                    fullWidth
+                    label={getLocale('YOUR NAME')}
+                    placeholder="e.g. John Thomas"
+                  />
+                </Stack>
+                <Stack flexDirection="row" gap="18px">
+                  <Stack spacing="16px" alignItems="stretch" flex="1">
+                    <TextInput
+                      label={getLocale('PHONE NUMBER')}
+                      placeholder="e.g. +62 888 221223"
+                    />
+                  </Stack>
+                  <Stack spacing="16px" alignItems="stretch" flex="1">
+                    <TextInput
+                      label={getLocale('EMAIL')}
+                      placeholder="e.g. teito@luxindoproperty.com"
+                    />
+                  </Stack>
+                </Stack>
+                <Stack spacing="16px" alignItems="stretch">
+                  <TextInput
+                    multi
+                    label={getLocale('MESSAGE')}
+                    placeholder="Type your message..."
+                  />
+                </Stack>
+
+                <Button
+                  sx={{
+                    alignSelf: 'flex-start',
+                  }}
+                  endIcon={<ArrowForwardIcon />}
+                >
+                  {getLocale('Contact')}
+                </Button>
+              </Stack>
+            </Stack>
+          </Stack>
+        </Box>
       </Container>
     </Box>
-  );
-};
+  )
+}
 
-export default ContactForm;
+export default ContactForm

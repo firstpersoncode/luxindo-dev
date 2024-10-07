@@ -1,52 +1,44 @@
 import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import Image from 'next/image'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import TextInput from '@/modules/frontend/_components/TextInput'
+import Button from '@/modules/frontend/_components/Button'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import Link from 'next/link'
+import MailIcon from '@mui/icons-material/Mail'
+import PhoneIcon from '@mui/icons-material/Phone'
 
-interface GoogleMapProps {
-  officeAddress: string
-}
-
-const GoogleMap: React.FC<GoogleMapProps> = ({ officeAddress }) => {
+const MapComponent: React.FC<any> = ({ name, address, lat, lng }) => {
   return (
-    <Box
-      sx={{
-        py: '48px',
-        backgroundColor: 'white',
-        px: { xs: '20px', md: '128px' },
-      }}
-    >
-      <Stack flexDirection="column" maxWidth="1184px" mx="auto">
+    <Box sx={{ background: 'white', pb: '200px' }}>
+      <Container sx={{ px: { xs: '24px', md: '48px' }, mt: '-250px' }} maxWidth="lg">
         <Box
-          sx={{
-            width: '100%',
-            mb: '32px',
-          }}
+          position="relative"
+          width="100%"
+          margin="80px auto 0"
+          pb={{ xs: '100%', md: '64%', lg: '56%' }}
+          mb="32px"
         >
-          {/* <Image
-            src="https://cdn.builder.io/api/v1/image/assets/TEMP/6b96c3ebad9b5ee8a417553670af306169e5b718edf94bbf60cc69dd20e6c247?placeholderIfAbsent=true&apiKey=a9b95505e95b4a99931826297eec4185"
-            alt="Google Map"
-            fill
-            style={{ objectFit: 'contain' }}
-          /> */}
+          <Box position="absolute" width="100%" height="100%" top={0} left={0}>
+            <iframe
+              src={`https://maps.google.com/maps?q=${lat}, ${lng}&z=15&output=embed`}
+              width="100%"
+              height="100%"
+              loading="lazy"
+            ></iframe>
+          </Box>
         </Box>
-        <Stack
-          flexDirection="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
-          flexWrap="wrap"
-          gap={{ xs: '20px', md: '100px' }}
-        >
-          <Typography fontSize="16px" fontWeight="500" letterSpacing="0.8px" color="#333333">
-            OFFICE
-          </Typography>
-          <Typography fontSize="12px" fontWeight="400" color="#333333" maxWidth="230px">
-            {officeAddress}
+        <Stack flexDirection="row" justifyContent="space-between">
+          <Typography textTransform="uppercase">{name}</Typography>
+          <Typography maxWidth="250px" fontSize="12px">
+            {address}
           </Typography>
         </Stack>
-      </Stack>
+      </Container>
     </Box>
   )
 }
 
-export default GoogleMap
+export default MapComponent
