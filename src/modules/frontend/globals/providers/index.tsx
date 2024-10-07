@@ -116,12 +116,27 @@ export default function Providers({
         theme={createTheme({
           typography: {
             fontSize: 16,
-            fontFamily: [
-              inter.style.fontFamily,
-              cormorant.style.fontFamily,
-              aerotis.style.fontFamily,
-            ].join(', '),
+            fontFamily: inter.style.fontFamily,
           },
+
+          components: [
+            'MuiModal',
+            'MuiMenu',
+            'MuiPopover',
+            'MuiTooltip',
+            'MuiSnackbar',
+            'MuiSnackbarContent',
+          ].reduce((acc: any, key) => {
+            acc[key] = {
+              defaultProps: {
+                classes: {
+                  root: `${inter.variable} ${cormorant.variable} ${aerotis.variable}`,
+                },
+              },
+            }
+            return acc
+          }, {}),
+
           palette: {
             primary: {
               main: '#C1A283',
