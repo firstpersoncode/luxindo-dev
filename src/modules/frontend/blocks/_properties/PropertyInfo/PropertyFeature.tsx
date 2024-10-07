@@ -1,18 +1,27 @@
-import React from 'react';
-import { HStack, Text, Image } from '@chakra-ui/react';
+import Typography from '@mui/material/Typography'
+import Stack from '@mui/material/Stack'
+import Image from '@/modules/frontend/_components/Image'
 
 interface PropertyFeatureProps {
-  title: string;
-  icon: any;
+  title: string
+  value: string
+  icon: any
 }
 
-const PropertyFeature: React.FC<PropertyFeatureProps> = ({ title, icon }) => (
-  <HStack spacing={2}>
-    {icon?.url && <Image src={icon.url} alt={icon.alt || ''} boxSize='20px' />}
-    <Text fontSize='12px' textTransform="uppercase" fontWeight='500'>
-      {title}
-    </Text>
-  </HStack>
-);
+const PropertyFeature: React.FC<PropertyFeatureProps> = ({ title, value, icon }) => (
+  <Stack alignItems="flex-end" flexDirection="row" gap="18px">
+    {icon?.url && <Image src={icon.url} alt={icon.alt || ''} boxSize="20px" />}
+    <Stack>
+      {value && (
+        <Typography fontSize="9px" textTransform="uppercase">
+          {title}
+        </Typography>
+      )}
+      <Typography fontSize="12px" textTransform="uppercase">
+        {value || title}
+      </Typography>
+    </Stack>
+  </Stack>
+)
 
-export default PropertyFeature;
+export default PropertyFeature
