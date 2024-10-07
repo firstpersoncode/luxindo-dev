@@ -12,10 +12,13 @@ import {
 import Image from '@/modules/frontend/_components/Image'
 import Modal from '@/modules/frontend/_components/Modal'
 import Slider from 'react-slick'
-import { AddIcon, ChevronLeftIcon, ChevronRightIcon, MinusIcon, RepeatIcon } from '@chakra-ui/icons'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Container from '@mui/material/Container'
 import RefreshIcon from '@mui/icons-material/Refresh'
+import AddIcon from '@mui/icons-material/Add'
+import RemoveIcon from '@mui/icons-material/Remove'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import Button from '@/modules/frontend/_components/Button'
 
 interface GalleryComponentProps {
@@ -115,13 +118,15 @@ const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
               variant="contained"
               onClick={() => setScale((v) => (v += 0.5))}
               startIcon={<AddIcon />}
+              TypographyProps={{ sx: { fontSize: '12px' } }}
             >
               Zoom In
             </Button>
             <Button
               variant="contained"
               onClick={() => setScale((v) => (v > 1 ? (v -= 0.5) : v))}
-              startIcon={<MinusIcon />}
+              startIcon={<RemoveIcon />}
+              TypographyProps={{ sx: { fontSize: '12px' } }}
             >
               Zoom Out
             </Button>
@@ -186,7 +191,7 @@ function NextArrow(props: any) {
       w={30}
       h={30}
       zIndex={3}
-      icon={<ChevronRightIcon color="white" w={30} h={30} />}
+      icon={<ChevronRightIcon sx={{ color: 'white', height: '30px', width: '30px' }} />}
     />
   )
 }
@@ -205,7 +210,7 @@ function PrevArrow(props: any) {
       w={30}
       h={30}
       zIndex={3}
-      icon={<ChevronLeftIcon color="white" w={30} h={30} />}
+      icon={<ChevronLeftIcon sx={{ color: 'white', height: '30px', width: '30px' }} />}
     />
   )
 }

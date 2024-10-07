@@ -102,10 +102,7 @@ async function getBlocks(resp: any, data: any) {
     ],
     amenities: data.amenities,
     sku: data.sku,
-    socmeds:
-      resp.props.appContext.data.footer?.navigation_groups?.find(
-        (group: any) => group.label === 'Social',
-      )?.navigations || [],
+    title: data.title,
     ownership: data.ownership,
     valid_until: data.spaces?.find(
       (space: any) => space.title?.toLowerCase() === 'leasehold valid until',
@@ -118,10 +115,7 @@ async function getBlocks(resp: any, data: any) {
     blockType: 'PropertyGallery',
     images: data.images?.filter((image: any) => !!image.file?.url) || [],
     video: data.video,
-    socmeds:
-      resp.props.appContext.data.footer?.navigation_groups?.find(
-        (group: any) => group.label?.toLowerCase() === 'social',
-      )?.navigations || [],
+    title: data.title,
   })
 
   if (!!Number(data.lat) && !!Number(data.lng)) {

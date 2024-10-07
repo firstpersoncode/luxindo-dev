@@ -103,7 +103,12 @@ const PropertyCard: React.FC<any> = ({
           </Box>
         )}
       </Box>
-      <Stack flex={1} p={4} alignItems="stretch" justifyContent="space-between">
+      <Stack
+        flex={1}
+        p={{ xs: '18px', lg: '32px' }}
+        alignItems="stretch"
+        justifyContent="space-between"
+      >
         <Typography
           className="cormorant"
           fontSize="24px"

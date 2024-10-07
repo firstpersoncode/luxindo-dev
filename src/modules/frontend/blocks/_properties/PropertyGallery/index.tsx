@@ -7,15 +7,15 @@ import ShareSection from './ShareSection';
 interface GalleryProps {
   images: string[];
   video: string;
-  socmeds: any[];
+  title: string;
 }
 
-const Gallery: React.FC<GalleryProps> = ({ images, video, socmeds }) => {
+const Gallery: React.FC<GalleryProps> = ({ images, video, title }) => {
   return (
     <VStack bg="brand.surface" spacing={10} width='100%' pb="64px">
       <GalleryComponent images={images} />
       {video && <VideoSection video={video} />}
-      <ShareSection socmeds={socmeds} />
+      <ShareSection title={title} />
     </VStack>
   );
 };

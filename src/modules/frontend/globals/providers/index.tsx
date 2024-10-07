@@ -5,7 +5,7 @@ import { useRouter } from 'next/router'
 import { LOCALES } from '@/modules/locales'
 import { DEFAULT_CURRENCY } from '@/modules/options'
 import { createTheme, ThemeProvider } from '@mui/material'
-
+import { inter, cormorant, aerotis } from '../fonts'
 // const useCurrencyState = createPersistedState('currency')
 
 export interface IContext {
@@ -48,7 +48,7 @@ const useController = (_context: IContext) => {
   const [locale, setLocale] = useState(_context.locale)
   const router = useRouter()
   const [currency, setCurrency] = useState(_context.currency)
-  
+
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false)
@@ -70,7 +70,6 @@ const useController = (_context: IContext) => {
       handleRouteChangeComplete()
     }
   }, [router])
-
 
   const getLocale = useMemo(() => {
     return (key: string) =>
@@ -112,12 +111,17 @@ export default function Providers({
   })
 
   return (
-    <ChakraProvider
-      theme={theme}
-      cssVarsRoot="body"
-    >
+    <ChakraProvider theme={theme} cssVarsRoot="body">
       <ThemeProvider
         theme={createTheme({
+          typography: {
+            fontSize: 16,
+            fontFamily: [
+              inter.style.fontFamily,
+              cormorant.style.fontFamily,
+              aerotis.style.fontFamily,
+            ].join(', '),
+          },
           palette: {
             primary: {
               main: '#C1A283',
@@ -132,9 +136,7 @@ export default function Providers({
           },
         })}
       >
-        <Context.Provider value={value}>
-          {children}
-        </Context.Provider>
+        <Context.Provider value={value}>{children}</Context.Provider>
       </ThemeProvider>
     </ChakraProvider>
   )

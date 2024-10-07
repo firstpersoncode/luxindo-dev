@@ -11,7 +11,7 @@ const NavItem: React.FC<any> = ({ title, value }) => {
           textTransform="uppercase"
           fontFamily={{ xs: cormorant.style.fontFamily, lg: inter.style.fontFamily }}
           fontSize={{ xs: '30px', md: '48px', lg: '12px' }}
-          fontWeight={600}
+          fontWeight={{xs: 400, lg: 600}}
         >
           {title}
         </Typography>

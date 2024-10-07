@@ -4,7 +4,13 @@ import Typography from '@mui/material/Typography'
 const Button: React.FC<any> = ({ children, ...props }) => {
   return (
     <MuiButton variant="contained" {...props} sx={{ color: 'white', borderRadius: 0, ...props.sx }}>
-      <Typography className="cormorant" fontSize="24px" fontWeight={600}>
+      <Typography
+        {...props.TypographyProps}
+        className="cormorant"
+        fontSize="24px"
+        fontWeight={600}
+        sx={{ fontSize: '24px', fontWeight: 600, ...props.TypographyProps?.sx }}
+      >
         {children}
       </Typography>
     </MuiButton>

@@ -1,9 +1,12 @@
 import React from 'react'
-import { Box, Flex, Text, VStack } from '@chakra-ui/react'
 import Link from 'next/link'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Image from '@/modules/frontend/_components/Image'
 import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import Box from '@mui/material/Box'
+// import Stack from '@mui/material/Stack'
 import TextInput from '@/modules/frontend/_components/TextInput'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Button from '@/modules/frontend/_components/Button'
@@ -18,7 +21,7 @@ interface ContactAgentProps {
 const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, image, pageUrl }) => {
   const { getLocale } = useContextProvider()
   return (
-    <Box bg="brand.background" py="128px">
+    <Box sx={{ background: (theme) => theme.palette.background.default }} py="128px">
       <Container
         sx={{
           pt: '100px',
@@ -26,19 +29,23 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
         }}
         maxWidth="lg"
       >
-        <Flex flexWrap="wrap" justifyContent="space-between" gap={{ base: '40px', md: '100px' }}>
-          <VStack alignItems="flex-start" mb="32px">
-            <Text
+        <Stack
+          flexDirection={{ xs: 'column', md: 'row' }}
+          justifyContent="space-between"
+          gap={{ xs: '40px', md: '100px' }}
+        >
+          <Stack alignItems="flex-start" mb="32px">
+            <Typography
               className="aerotis"
-              fontSize={{ base: '32px', md: '48px', lg: '60px' }}
+              fontSize={{ xs: '32px', md: '48px', lg: '60px' }}
               fontWeight="400"
               color="white"
               mb="64px"
             >
               {getLocale('Contact The Agent')}
-            </Text>
+            </Typography>
             <Link href={pageUrl}>
-              <Flex alignItems="flex-end" gap="24px" flexWrap="wrap">
+              <Stack flexDirection="row" alignItems="flex-end" gap="24px" flexWrap="wrap">
                 {image?.url && (
                   <Image
                     src={image.url}
@@ -48,58 +55,64 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
                     height={160}
                   />
                 )}
-                <VStack alignItems="flex-start" minW="240px" w="276px" spacing="8px">
+                <Stack
+                  
+                  alignItems="flex-start"
+                  spacing="8px"
+                >
                   <Link href={pageUrl}>
-                    <Text
+                    <Typography
                       className="cormorant"
-                      fontSize="30px"
-                      fontWeight="500"
-                      color="brand.primary"
-                      textTransform="uppercase"
+                      sx={{
+                        fontSize: '30px',
+                        fontWeight: '500',
+                        color: (theme) => theme.palette.primary.main,
+                        textTransform: 'uppercase',
+                      }}
                     >
                       {agentName}
-                    </Text>
+                    </Typography>
                   </Link>
-                  <Text fontSize="16px" fontWeight="400" letterSpacing="0.8px" color="white">
+                  <Typography fontSize="16px" fontWeight="400" color="white">
                     {agentTitle}
-                  </Text>
-                </VStack>
-              </Flex>
+                  </Typography>
+                </Stack>
+              </Stack>
             </Link>
-          </VStack>
-          <VStack spacing="48px" alignItems="stretch">
-            <VStack spacing="16px" alignItems="stretch" color="white">
+          </Stack>
+          <Stack gap="48px" flex={1} alignItems="stretch">
+            <Stack spacing="16px" alignItems="stretch" color="white">
               <TextInput
                 fullWidth
                 label={getLocale('YOUR NAME')}
                 placeholder="e.g. John Thomas"
                 darkBg
               />
-            </VStack>
-            <Flex gap="48px">
-              <VStack spacing="16px" alignItems="stretch" flex="1" color="white">
+            </Stack>
+            <Stack gap="48px">
+              <Stack spacing="16px" alignItems="stretch" flex="1" color="white">
                 <TextInput
                   label={getLocale('PHONE NUMBER')}
                   placeholder="e.g. +62 888 221223"
                   darkBg
                 />
-              </VStack>
-              <VStack spacing="16px" alignItems="stretch" flex="1" color="white">
+              </Stack>
+              <Stack spacing="16px" alignItems="stretch" flex="1" color="white">
                 <TextInput
                   label={getLocale('EMAIL')}
                   placeholder="e.g. teito@luxindoproperty.com"
                   darkBg
                 />
-              </VStack>
-            </Flex>
-            <VStack spacing="16px" alignItems="stretch" color="white">
+              </Stack>
+            </Stack>
+            <Stack spacing="16px" alignItems="stretch" color="white">
               <TextInput
                 multi
                 label={getLocale('MESSAGE')}
                 placeholder="Type your message..."
                 darkBg
               />
-            </VStack>
+            </Stack>
 
             <Button
               sx={{
@@ -109,8 +122,8 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
             >
               {getLocale('SUBMIT')}
             </Button>
-          </VStack>
-        </Flex>
+          </Stack>
+        </Stack>
       </Container>
     </Box>
   )

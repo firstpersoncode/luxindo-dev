@@ -1,17 +1,25 @@
-import React from 'react'
-import { Box, Flex, Text, VStack, HStack, Divider, Grid } from '@chakra-ui/react'
+import { HStack, Divider, Grid } from '@chakra-ui/react'
 import PropertyFeature from './PropertyFeature'
 import PropertyStat from './PropertyStat'
 import Link from 'next/link'
-import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Container from '@mui/material/Container'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import KeyIcon from '@mui/icons-material/Key'
+import IconButton from '@mui/material/IconButton'
+import InstagramIcon from '@mui/icons-material/Instagram'
+import FacebookIcon from '@mui/icons-material/Facebook'
+import XIcon from '@mui/icons-material/X'
+import { useMemo } from 'react'
+import { useRouter } from 'next/router'
 
 interface InfoProps {
   amenities: any[]
   info: any[]
   sku: string
-  socmeds: any[]
+  title: string
   ownership: string
   valid_until: string
   descriptions: string
@@ -26,49 +34,82 @@ const Info: React.FC<InfoProps> = ({
   valid_until,
   descriptions,
   currency,
-  socmeds,
+  title,
 }) => {
   const { getLocale } = useContextProvider()
+  const { asPath } = useRouter()
+  const shareButtons = useMemo(() => {
+    const socmeds = [
+      {
+        url: 'https://www.instagram.com',
+        icon: InstagramIcon,
+      },
+      {
+        url:
+          typeof window !== 'undefined'
+            ? `https://www.facebook.com/sharer/sharer.php?display=popup&redirect_uri=http%3A%2F%2Fwww.facebook.com&u=${encodeURIComponent(
+                window.location.href,
+              )}`
+            : `https://www.facebook.com/sharer/sharer.php?display=popup&redirect_uri=http%3A%2F%2Fwww.facebook.com&u=${encodeURIComponent(
+                process.env.NEXT_PUBLIC_APP_URL + asPath,
+              )}`,
+        icon: FacebookIcon,
+      },
+      {
+        url:
+          typeof window !== 'undefined'
+            ? `https://x.com/intent/tweet?text=${encodeURIComponent(
+                title,
+              )}&url=${encodeURIComponent(window.location.href)}`
+            : `https://x.com/intent/tweet?text=${encodeURIComponent(
+                title,
+              )}&url=${encodeURIComponent(process.env.NEXT_PUBLIC_APP_URL + asPath)}`,
+        icon: XIcon,
+      },
+    ]
+
+    return socmeds
+  }, [])
   return (
-    <Box bg="brand.surface" position="relative">
+    <Box sx={{ background: (theme) => theme.palette.background.paper, position: 'relative' }}>
       <Container sx={{ px: { xs: '24px', md: '48px' } }} maxWidth="lg">
         <Box mt="-200px">
-          <Flex
-            display={{ base: 'none', lg: 'flex' }}
+          <Stack
+            display={{ xs: 'none', lg: 'flex' }}
+            flexDirection="row"
             justifyContent="space-between"
             flexWrap="wrap"
             mb="32px"
           >
-            <Flex alignItems="center" gap="18px">
-              <Text fontSize="16px" fontWeight="500" color="white">
+            <Stack flexDirection="row" alignItems="center" gap="18px">
+              <Typography fontSize="16px" fontWeight="500" color="white">
                 {getLocale('REFERENCE CODE:')}
-              </Text>
-              <Text className="cormorant" fontSize="24px" fontWeight="600" color="white">
+              </Typography>
+              <Typography className="cormorant" fontSize="24px" fontWeight="600" color="white">
                 {sku}
-              </Text>
-            </Flex>
-            <Flex alignItems="flex-start" gap="18px">
-              <Text fontSize="16px" fontWeight="500" color="white">
+              </Typography>
+            </Stack>
+            <Stack flexDirection="row" alignItems="center" gap="18px">
+              <Typography fontSize="16px" fontWeight="500" color="white">
                 {getLocale('SHARE')}
-              </Text>
-              <HStack spacing="18px">
-                {socmeds.map((socmed, index) => (
-                  <Link key={index} href={socmed.value}>
-                    {socmed.icon?.url && (
-                      <Image
-                        src={socmed.icon.url}
-                        alt={socmed.icon.alt || ''}
-                        width={24}
-                        height={24}
-                      />
-                    )}
-                  </Link>
+              </Typography>
+              <Stack flexDirection="row" alignItems="center" gap="8px">
+                {shareButtons.map((socmed, index) => (
+                  <IconButton
+                    key={index}
+                    size="small"
+                    LinkComponent={Link}
+                    href={socmed.url}
+                    target="_blank"
+                  >
+                    <socmed.icon sx={{ color: 'white' }} height="24px" width="24px" />
+                  </IconButton>
                 ))}
-              </HStack>
-            </Flex>
-          </Flex>
+              </Stack>
+            </Stack>
+          </Stack>
 
-          <Box bg="white" p={8}>
+          <Box sx={{ background: 'white', p: { xs: '18px', lg: '32px' } }}>
             <Grid
               templateColumns={{
                 base: 'repeat(2, 1fr)',
@@ -82,16 +123,25 @@ const Info: React.FC<InfoProps> = ({
               ))}
             </Grid>
 
-            <Box bg="brand.surface" mt={14} p={4} position="relative">
-              <Flex justifyContent="space-between" alignItems="flex-start" flexWrap="wrap">
-                <HStack mb="18px">
-                  <Image src="/icons/key_black.png" width={24} height={24} />
-                  <Text fontSize="12px" fontWeight="500" letterSpacing="1.2px">
+            <Box
+              sx={{ background: (theme) => theme.palette.background.paper, position: 'relative' }}
+              mt={'32px'}
+              p={'24px'}
+            >
+              <Stack
+                flexDirection={{ xs: 'column', md: 'row' }}
+                justifyContent="space-between"
+                alignItems="flex-start"
+                flexWrap="wrap"
+              >
+                <Stack alignItems="center" gap="8px" mb="18px" flexDirection="row">
+                  <KeyIcon height={'24px'} width={'24px'} />
+                  <Typography fontSize="12px" fontWeight="500" letterSpacing="1.2px">
                     {getLocale('OWNERSHIP')}
-                  </Text>
-                </HStack>
+                  </Typography>
+                </Stack>
                 <Box textAlign={{ base: 'left', lg: 'right' }}>
-                  <Text
+                  <Typography
                     fontSize="24px"
                     textTransform="uppercase"
                     className="cormorant"
@@ -99,14 +149,14 @@ const Info: React.FC<InfoProps> = ({
                     color="#257BDF"
                   >
                     {ownership}
-                  </Text>
+                  </Typography>
                   {valid_until && (
-                    <Text fontSize="14px" mt={2}>
+                    <Typography fontSize="14px" mt={2}>
                       Valid until {valid_until}
-                    </Text>
+                    </Typography>
                   )}
                 </Box>
-              </Flex>
+              </Stack>
             </Box>
 
             <Box
@@ -123,9 +173,9 @@ const Info: React.FC<InfoProps> = ({
               dangerouslySetInnerHTML={{ __html: descriptions }}
             />
 
-            <Text mt={8} fontWeight="600" fontSize="14px">
+            <Typography mt={8} fontWeight="600" fontSize="14px">
               {getLocale('Original listing currency is in')} {currency}.
-            </Text>
+            </Typography>
 
             <Divider my={14} borderColor="#DCE0E5" />
 

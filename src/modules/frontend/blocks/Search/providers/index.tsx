@@ -20,8 +20,6 @@ export interface IContext {
   locales: { [x: string]: { [y: string]: string } }
   cta?: string
   currency: string
-  // exchangeRateIDR_USD: number
-  // exchangeRateUSD_IDR: number
   exchange_rates: any
   handleNextPage: () => void
   setFilter: (params: any) => void
@@ -112,6 +110,18 @@ const useController = (_context: IContext) => {
     return _filter
   }, [_context.filter, searchParams])
 
+  const isDirty = useMemo(() => {
+    if (!lastFilter) return false
+    if (Object.keys(lastFilter).length !== Object.keys(filter).length) return true
+    const sortFields = Object.keys(filter)
+    let _lastFilter: any = {}
+    Object.keys(filter).forEach((key) => {
+      if (sortFields.includes(key)) _lastFilter[key] = lastFilter[key]
+    })
+
+    return JSON.stringify(_lastFilter) !== JSON.stringify(filter)
+  }, [filter, lastFilter])
+
   const createFetchList = useCallback(
     (filter: any, page: number) =>
       debounce(async () => {
@@ -139,19 +149,34 @@ const useController = (_context: IContext) => {
     [_context.exchange_rates],
   )
 
+  const handleNextPage = useCallback(() => {
+    if (isLastPage || isLoading) return
+    setPage((p) => Number(p) + 1)
+    setIsSearching(true)
+  }, [isLastPage, isLoading])
+
+  const setFilter = (newFilter: any) => {
+    _setFilter((v: any) => ({ ...v, ...newFilter }))
+  }
+
+  const getLocale = useMemo(() => {
+    return (key: string) =>
+      _context.locales[key]?.[_context.locale as string] || _context.locales[key]?.['en'] || key
+  }, [_context.locales, _context.locale])
+
   useEffect(() => {
     setIsReady(true)
   }, [])
 
   useEffect(() => {
-    const _filter = { ...qsFilter }
-    // _setFilter((v: any) => ({ ...v, ..._filter }))
-    if (qsFilter.currency) _context.setCurrency(qsFilter.currency)
+    if (!isReady) return
+    if (!isFirstLoad) return
+
     let fetchList: any
     _setFilter((v: any) => {
       let currFilter = { ...v, ...qsFilter }
 
-      fetchList = createFetchList(_filter, 1)
+      fetchList = createFetchList(currFilter, 1)
       fetchList()
 
       return currFilter
@@ -160,7 +185,11 @@ const useController = (_context: IContext) => {
     return () => {
       if (fetchList) fetchList.cancel()
     }
-  }, [qsFilter, _context.setCurrency, createFetchList])
+  }, [isReady, isFirstLoad, qsFilter, createFetchList])
+
+  useEffect(() => {
+    if (qsFilter.currency) _context.setCurrency(qsFilter.currency)
+  }, [qsFilter.currency, _context.setCurrency])
 
   useEffect(() => {
     _setFilter((v: any) => {
@@ -183,18 +212,6 @@ const useController = (_context: IContext) => {
     })
   }, [_context.currency, _context.exchange_rates])
 
-  const isDirty = useMemo(() => {
-    if (!lastFilter) return true
-    if (Object.keys(lastFilter).length !== Object.keys(filter).length) return true
-    const sortFields = Object.keys(filter)
-    let _lastFilter: any = {}
-    Object.keys(filter).forEach((key) => {
-      if (sortFields.includes(key)) _lastFilter[key] = lastFilter[key]
-    })
-
-    return JSON.stringify(_lastFilter) !== JSON.stringify(filter)
-  }, [filter, lastFilter])
-
   useEffect(() => {
     if (!isAutoSearch) return
     if (!isDirty) return
@@ -204,9 +221,9 @@ const useController = (_context: IContext) => {
     setIsSearching(true)
   }, [isDirty, isAutoSearch])
 
-  
-
   useEffect(() => {
+    if (!isAutoSearch) return
+    if (!isDirty) return
     if (isFirstLoad) return
     if (!isSearching) return
     if (page !== 1) return
@@ -240,7 +257,7 @@ const useController = (_context: IContext) => {
       undefined,
       { shallow: true, scroll: false },
     )
-  }, [isFirstLoad, isSearching, page, filter, push])
+  }, [isAutoSearch, isDirty, isFirstLoad, isSearching, page, filter])
 
   useEffect(() => {
     if (!isSearching) return
@@ -254,21 +271,6 @@ const useController = (_context: IContext) => {
       setIsSearching(false)
     }
   }, [isSearching, page, filter, createFetchList])
-
-  const handleNextPage = useCallback(() => {
-    if (isLastPage || isLoading) return
-    setPage((p) => Number(p) + 1)
-    setIsSearching(true)
-  }, [isLastPage, isLoading])
-
-  const setFilter = (newFilter: any) => {
-    _setFilter((v: any) => ({ ...v, ...newFilter }))
-  }
-
-  const getLocale = useMemo(() => {
-    return (key: string) =>
-      _context.locales[key]?.[_context.locale as string] || _context.locales[key]?.['en'] || key
-  }, [_context.locales, _context.locale])
 
   return {
     ..._context,
@@ -293,15 +295,6 @@ export default function Providers({
   const value = useController({
     ...context,
     ..._context,
-    // filter: Object.freeze(Object.assign({}, context.filter, _context.filter)),
-    // filter: {
-    //   ...context.filter,
-    //   ..._context.filter,
-    // },
-    // filter: {
-    //   ...context.filter,
-    //   ..._context.filter,
-    // },
     locale,
     locales: LOCALES,
     currency,

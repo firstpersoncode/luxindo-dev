@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import BannerSlider from './BannerSlider'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Tooltip from '@mui/material/Tooltip'
@@ -31,6 +31,10 @@ const Hero: React.FC<HeroProps> = ({
   // exchangeRateUSD_IDR,
   exchange_rates,
 }) => {
+  const [open, setOpen] = useState(false)
+  const onOpen = () => setOpen(true)
+  const onClose = () => setOpen(false)
+
   const { currency, getLocale } = useContextProvider()
 
   const convertedPrice = useMemo(() => {
@@ -88,6 +92,8 @@ const Hero: React.FC<HeroProps> = ({
               {title}
             </Typography>
             <Tooltip
+              open={open}
+              onClose={onClose}
               PopperProps={{
                 sx: {
                   '& .MuiTooltip-tooltip': {
@@ -107,7 +113,7 @@ const Hero: React.FC<HeroProps> = ({
                       Original listing currency is in {_currency}
                     </Typography>
                   )}
-                  {!!price && !!_currency && (
+                  {!!price && !!_currency && _currency !== currency && (
                     <Typography fontSize="14px" marginTop="16px">
                       Listed at {_currency} <strong>{price.toLocaleString()}</strong>
                       <br />
@@ -121,6 +127,7 @@ const Hero: React.FC<HeroProps> = ({
               }
             >
               <Button
+                onClick={onOpen}
                 endIcon={
                   <Stack flexDirection="row" gap="8px">
                     <Divider
