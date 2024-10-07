@@ -22,9 +22,9 @@ a {
 }
 
 .cormorant {
-  font-family: var(--font-cormorant);
+  font-family: var(--font-cormorant) !important;
 }
 
 .aerotis {
-  font-family: var(--font-aerotis);
+  font-family: var(--font-aerotis) !important;
 }
