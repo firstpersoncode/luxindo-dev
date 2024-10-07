@@ -1,11 +1,11 @@
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
-// import createPersistedState from 'use-persisted-state'
 import { LOCALES } from '@/modules/locales'
 import { DEFAULT_CURRENCY } from '@/modules/options'
 import { createTheme, ThemeProvider } from '@mui/material'
-import { inter, cormorant, aerotis } from '../fonts'
+import { inter, cormorant, aerotis } from '@/modules/frontend/fonts'
+// import createPersistedState from 'use-persisted-state'
 // const useCurrencyState = createPersistedState('currency')
 
 export interface IContext {

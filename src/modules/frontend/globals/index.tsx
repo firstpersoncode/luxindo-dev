@@ -2,7 +2,6 @@ import Header from '@/modules/frontend/_components/Header'
 import Footer from '@/modules/frontend/_components/Footer'
 import Providers, { IContext, useContextProvider } from './providers'
 import ContactButton from '@/modules/frontend/_components/ContactButton'
-import { aerotis, cormorant, inter } from './fonts'
 import Box from '@mui/material/Box'
 import LinearProgress from '@mui/material/LinearProgress'
 
@@ -25,7 +24,6 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Box
-        className={`${inter.variable} ${cormorant.variable} ${aerotis.variable}`}
         component="main"
         sx={{
           transition: isRouteChanging ? 'all 15s' : 'all .5s',
