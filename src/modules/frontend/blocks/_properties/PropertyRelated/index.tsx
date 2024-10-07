@@ -18,7 +18,7 @@ const List: React.FC<any> = ({ type, ownership, area_1, area_2, properties }) =>
           textAlign="right"
           fontSize={{ base: '36px', md: '48px', lg: '64px' }}
         >
-          You Might Like
+          {getLocale("You Might Like")}
         </Text>
         <Box
           display="grid"

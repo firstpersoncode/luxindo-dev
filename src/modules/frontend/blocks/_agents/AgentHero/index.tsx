@@ -1,49 +1,59 @@
-import React from 'react';
-import { Box, Container, Heading, Text, VStack } from '@chakra-ui/react';
-import Image from '@/modules/frontend/_components/Image';
-import { useContextProvider } from '@/modules/frontend/globals/providers';
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Image from '@/modules/frontend/_components/Image'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import { Typography } from '@mui/material'
 
 interface HeroAgentProps {
-  image: any;
-  title: string;
-  name: string;
+  image: any
+  name: string
 }
 
-const HeroAgent: React.FC<HeroAgentProps> = ({ image, title, name }) => {
-  const { locale, getLocale } = useContextProvider();
+const HeroAgent: React.FC<HeroAgentProps> = ({ image, name }) => {
+  const { getLocale } = useContextProvider()
   return (
-    <Box position='relative' h='65vh' width='100%'>
+    <Box
+      position="relative"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      height="65vh"
+      width="100%"
+      sx={{
+        background: (theme) => theme.palette.background.default,
+      }}
+    >
       {image?.url && (
-        <Image
-          src={image.url}
-          alt={image.alt || ''}
-          fill
-          style={{ objectFit: 'cover', objectPosition: 'center' }}
-        />
+        <Image src={image.url} alt={image.alt || ''} fill style={{ objectFit: 'cover' }} />
       )}
-      <Container
-        maxW='container.xl'
-        height='100%'
-        position='relative'
-        display='flex'
-        alignItems='center'
-        justifyContent='center'
-        px={{ base: '24px', md: '48px' }}
-      >
-        <VStack spacing={4} align='center'>
-          <Heading as='h2' fontSize='90px' fontWeight='400' color='#FFFFFF'>
-            {getLocale('Agent')}
-          </Heading>
-          <Heading as='h1' fontSize='48px' fontWeight='500' color='#FFFFFF'>
-            {name}
-          </Heading>
-          <Text fontSize='16px' fontWeight='400' color='#FFFFFF'>
-            {title}
-          </Text>
-        </VStack>
-      </Container>
-    </Box>
-  );
-};
 
-export default HeroAgent;
+      <Box
+        position="absolute"
+        top={0}
+        left={0}
+        width="100%"
+        height="100%"
+        sx={{
+          background: 'rgba(0,0,0,0.75)',
+        }}
+      />
+
+      <Stack position="relative" alignItems="center" zIndex={10}>
+        <Typography className="aerotis" color="white" fontSize={{ xs: '36px', lg: '64px' }}>
+          {getLocale('Agent')}
+        </Typography>
+        <Typography
+          className="cormorant"
+          textAlign="center"
+          textTransform="uppercase"
+          fontSize={{ xs: '36px', lg: '48px' }}
+          color="white"
+        >
+          {name}
+        </Typography>
+      </Stack>
+    </Box>
+  )
+}
+
+export default HeroAgent

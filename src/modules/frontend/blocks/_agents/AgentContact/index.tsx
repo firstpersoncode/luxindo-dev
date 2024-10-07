@@ -1,123 +1,105 @@
-import React from 'react';
-import {
-  Box,
-  Container,
-  Flex,
-  VStack,
-  Text,
-  Input,
-  Textarea,
-  Button,
-} from '@chakra-ui/react';
-import Image from '@/modules/frontend/_components/Image';
-
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Image from '@/modules/frontend/_components/Image'
+import Typography from '@mui/material/Typography'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import TextInput from '@/modules/frontend/_components/TextInput'
+import Button from '@/modules/frontend/_components/Button'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 interface ContactAgentProps {
-  image: any;
+  image: any
 }
 
 const ContactAgent: React.FC<ContactAgentProps> = ({ image }) => {
+  const { getLocale } = useContextProvider()
   return (
-    <Container maxW='container.xl' py={16}>
-      <Flex direction={{ base: 'column', md: 'row' }} gap={12}>
-        <VStack flex={1} align='stretch' spacing={8}>
-          <Text fontSize='30px' fontWeight='500' color='#333'>
-            CONTACT AGENT
-          </Text>
-          <VStack as='form' alignItems="flex-start" spacing={8}>
-            <InputField label='YOUR NAME' placeholder='e.g. John Thomas' />
-            <Flex gap={6}>
-              <InputField
-                label='PHONE NUMBER'
-                placeholder='e.g. +62 888 221223'
-              />
-              <InputField
-                label='EMAIL'
-                placeholder='e.g. teito@luxindoproperty.com'
-              />
-            </Flex>
-            <InputField
-              label='MESSAGE'
-              placeholder='Type your message...'
-              isTextarea
-            />
-            <Button
-              alignSelf='flex-start'
-              bg='#C1A283'
-              color='#FFF'
-              fontSize='24px'
-              fontWeight='600'
-              px={4}
-              py={2}
-              _hover={{ bg: '#A88A6E' }}
-            >
-              CONTACT
-            </Button>
-          </VStack>
-        </VStack>
-        {image?.url && (
-          <Box flex={1}>
-            <Image
-              src={image.url}
-              alt={image.alt || ''}
+    <Box sx={{ background: (theme) => theme.palette.background.paper }}>
+      <Container maxWidth="lg" sx={{ px: { xs: '24px', md: '48px' } }}>
+        <Box
+          sx={{
+            background: 'white',
+            p: { xs: '18px', lg: '32px' },
+            mt: { xs: '-65px', lg: '-150px' },
+            position: 'relative',
+          }}
+        >
+          <Stack flexDirection={{ xs: 'column', md: 'row' }} gap="48px">
+            <Stack flex={1} alignItems="stretch" gap="24px">
+              <Typography
+                className="cormorant"
+                fontSize="30px"
+                fontWeight="500"
+                color="#333"
+                mb="32px"
+              >
+                {getLocale('CONTACT AGENT')}
+              </Typography>
+              <Stack gap="48px" flex={1} alignItems="stretch">
+                <Stack spacing="16px" alignItems="stretch">
+                  <TextInput
+                    fullWidth
+                    label={getLocale('YOUR NAME')}
+                    placeholder="e.g. John Thomas"
+                  />
+                </Stack>
+                <Stack flexDirection="row" gap="18px">
+                  <Stack spacing="16px" alignItems="stretch" flex="1">
+                    <TextInput
+                      label={getLocale('PHONE NUMBER')}
+                      placeholder="e.g. +62 888 221223"
+                    />
+                  </Stack>
+                  <Stack spacing="16px" alignItems="stretch" flex="1">
+                    <TextInput
+                      label={getLocale('EMAIL')}
+                      placeholder="e.g. teito@luxindoproperty.com"
+                    />
+                  </Stack>
+                </Stack>
+                <Stack spacing="16px" alignItems="stretch">
+                  <TextInput
+                    multi
+                    label={getLocale('MESSAGE')}
+                    placeholder="Type your message..."
+                  />
+                </Stack>
 
-              width={240}
-              height={240}
-            />
-          </Box>
-        )}
-      </Flex>
-      <Text fontSize='14px' color='#333' mt={12} lineHeight='1.5'>
-        Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-        accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab
-        illo inventore veritatis et quasi architecto beatae vitae dicta sunt
-        explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut
-        odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
-        voluptatem sequi nesciunt.
-        <br />
-        <br />
-        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet,
-        consectetur, adipisci velit, sed quia non numquam eius modi tempora
-        incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim
-        ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-        laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel
-        eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-        molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas
-        nulla pariatur
-      </Text>
-    </Container>
-  );
-};
-
-interface InputFieldProps {
-  label: string;
-  placeholder: string;
-  isTextarea?: boolean;
+                <Button
+                  sx={{
+                    alignSelf: 'flex-start',
+                  }}
+                  endIcon={<ArrowForwardIcon />}
+                >
+                  {getLocale('SUBMIT')}
+                </Button>
+              </Stack>
+            </Stack>
+            {image?.url && (
+              <Box position="relative" flex={1} height="auto" pb={{xs: "100%", lg: 0}}>
+                <Image src={image.url} alt={image.alt || ''} fill style={{ objectFit: 'cover' }} />
+              </Box>
+            )}
+          </Stack>
+          <Typography fontSize="14px" color="#333" mt={12} lineHeight="1.5">
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+            laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+            architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas
+            sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
+            voluptatem sequi nesciunt.
+            <br />
+            <br />
+            Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci
+            velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam
+            aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam
+            corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel
+            eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur,
+            vel illum qui dolorem eum fugiat quo voluptas nulla pariatur
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
+  )
 }
 
-const InputField: React.FC<InputFieldProps> = ({
-  label,
-  placeholder,
-  isTextarea = false,
-}) => {
-  const InputComponent = isTextarea ? Textarea : Input;
-  return (
-    <VStack align='stretch' spacing={4}>
-      <Text
-        fontSize='12px'
-        fontWeight='500'
-        letterSpacing='1.2px'
-        textTransform='uppercase'
-      >
-        {label}
-      </Text>
-      <InputComponent
-        placeholder={placeholder}
-        fontSize='12px'
-        borderColor='rgba(220, 224, 229, 1)'
-        _placeholder={{ opacity: 0.5 }}
-      />
-    </VStack>
-  );
-};
-
-export default ContactAgent;
+export default ContactAgent

@@ -73,7 +73,7 @@ const Info: React.FC<InfoProps> = ({
   return (
     <Box sx={{ background: (theme) => theme.palette.background.paper, position: 'relative' }}>
       <Container sx={{ px: { xs: '24px', md: '48px' } }} maxWidth="lg">
-        <Box mt="-200px">
+        <Box sx={{ mt: { xs: '-65px', lg: '-150px' } }}>
           <Stack
             display={{ xs: 'none', lg: 'flex' }}
             flexDirection="row"

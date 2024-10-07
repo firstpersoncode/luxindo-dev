@@ -79,7 +79,6 @@ async function getBlocks(resp: any, data: any) {
   blocks.push({
     blockType: 'AgentHero',
     name: data.name,
-    title: data.title,
     image: data.image,
   });
 
