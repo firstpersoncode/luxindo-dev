@@ -8,6 +8,8 @@ import { locales } from '@/modules/locales'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import Image from './Image'
+import ListItemIcon from '@mui/material/ListItemIcon'
+import ListItemText from '@mui/material/ListItemText'
 
 const LanguageSelector: React.FC = () => {
   const { setLocale, locale } = useContextProvider()
@@ -71,8 +73,25 @@ const LanguageSelector: React.FC = () => {
                 setLocale(l)
                 handleClose()
               }}
+              sx={{ textTransform: 'uppercase' }}
             >
-              {l}
+              <ListItemIcon>
+                <Box
+                  position="relative"
+                  width={'16px'}
+                  height={'16px'}
+                  borderRadius="50%"
+                  overflow="hidden"
+                >
+                  <Image
+                    src={`/icons/flag_${l}.png`}
+                    alt="Language Icon"
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </Box>
+              </ListItemIcon>
+              <ListItemText>{l}</ListItemText>
             </MenuItem>
           </Link>
         ))}

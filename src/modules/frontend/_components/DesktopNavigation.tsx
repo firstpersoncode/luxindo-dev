@@ -23,7 +23,7 @@ const DesktopNavigation: React.FC = () => {
       flexDirection="row"
       alignSelf="stretch"
       alignItems="center"
-      gap={{ base: '16px', md: '32px' }}
+      gap={{ xs: '16px', md: '32px' }}
       justifyContent="flex-start"
       flexWrap="wrap"
       minWidth="240px"

@@ -50,7 +50,7 @@ const PropertyCard: React.FC<any> = ({
         },
       }}
     >
-      {!imageLoaded && <Skeleton sx={{ width: '100%', pb: '56%' }} />}
+      {!imageLoaded && <Skeleton sx={{ transform: 'unset', width: '100%', pb: '52%' }} />}
 
       <Box
         className="img"

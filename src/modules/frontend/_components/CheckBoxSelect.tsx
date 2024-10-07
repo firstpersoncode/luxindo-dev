@@ -146,6 +146,7 @@ const CheckBoxSelect: React.FC<any> = ({
           '& .MuiPaper-root': {
             backgroundColor: (theme) => theme.palette.background.default,
             color: 'white',
+            minWidth: "200px"
           },
         }}
         open={open}

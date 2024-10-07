@@ -43,7 +43,7 @@ export default function NotFoundPage() {
         <Typography
           textTransform="uppercase"
           className="cormorant"
-          fontSize={{ base: '36px', lg: '48px' }}
+          fontSize={{ xs: '36px', lg: '48px' }}
         >
           {getLocale('Page Not Found')}
         </Typography>

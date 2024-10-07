@@ -33,11 +33,17 @@ const PropertyList: React.FC = () => {
 
   return (
     <Box my="32px">
-      <Collapse in={!isFirstLoad}>
+      <Collapse
+        in={!isFirstLoad}
+        {...(!isFirstLoad ? { timeout: 1000 } : {})}
+        collapsedSize={0}
+        orientation="vertical"
+        sx={{ overflow: 'hidden' }}
+      >
         <Box
           display="grid"
-          gridAutoRows={{ base: '0fr', lg: '1fr' }}
-          gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
+          gridAutoRows={{ xs: '0fr', lg: '1fr' }}
+          gridTemplateColumns={{ xs: '1fr', lg: '1fr 1fr' }}
           gap="18px"
         >
           {docs.map((property: any, index: number) => (
@@ -53,10 +59,7 @@ const PropertyList: React.FC = () => {
       {!isFirstLoad && (
         <Stack id="NextPage" minHeight="80px" py="32px" mb="32px" gap="18px" alignItems="center">
           {isLoading && (
-            <CircularProgress
-              size="25px"
-              sx={{ color: (theme) => theme.palette.secondary.main }}
-            />
+            <CircularProgress size="25px" sx={{ color: (theme) => theme.palette.secondary.main }} />
           )}
           {isLoading && (
             <Typography

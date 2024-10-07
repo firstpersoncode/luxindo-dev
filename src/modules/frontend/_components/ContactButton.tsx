@@ -1,14 +1,14 @@
 import Button from '@mui/material/Button'
-import Image from './Image'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Typography from '@mui/material/Typography'
+import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 
 const ContactButton: React.FC = () => {
   const { getLocale } = useContextProvider()
   return (
     <Button
       sx={{
-        backgroundColor: theme => theme.palette.background.default,
+        backgroundColor: (theme) => theme.palette.background.default,
         color: 'white',
         gap: '12px',
         padding: '12px 16px',
@@ -19,7 +19,12 @@ const ContactButton: React.FC = () => {
         bottom: '18px',
       }}
     >
-      <Image src="/icons/contact.png" alt="Phone icon" width={16} height={16} />
+      {/* <Image src="/icons/contact.png" alt="Phone icon" width={16} height={16} /> */}
+      <WhatsAppIcon
+        width={'16px'}
+        height={'16px'}
+        sx={{ color: (theme) => theme.palette.primary.main }}
+      />
       <Typography display={{ xs: 'none', md: 'block' }} textTransform="uppercase">
         {getLocale('Contact Us')}
       </Typography>

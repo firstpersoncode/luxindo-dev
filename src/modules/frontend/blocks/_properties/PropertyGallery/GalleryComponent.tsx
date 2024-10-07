@@ -1,19 +1,11 @@
-import React, { useState } from 'react'
-import {
-  Box,
-  Flex,
-  Grid,
-  IconButton,
-  Skeleton,
-  Text,
-  useDisclosure,
-  VStack,
-} from '@chakra-ui/react'
+import { useState } from 'react'
+import { Box, Grid, IconButton, useDisclosure, VStack } from '@chakra-ui/react'
 import Image from '@/modules/frontend/_components/Image'
 import Modal from '@/modules/frontend/_components/Modal'
 import Slider from 'react-slick'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Container from '@mui/material/Container'
+import Skeleton from '@mui/material/Skeleton'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
@@ -144,15 +136,17 @@ function Thumbnail({ image, onClick, isFullwidth }: any) {
   return (
     <>
       {!imageLoaded && (
-        <Box
-          position="relative"
-          w="full"
-          gridColumn={isFullwidth ? 'span 2' : 'auto'}
-          pb="56%"
-          onClick={onClick}
-          role="button"
-        >
-          <Skeleton position="absolute" w="full" h="full" />
+        <Box position="relative" width="100%" gridColumn={isFullwidth ? 'span 2' : 'auto'} pb="56%">
+          <Skeleton
+            sx={{
+              transform: 'unset',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+            }}
+          />
         </Box>
       )}
 

@@ -123,41 +123,43 @@ const Info: React.FC<InfoProps> = ({
               ))}
             </Grid>
 
-            <Box
-              sx={{ background: (theme) => theme.palette.background.paper, position: 'relative' }}
-              mt={'32px'}
-              p={'24px'}
-            >
-              <Stack
-                flexDirection={{ xs: 'column', md: 'row' }}
-                justifyContent="space-between"
-                alignItems="flex-start"
-                flexWrap="wrap"
+            {ownership && (
+              <Box
+                sx={{ background: (theme) => theme.palette.background.paper, position: 'relative' }}
+                mt={'32px'}
+                p={'24px'}
               >
-                <Stack alignItems="center" gap="8px" mb="18px" flexDirection="row">
-                  <KeyIcon height={'24px'} width={'24px'} />
-                  <Typography fontSize="12px" fontWeight="500" letterSpacing="1.2px">
-                    {getLocale('OWNERSHIP')}
-                  </Typography>
-                </Stack>
-                <Box textAlign={{ base: 'left', lg: 'right' }}>
-                  <Typography
-                    fontSize="24px"
-                    textTransform="uppercase"
-                    className="cormorant"
-                    fontWeight="700"
-                    color="#257BDF"
-                  >
-                    {ownership}
-                  </Typography>
-                  {valid_until && (
-                    <Typography fontSize="14px" mt={2}>
-                      Valid until {valid_until}
+                <Stack
+                  flexDirection={{ xs: 'column', md: 'row' }}
+                  justifyContent="space-between"
+                  alignItems="flex-start"
+                  flexWrap="wrap"
+                >
+                  <Stack alignItems="center" gap="8px" mb="18px" flexDirection="row">
+                    <KeyIcon height={'24px'} width={'24px'} />
+                    <Typography fontSize="12px" fontWeight="500" letterSpacing="1.2px">
+                      {getLocale('OWNERSHIP')}
                     </Typography>
-                  )}
-                </Box>
-              </Stack>
-            </Box>
+                  </Stack>
+                  <Box textAlign={{ xs: 'left', lg: 'right' }}>
+                    <Typography
+                      fontSize="24px"
+                      textTransform="uppercase"
+                      className="cormorant"
+                      fontWeight="700"
+                      color="#257BDF"
+                    >
+                      {ownership}
+                    </Typography>
+                    {valid_until && (
+                      <Typography fontSize="14px" mt={2}>
+                        Valid until {valid_until}
+                      </Typography>
+                    )}
+                  </Box>
+                </Stack>
+              </Box>
+            )}
 
             <Box
               my="32px"

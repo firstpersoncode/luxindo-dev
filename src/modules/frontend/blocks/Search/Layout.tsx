@@ -61,6 +61,9 @@ const Layout: React.FC<any> = () => {
           px: { xs: '24px', md: '48px' },
           mt: { xs: '-65px', lg: '-150px' },
           position: 'relative',
+
+          minHeight: "50vh",
+          overflow: "hidden",
         }}
       >
         <SearchForm />
