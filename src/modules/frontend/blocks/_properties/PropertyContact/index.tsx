@@ -89,7 +89,7 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
                 darkBg
               />
             </Stack>
-            <Stack gap="48px">
+            <Stack flexDirection="row" gap="24px">
               <Stack spacing="16px" alignItems="stretch" flex="1" color="white">
                 <TextInput
                   label={getLocale('PHONE NUMBER')}
