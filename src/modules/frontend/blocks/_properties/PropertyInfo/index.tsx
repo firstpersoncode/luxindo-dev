@@ -1,10 +1,11 @@
 import React from 'react'
-import { Box, Flex, Text, VStack, HStack, Divider, Container, Grid } from '@chakra-ui/react'
+import { Box, Flex, Text, VStack, HStack, Divider, Grid } from '@chakra-ui/react'
 import PropertyFeature from './PropertyFeature'
 import PropertyStat from './PropertyStat'
 import Link from 'next/link'
 import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
+import Container from '@mui/material/Container'
 
 interface InfoProps {
   amenities: any[]
@@ -30,7 +31,7 @@ const Info: React.FC<InfoProps> = ({
   const { getLocale } = useContextProvider()
   return (
     <Box bg="brand.surface" position="relative">
-      <Container  px={{ base: '24px', md: '48px' }} maxWidth="container.xl">
+      <Container sx={{ px: { xs: '24px', md: '48px' } }} maxWidth="lg">
         <Box mt="-200px">
           <Flex
             display={{ base: 'none', lg: 'flex' }}
@@ -111,19 +112,19 @@ const Info: React.FC<InfoProps> = ({
             <Box
               my="32px"
               sx={{
-                "& p": {
-                  mb: "18px"
+                '& p': {
+                  mb: '18px',
                 },
                 '& ul': {
                   ml: '18px',
-                  mb: "18px"
+                  mb: '18px',
                 },
               }}
               dangerouslySetInnerHTML={{ __html: descriptions }}
             />
 
             <Text mt={8} fontWeight="600" fontSize="14px">
-              {getLocale("Original listing currency is in")} {currency}.
+              {getLocale('Original listing currency is in')} {currency}.
             </Text>
 
             <Divider my={14} borderColor="#DCE0E5" />

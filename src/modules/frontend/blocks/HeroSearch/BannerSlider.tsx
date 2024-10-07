@@ -1,4 +1,4 @@
-import { Box } from '@chakra-ui/react'
+import Box from '@mui/material/Box'
 import { useContextProvider } from './providers'
 import Image from '@/modules/frontend/_components/Image'
 import Slider from 'react-slick'
@@ -25,7 +25,7 @@ const BannerSlider: React.FC = () => {
             }}
           >
             {images.map((image: any, index: number) => (
-              <Box position="relative" key={index} maxW="100%" h="100vh">
+              <Box position="relative" key={index} maxWidth="100%" height="100vh">
                 <Image
                   src={image.file.url}
                   alt={image.file.alt ?? 'Home Hero'}

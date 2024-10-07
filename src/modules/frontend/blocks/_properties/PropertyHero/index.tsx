@@ -1,8 +1,14 @@
-import React, { useMemo } from 'react'
-import { Box, Flex, Text, VStack, Divider, Button, Tooltip, Container } from '@chakra-ui/react'
+import { useMemo } from 'react'
 import BannerSlider from './BannerSlider'
-import Image from '@/modules/frontend/_components/Image'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
+import Tooltip from '@mui/material/Tooltip'
+import Typography from '@mui/material/Typography'
+import Stack from '@mui/material/Stack'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Divider from '@mui/material/Divider'
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
+import Button from '@/modules/frontend/_components/Button'
 
 interface HeroProps {
   title: string
@@ -38,14 +44,16 @@ const Hero: React.FC<HeroProps> = ({
   }, [price, currency, _currency, exchange_rates])
 
   return (
-    <Flex
+    <Stack
       width="100%"
       flexDirection="column"
-      color="#FFF"
+      color="white"
       position="relative"
-      h="100vh"
+      height="100vh"
       justifyContent="center"
-      bg="brand.background"
+      sx={{
+        backgroundColor: (theme) => theme.palette.background.default,
+      }}
     >
       <BannerSlider images={images} />
 
@@ -55,73 +63,87 @@ const Hero: React.FC<HeroProps> = ({
         left={0}
         width="100%"
         height="100%"
-        bg="black"
-        opacity={0.75}
+        sx={{
+          background: 'rgba(0, 0, 0, 0.75)',
+        }}
       />
 
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <VStack spacing={4} position="relative" alignItems="center">
-          <Text fontSize={{ base: '48px', lg: '60px' }} className="aerotis" textAlign="center">
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
+        <Stack spacing="12px" position="relative" alignItems="center">
+          <Typography fontSize={{ xs: '48px', lg: '60px' }} className="aerotis" textAlign="center">
             {type}
-          </Text>
-          <VStack spacing={4} alignItems="center">
-            <Text
-              fontSize={{ base: '24px', md: '36px', lg: '48px' }}
-              fontWeight="semibold"
+          </Typography>
+          <Stack spacing="12px" alignItems="center">
+            <Typography
+              fontSize={{ xs: '24px', md: '36px', lg: '48px' }}
+              fontWeight="500"
               className="cormorant"
               textAlign="center"
             >
               {title}
-            </Text>
+            </Typography>
             <Tooltip
-              minW="400px"
-              bg="brand.background"
-              isDisabled={!price || !_currency || currency === _currency}
-              label={
+              PopperProps={{
+                sx: {
+                  '& .MuiTooltip-tooltip': {
+                    backgroundColor: (theme) => theme.palette.background.default,
+                    color: 'white',
+                    fontSize: '14px',
+                    padding: '16px',
+                    minWidth: '350px',
+                    boxShadow: '0 0 10px rgba(0,0,0,0.5)',
+                  },
+                },
+              }}
+              title={
                 <Box padding="12px 16px">
                   {!!_currency && (
-                    <Text fontSize="14px" fontWeight="500">
+                    <Typography fontSize="14px" fontWeight="500">
                       Original listing currency is in {_currency}
-                    </Text>
+                    </Typography>
                   )}
                   {!!price && !!_currency && (
-                    <Text fontSize="14px" marginTop="16px">
+                    <Typography fontSize="14px" marginTop="16px">
                       Listed at {_currency} <strong>{price.toLocaleString()}</strong>
                       <br />
                       Converted using {currency} conversion rate at{' '}
                       <strong>
                         {exchange_rates[_currency.toLowerCase()][currency.toLowerCase()]}
                       </strong>
-                    </Text>
+                    </Typography>
                   )}
                 </Box>
               }
             >
               <Button
-                backgroundColor="brand.primary"
-                padding="8px 12px"
-                borderRadius={0}
-                color="white"
-                gap="8px"
-                fontSize={{ base: '24px', md: '30px' }}
+                endIcon={
+                  <Stack flexDirection="row" gap="8px">
+                    <Divider
+                      orientation="vertical"
+                      sx={{
+                        height: '24px',
+                        borderColor: 'white',
+                      }}
+                    />
+
+                    <InfoOutlinedIcon width={'20px'} height="20px" />
+                  </Stack>
+                }
               >
-                {!!convertedPrice ? (
-                  <Text className="cormorant" fontWeight="semibold">
-                    {currency} {Math.round(convertedPrice).toLocaleString()}
-                  </Text>
-                ) : (
-                  <Text className="cormorant" fontWeight="semibold">
-                    {getLocale('Contact Us for pricing')}
-                  </Text>
-                )}
-                <Divider orientation="vertical" height="24px" borderColor="white" />
-                <Image src="/icons/info.png" alt="" width={20} height={20} />
+                {!!convertedPrice
+                  ? `${currency} ${Math.round(convertedPrice).toLocaleString()}`
+                  : getLocale('Contact Us for pricing')}
               </Button>
             </Tooltip>
-          </VStack>
-        </VStack>
+          </Stack>
+        </Stack>
       </Container>
-    </Flex>
+    </Stack>
   )
 }
 

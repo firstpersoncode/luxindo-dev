@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
 import Providers, { useContextProvider } from './providers'
 import { BLOCKS } from '@/modules/frontend/blocks'
-import { Text, VStack } from '@chakra-ui/react'
 import Head from 'next/head'
+import Typography from '@mui/material/Typography'
+import Stack from '@mui/material/Stack'
 
 export default function Page({ ...props }: any) {
   return (
@@ -17,11 +18,11 @@ function Layout() {
   return (
     <>
       <MetaData />
-      <VStack gap={0} minH="100vh" alignItems="stretch">
+      <Stack gap={0} minHeight="100vh" alignItems="stretch">
         {data.sections.map((block: any) => (
           <MapBlock key={block.id} {...block} />
         ))}
-      </VStack>
+      </Stack>
     </>
   )
 }
@@ -29,7 +30,7 @@ function Layout() {
 function MapBlock({ ...block }: any) {
   return useMemo(() => {
     const Block = BLOCKS[block.blockType]
-    if (!Block) return <Text>Block {block.blockType} Not found</Text>
+    if (!Block) return <Typography>Block {block.blockType} Not found</Typography>
     return <Block {...block} />
   }, [block])
 }

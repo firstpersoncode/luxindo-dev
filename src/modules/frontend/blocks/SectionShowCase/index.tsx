@@ -1,31 +1,54 @@
-import { Box, Container, Divider, HStack, Text } from '@chakra-ui/react'
+import Divider from '@mui/material/Divider'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import Image from '@/modules/frontend/_components/Image'
 
 const SectionShowCase: React.FC<any> = ({ title, items }) => {
   return (
-    <Box py="48px" bg="brand.surface">
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <Divider borderWidth="1.5px" mb="32px" />
-        <Text
+    <Box
+      sx={{
+        py: '48px',
+        backgroundColor: (theme) => theme.palette.background.paper,
+      }}
+    >
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
+        <Divider sx={{ mb: '32px' }} />
+        <Typography
           className="cormorant"
-          py={{ base: '32px', lg: '48px' }}
+          py={{ xs: '32px', lg: '48px' }}
           textAlign="center"
           fontSize="24px"
           textTransform="uppercase"
-          fontWeight="semibold"
+          fontWeight="700"
         >
           {title}
-        </Text>
+        </Typography>
 
         {items?.length > 0 && (
-          <HStack
+          <Stack
             justifyContent="space-between"
             alignItems="center"
             gap="32px"
-            flexDir={{ base: 'column', lg: 'row' }}
+            flexDirection={{ xs: 'column', lg: 'row' }}
           >
             {items.map((item: any, index: number) => (
-              <Box flex={1} key={index} position="relative" w="100%" pb="10%" opacity={0.3}>
+              <Box
+                sx={{
+                  position: 'relative',
+                  width: '100%',
+                  paddingBottom: '10%',
+                  opacity: 0.3,
+                  flex: 1,
+                }}
+                key={index}
+              >
                 {item.image?.url && (
                   <Image
                     src={item.image.url}
@@ -36,7 +59,7 @@ const SectionShowCase: React.FC<any> = ({ title, items }) => {
                 )}
               </Box>
             ))}
-          </HStack>
+          </Stack>
         )}
       </Container>
     </Box>

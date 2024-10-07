@@ -1,14 +1,8 @@
-import {
-  Box,
-  Flex,
-  Popover,
-  PopoverArrow,
-  PopoverBody,
-  PopoverContent,
-  PopoverTrigger,
-  Text,
-  Button,
-} from '@chakra-ui/react'
+import { useState } from 'react'
+import Button from '@mui/material/Button'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
+import Box from '@mui/material/Box'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import { locales } from '@/modules/locales'
 import { useRouter } from 'next/router'
@@ -19,17 +13,31 @@ const LanguageSelector: React.FC = () => {
   const { setLocale, locale } = useContextProvider()
   const { asPath } = useRouter()
 
+  const [anchorEl, setAnchorEl] = useState(null)
+
+  const handleClick = (event: any) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
+
+  const open = Boolean(anchorEl)
+
   return (
-    <Popover>
-      <PopoverTrigger>
-        <Button variant="link" color="inherit" minW={0} gap="8px">
+    <>
+      <Button
+        onClick={handleClick}
+        variant="text"
+        sx={{ color: 'inherit', fontSize: '12px', minWidth: 0 }}
+        startIcon={
           <Box
             position="relative"
             width={'16px'}
             height={'16px'}
             borderRadius="50%"
             overflow="hidden"
-            boxShadow={'0 0 2px rgba(0,0,0,0.5)'}
           >
             <Image
               src={`/icons/flag_${locale}.png`}
@@ -38,32 +46,38 @@ const LanguageSelector: React.FC = () => {
               style={{ objectFit: 'cover' }}
             />
           </Box>
-          <Text textTransform="uppercase" fontSize="12px">
-            {locale}
-          </Text>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent width="auto">
-        <PopoverArrow />
-        <PopoverBody>
-          <Flex direction="column" gap="2">
-            {locales.map((l, index) => (
-              <Link key={index} href={asPath} locale={l}>
-                <Button
-                  width="100%"
-                  variant={locale === l ? 'solid' : 'outline'}
-                  onClick={() => setLocale(l)}
-                >
-                  <Text textTransform="uppercase" color="brand.secondary">
-                    {l}
-                  </Text>
-                </Button>
-              </Link>
-            ))}
-          </Flex>
-        </PopoverBody>
-      </PopoverContent>
-    </Popover>
+        }
+      >
+        {locale}
+      </Button>
+
+      <Menu
+        sx={{
+          '& .MuiPaper-root': {
+            minWidth: '120px',
+            backgroundColor: (theme) => theme.palette.background.default,
+            color: 'white',
+          },
+        }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        {locales.map((l, i) => (
+          <Link key={i} href={asPath} locale={l}>
+            <MenuItem
+              selected={locale === l}
+              onClick={() => {
+                setLocale(l)
+                handleClose()
+              }}
+            >
+              {l}
+            </MenuItem>
+          </Link>
+        ))}
+      </Menu>
+    </>
   )
 }
 

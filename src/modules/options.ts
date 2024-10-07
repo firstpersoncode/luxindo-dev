@@ -3,8 +3,8 @@ export const MIN_PRICE = 0
 export const DEFAULT_CURRENCY = 'USD'
 
 export const PRICING_STEPS: any = {
-  idr: 100000000,
-  usd: 10000,
+  idr: 10000000000,
+  usd: 1000000,
 }
 
 export const MAX_PRICES: any = {

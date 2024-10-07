@@ -1,5 +1,6 @@
 import React from 'react'
-import { Box, Container, Flex, Image, Text } from '@chakra-ui/react'
+import { Box, Flex, Image, Text } from '@chakra-ui/react'
+import Container from '@mui/material/Container'
 
 interface VideoSectionProps {
   video: string
@@ -7,7 +8,7 @@ interface VideoSectionProps {
 
 const VideoSection: React.FC<VideoSectionProps> = ({ video }) => {
   return (
-    <Container maxW="container.xl"  px={{ base: '24px', md: '48px' }}>
+    <Container maxWidth="lg" sx={{ px: { xs: '24px', md: '48px' } }}>
       <Box position="relative" width="100%" pb="56%">
         <Box position="absolute" width="100%" height="100%" top={0} left={0}>
           <iframe

@@ -1,29 +1,44 @@
 import { useMemo, useState } from 'react'
-import { Box, Flex, Container, Text } from '@chakra-ui/react'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Image from './Image'
 import MobileDrawer from './MobileDrawer'
 import Link from 'next/link'
 import DesktopNavigation from './DesktopNavigation'
+import useScrollTrigger from '@mui/material/useScrollTrigger'
 
 const Header: React.FC = () => {
-  const { isScrolledToTop } = useContextProvider()
+  const isScrolledToTop = useScrollTrigger({
+    target: typeof window !== 'undefined' ? window : undefined,
+    disableHysteresis: true,
+  })
 
   return (
     <Box
-      position="fixed"
-      top="0"
-      left="0"
-      right="0"
-      zIndex={40}
-      backgroundColor={isScrolledToTop ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.75)'}
-      transition="background-color 0.3s"
-      backdropFilter={isScrolledToTop ? 'none' : 'blur(8px)'}
-      py="18px"
+      sx={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 40,
+        transition: 'all .3s',
+        backgroundColor: !isScrolledToTop ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.75)',
+        backdropFilter: isScrolledToTop ? 'blur(8px)' : 'none',
+        py: '18px',
+      }}
     >
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <Flex
-          as="header"
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
+        <Stack
+          component="header"
+          flexDirection="row"
           width="100%"
           alignItems="center"
           justifyContent="space-between"
@@ -35,7 +50,7 @@ const Header: React.FC = () => {
           <HeaderLogo />
           <DesktopNavigation />
           <MobileDrawer />
-        </Flex>
+        </Stack>
       </Container>
     </Box>
   )
@@ -52,21 +67,22 @@ function HeaderLogo() {
   return (
     header?.logo?.url && (
       <Link href="/" locale={locale}>
-        <Text
-          transition="all .5s"
+        <Typography
           fontSize="18px"
           position={!imageLoaded ? 'relative' : 'absolute'}
-          opacity={!imageLoaded ? 1 : 0}
+          sx={{ opacity: !imageLoaded ? 1 : 0, transition: 'all .5s' }}
         >
           {header.logo.alt}
-        </Text>
+        </Typography>
 
         <Box
-          transition="all .5s"
           position={imageLoaded ? 'relative' : 'absolute'}
-          opacity={imageLoaded ? 1 : 0}
-          width={{ base: '154px', md: '195px' }}
-          height={{ base: '26px', md: '33px' }}
+          width={{ xs: '154px', md: '195px' }}
+          height={{ xs: '26px', md: '33px' }}
+          sx={{
+            transition: 'all .5s',
+            opacity: imageLoaded ? 1 : 0,
+          }}
         >
           <Image
             src={header.logo.url}

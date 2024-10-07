@@ -1,51 +1,68 @@
-import { Box, Container, HStack, Text } from '@chakra-ui/react'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 const Section: React.FC<any> = ({ title, description, items }) => {
   return (
-    <Box pt="48px" pb="100px" bg="brand.background">
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <HStack flexDir={{ base: 'column', lg: 'row' }} spacing={4} alignItems="flex-start">
-          <Text
+    <Box
+      sx={{
+        py: '48px',
+        backgroundColor: (theme) => theme.palette.background.default,
+      }}
+    >
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
+        <Stack flexDirection={{ xs: 'column', lg: 'row' }} gap="12px" alignItems="flex-start">
+          <Typography
             className="aerotis"
-            py={{ base: '0', lg: '48px' }}
+            py={{ xs: '0', lg: '48px' }}
             textAlign="left"
-            fontSize={{ base: '50px', md: '60px', lg: '90px' }}
+            fontSize={{ xs: '50px', md: '60px', lg: '90px' }}
             color="white"
           >
             {title}
-          </Text>
+          </Typography>
 
           <Box flex={1}>
-            <Text
-              mt={{ base: '18px', lg: '100px' }}
+            <Typography
+              mt={{ xs: '18px', lg: '100px' }}
               color="white"
               textTransform="uppercase"
               className="cormorant"
-              fontSize={{ base: '24px', md: '36px' }}
+              fontSize={{ xs: '24px', md: '36px' }}
             >
               {description}
-            </Text>
+            </Typography>
 
             {items?.length > 0 && (
-              <HStack
-                alignItems={{ base: 'flex-start', md: 'center' }}
-                flexDir={{ base: 'column', md: 'row' }}
+              <Stack
+                alignItems={{ xs: 'flex-start', md: 'center' }}
+                flexDirection={{ xs: 'column', md: 'row' }}
                 justifyContent="space-between"
               >
                 {items.map((item: any, index: number) => (
-                  <Box textAlign={{ base: 'left', md: 'center' }} key={index}>
-                    <Text className="cormorant" fontSize="72px" color="brand.primary">
+                  <Box textAlign={{ xs: 'left', md: 'center' }} key={index}>
+                    <Typography
+                      className="cormorant"
+                      fontSize="72px"
+                      sx={{ color: (theme) => theme.palette.primary.main }}
+                    >
                       {item.label}
-                    </Text>
-                    <Text color="white" fontSize="12px">
+                    </Typography>
+                    <Typography color="white" fontSize="12px">
                       {item.text}
-                    </Text>
+                    </Typography>
                   </Box>
                 ))}
-              </HStack>
+              </Stack>
             )}
           </Box>
-        </HStack>
+        </Stack>
       </Container>
     </Box>
   )

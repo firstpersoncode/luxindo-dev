@@ -1,32 +1,44 @@
-import { Box, Button, Container, HStack, Text } from '@chakra-ui/react'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import Image from '@/modules/frontend/_components/Image'
 import Link from 'next/link'
+import Button from '@/modules/frontend/_components/Button'
 
 const SectionCTA: React.FC<any> = ({ title, description, cta, cta_icon, cta_page_slug, image }) => {
   return (
-    <Box py="48px" bg="white">
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.xl">
-        <HStack flexDir={{ base: 'column', lg: 'row' }} gap="32px">
-          <Box w={{ base: '100%', lg: '50%' }}>
-            <Text className="aerotis" textAlign="left" fontSize={{ base: '36px', md: '60px' }}>
+    <Box
+      sx={{
+        py: '48px',
+        backgroundColor: 'white',
+      }}
+    >
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
+        <Stack flexDirection={{ xs: 'column', lg: 'row' }} gap="32px">
+          <Box
+            sx={{
+              width: { xs: '100%', lg: '50%' },
+            }}
+          >
+            <Typography className="aerotis" textAlign="left" fontSize={{ xs: '36px', md: '50px' }}>
               {title}
-            </Text>
-            <Text my="32px" className="cormorant" fontSize={{ base: '24px', lg: '36px' }}>
+            </Typography>
+            <Typography my="32px" className="cormorant" fontSize={{ xs: '24px', lg: '36px' }}>
               {description}
-            </Text>
+            </Typography>
             <Link href={cta_page_slug}>
               <Button
-                leftIcon={
+                startIcon={
                   cta_icon?.url ? (
                     <Image src={cta_icon.url} alt={cta_icon.alt || ''} width={20} height={20} />
                   ) : undefined
                 }
-                borderRadius={0}
-                bg="brand.primary"
-                color="white"
-                className="cormorant"
-                textTransform="uppercase"
-                fontSize="24px"
               >
                 {cta}
               </Button>
@@ -35,14 +47,16 @@ const SectionCTA: React.FC<any> = ({ title, description, cta, cta_icon, cta_page
 
           {image?.url && (
             <Box
-              position="relative"
-              w={{ base: '100%', lg: '50%' }}
-              pb={{ base: '100%', md: '50%', lg: '30%' }}
+              sx={{
+                position: 'relative',
+                width: { xs: '100%', lg: '50%' },
+                paddingBottom: { xs: '100%', md: '50%', lg: '30%' },
+              }}
             >
               <Image src={image.url} alt={image.alt || ''} fill style={{ objectFit: 'cover' }} />
             </Box>
           )}
-        </HStack>
+        </Stack>
       </Container>
     </Box>
   )

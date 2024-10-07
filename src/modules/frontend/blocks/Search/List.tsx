@@ -1,8 +1,12 @@
 import { useEffect } from 'react'
-import { Box, CircularProgress, Collapse, Progress, Text, VStack } from '@chakra-ui/react'
+import Typography from '@mui/material/Typography'
+import Stack from '@mui/material/Stack'
+import Box from '@mui/material/Box'
 import { useContextProvider } from './providers'
 import Link from 'next/link'
 import PropertyCard from '@/modules/frontend/_components/Card'
+import Collapse from '@mui/material/Collapse'
+import CircularProgress from '@mui/material/CircularProgress'
 
 const PropertyList: React.FC = () => {
   const { docs, locale, isLoading, isFirstLoad, handleNextPage, getLocale } = useContextProvider()
@@ -29,11 +33,7 @@ const PropertyList: React.FC = () => {
 
   return (
     <Box my="32px">
-      <Collapse
-        in={!isFirstLoad}
-        animateOpacity
-        transition={{ exit: { delay: 1 }, enter: { duration: 0.5 } }}
-      >
+      <Collapse in={!isFirstLoad}>
         <Box
           display="grid"
           gridAutoRows={{ base: '0fr', lg: '1fr' }}
@@ -51,14 +51,23 @@ const PropertyList: React.FC = () => {
       </Collapse>
 
       {!isFirstLoad && (
-        <VStack id="NextPage" minH="80px" py="32px" mb="32px">
-          {isLoading && <CircularProgress size="25px" isIndeterminate color="brand.secondary" />}
+        <Stack id="NextPage" minHeight="80px" py="32px" mb="32px" gap="18px" alignItems="center">
           {isLoading && (
-            <Text color="brand.secondary" textTransform="uppercase" fontSize="12px">
-              {getLocale('Loading More Results')}
-            </Text>
+            <CircularProgress
+              size="25px"
+              sx={{ color: (theme) => theme.palette.secondary.main }}
+            />
           )}
-        </VStack>
+          {isLoading && (
+            <Typography
+              sx={{ color: (theme) => theme.palette.secondary.main }}
+              textTransform="uppercase"
+              fontSize="12px"
+            >
+              {getLocale('Loading More Results')}
+            </Typography>
+          )}
+        </Stack>
       )}
     </Box>
   )

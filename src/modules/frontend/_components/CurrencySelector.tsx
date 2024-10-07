@@ -1,53 +1,60 @@
-import {
-  Flex,
-  Popover,
-  PopoverArrow,
-  PopoverBody,
-  PopoverContent,
-  PopoverTrigger,
-  Text,
-  Button,
-  useDisclosure,
-} from '@chakra-ui/react'
+import { useState } from 'react'
+import Button from '@mui/material/Button'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import { CURRENCIES } from '@/modules/options'
 
 const CurrencySelector: React.FC = () => {
   const { setCurrency, currency } = useContextProvider()
-  const { isOpen, onToggle, onClose } = useDisclosure()
+
+  const [anchorEl, setAnchorEl] = useState(null)
+
+  const handleClick = (event: any) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
+
+  const open = Boolean(anchorEl)
 
   return (
-    <Popover returnFocusOnClose={false} isOpen={isOpen} onClose={onClose} placement="right">
-      <PopoverTrigger>
-        <Button onClick={onToggle} variant="link" color="inherit" minW={0}>
-          <Text textTransform="uppercase" fontSize="12px">
-            {currency}
-          </Text>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent width="auto">
-        <PopoverArrow />
-        <PopoverBody>
-          <Flex direction="column" gap="2">
-            {CURRENCIES.map((l) => (
-              <Button
-                key={l.value}
-                width="100%"
-                variant={currency === l.value ? 'solid' : 'outline'}
-                onClick={() => {
-                  setCurrency(l.value)
-                  onClose()
-                }}
-              >
-                <Text textTransform="uppercase" color="brand.secondary">
-                  {l.label}
-                </Text>
-              </Button>
-            ))}
-          </Flex>
-        </PopoverBody>
-      </PopoverContent>
-    </Popover>
+    <>
+      <Button
+        onClick={handleClick}
+        variant="text"
+        sx={{ color: 'inherit', fontSize: '12px', minWidth: 0 }}
+      >
+        {currency}
+      </Button>
+
+      <Menu
+        sx={{
+          '& .MuiPaper-root': {
+            backgroundColor: (theme) => theme.palette.background.default,
+            color: 'white',
+          },
+        }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        {CURRENCIES.map((l, i) => (
+          <MenuItem
+            key={i}
+            selected={currency === l.value}
+            onClick={() => {
+              setCurrency(l.value)
+              handleClose()
+            }}
+          >
+            {l.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   )
 }
 

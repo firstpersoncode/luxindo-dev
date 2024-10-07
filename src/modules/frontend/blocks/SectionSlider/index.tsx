@@ -1,19 +1,35 @@
-import { Avatar, Box, Container, IconButton, Text, VStack } from '@chakra-ui/react'
+import Avatar from '@mui/material/Avatar'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import IconButton from '@mui/material/IconButton'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import Slider from 'react-slick'
-import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons'
 
 const SectionSlider: React.FC<any> = ({ title, items }) => {
   return (
-    <Box py="48px" bg="brand.surface">
-      <Container px={{ base: '24px', md: '48px' }} maxW="container.lg">
-        <Text
+    <Box
+      sx={{
+        py: '48px',
+        backgroundColor: (theme) => theme.palette.background.paper,
+      }}
+    >
+      <Container
+        sx={{
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="md"
+      >
+        <Typography
           className="aerotis"
-          py={{ base: '32px', lg: '48px' }}
+          py={{ xs: '32px', lg: '48px' }}
           textAlign="center"
-          fontSize={{ base: '36px', md: '48px', lg: '64px' }}
+          fontSize={{ xs: '36px', md: '48px', lg: '64px' }}
         >
           {title}
-        </Text>
+        </Typography>
 
         {items?.length > 0 && (
           <Slider
@@ -32,32 +48,32 @@ const SectionSlider: React.FC<any> = ({ title, items }) => {
             }}
           >
             {items.map((item: any, index: number) => (
-              <VStack key={index}>
-                <Text
+              <Stack key={index} alignItems="center">
+                <Typography
                   mb="32px"
                   textTransform="uppercase"
-                  fontSize={{ base: '24px', lg: '32px' }}
+                  fontSize={{ xs: '24px', lg: '32px' }}
                   className="cormorant"
                   textAlign="center"
                 >
                   {item.content}
-                </Text>
-                <VStack>
-                  <Avatar size="2xl" name={item.name} src={item.image.url} />
-                  <Text
+                </Typography>
+                <Stack alignItems="center">
+                  <Avatar sx={{ width: 100, height: 100 }} src={item.image.url} />
+                  <Typography
                     textTransform="uppercase"
                     textAlign="center"
                     className="cormorant"
                     fontSize="30px"
-                    color="brand.primary"
+                    sx={{ color: (theme) => theme.palette.primary.main }}
                   >
                     {item.name}
-                  </Text>
-                  <Text textTransform="uppercase" textAlign="center">
+                  </Typography>
+                  <Typography textTransform="uppercase" textAlign="center">
                     {item.title}
-                  </Text>
-                </VStack>
-              </VStack>
+                  </Typography>
+                </Stack>
+              </Stack>
             ))}
           </Slider>
         )}
@@ -71,35 +87,37 @@ export default SectionSlider
 function NextArrow(props: any) {
   return (
     <IconButton
-      aria-label="next"
       onClick={props.onClick}
-      position="absolute"
-      right={{ base: '-48px', lg: '-64px' }}
-      variant="link"
-      top={0}
-      bottom={0}
-      my="auto"
-      w={30}
-      h={30}
-      icon={<ChevronRightIcon w={30} h={30} />}
-    />
+      sx={{
+        position: 'absolute',
+        right: { xs: '-48px', lg: '-64px' },
+        top: 0,
+        bottom: 0,
+        my: 'auto',
+        width: 30,
+        height: 30,
+      }}
+    >
+      <ChevronRightIcon width={30} height={30} />
+    </IconButton>
   )
 }
 
 function PrevArrow(props: any) {
   return (
     <IconButton
-      aria-label="next"
       onClick={props.onClick}
-      position="absolute"
-      left={{ base: '-48px', lg: '-64px' }}
-      variant="link"
-      top={0}
-      bottom={0}
-      my="auto"
-      w={30}
-      h={30}
-      icon={<ChevronLeftIcon w={30} h={30} />}
-    />
+      sx={{
+        position: 'absolute',
+        left: { xs: '-48px', lg: '-64px' },
+        top: 0,
+        bottom: 0,
+        my: 'auto',
+        width: 30,
+        height: 30,
+      }}
+    >
+      <ChevronLeftIcon width={30} height={30} />
+    </IconButton>
   )
 }

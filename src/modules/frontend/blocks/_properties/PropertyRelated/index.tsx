@@ -1,41 +1,40 @@
-import { Box, Button, Container, Text } from '@chakra-ui/react';
-import Link from 'next/link';
-import { useContextProvider } from '@/modules/frontend/globals/providers';
-import PropertyCard from '@/modules/frontend/_components/Card';
-import Image from '@/modules/frontend/_components/Image';
+import { Box, Text } from '@chakra-ui/react'
+import Link from 'next/link'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import PropertyCard from '@/modules/frontend/_components/Card'
+import Container from '@mui/material/Container'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import Button from '@/modules/frontend/_components/Button'
 
 const List: React.FC<any> = ({ type, ownership, area_1, area_2, properties }) => {
-  const { locale, getLocale } = useContextProvider();
+  const { locale, getLocale } = useContextProvider()
 
   return (
-    <Box py='48px' bg='brand.surface'>
-      <Container px={{ base: '24px', md: '48px' }} maxW='container.xl'>
+    <Box py="48px" bg="brand.surface">
+      <Container sx={{ px: { xs: '24px', md: '48px' } }} maxWidth="lg">
         <Text
-          className='aerotis'
+          className="aerotis"
           py={{ base: '32px', lg: '48px' }}
-          textAlign='right'
+          textAlign="right"
           fontSize={{ base: '36px', md: '48px', lg: '64px' }}
         >
           You Might Like
         </Text>
         <Box
-          display='grid'
+          display="grid"
           gridAutoRows={{ base: '0fr', lg: '1fr' }}
           gridTemplateColumns={{ base: '1fr', lg: '1fr 1fr' }}
-          gap='18px'
+          gap="18px"
         >
           {properties.map((property: any, index: number) => (
-            <Box
-              key={index}
-              sx={{ '& .link': { display: 'grid', height: '100%' } }}
-            >
-              <Link className='link' href={`/${property.slug}`} locale={locale}>
+            <Box key={index} sx={{ '& .link': { display: 'grid', height: '100%' } }}>
+              <Link className="link" href={`/${property.slug}`} locale={locale}>
                 <PropertyCard key={index} {...property} />
               </Link>
             </Box>
           ))}
         </Box>
-        <Box textAlign='center'>
+        <Box textAlign="center" sx={{ mt: '32px' }}>
           <Link
             href={{
               pathname: '/properties',
@@ -47,26 +46,12 @@ const List: React.FC<any> = ({ type, ownership, area_1, area_2, properties }) =>
               },
             }}
           >
-            <Button
-              my='32px'
-              py='25px'
-              borderRadius={0}
-              textTransform='uppercase'
-              className='cormorant'
-              fontSize='24px'
-              bg='brand.primary'
-              color='white'
-              rightIcon={
-                <Image src='/icons/arrow_forward.png' alt="" width={25} height={25} />
-              }
-            >
-              {getLocale('View More')}
-            </Button>
+            <Button endIcon={<ArrowForwardIcon />}>{getLocale('View More')}</Button>
           </Link>
         </Box>
       </Container>
     </Box>
-  );
-};
+  )
+}
 
-export default List;
+export default List

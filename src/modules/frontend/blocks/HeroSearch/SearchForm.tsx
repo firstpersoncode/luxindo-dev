@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { Flex, Text, Input, Button, Box, VStack } from '@chakra-ui/react'
-import Image from '@/modules/frontend/_components/Image'
+import { useState } from 'react'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
 import { useContextProvider } from './providers'
 import {
   LOCATIONS,
@@ -13,6 +13,9 @@ import PriceRange from '@/modules/frontend/_components/PriceRange'
 import CheckBoxSelect from '@/modules/frontend/_components/CheckBoxSelect'
 import CheckBoxTreeSelect from '@/modules/frontend/_components/CheckBoxTreeSelect'
 import dynamic from 'next/dynamic'
+import TextInput from '@/modules/frontend/_components/TextInput'
+import SearchIcon from '@mui/icons-material/Search'
+import Button from '@/modules/frontend/_components/Button'
 const Modal = dynamic(() => import('@/modules/frontend/_components/Modal'), { ssr: false })
 
 const SearchField: React.FC<any> = ({
@@ -34,6 +37,7 @@ const SearchField: React.FC<any> = ({
       options={options || []}
       values={value as string[]}
       onChange={onChange}
+      darkBg
     />
   ) : isTreeSelect ? (
     <CheckBoxTreeSelect
@@ -44,47 +48,33 @@ const SearchField: React.FC<any> = ({
       values={value as string[]}
       subValues={subValues as string[]}
       onChange={onChange}
+      darkBg
     />
   ) : (
-    <>
-      {icon && (
-        <Flex alignItems="start" gap="8px">
-          <Image src={icon} alt="" width={16} height={16} />
-          <Text fontSize="12px" fontWeight={500} textTransform="uppercase">
-            {label}
-          </Text>
-        </Flex>
-      )}
-      <Flex
-        marginTop="16px"
-        flexDirection="column"
-        fontSize="12px"
-        fontWeight={400}
-        position="relative"
-        overflow="hidden"
-      >
-        <Input
-          variant="flushed"
-          value={value as string}
-          placeholder={placeholder}
-          onChange={onChange}
-        />
-      </Flex>
-    </>
+    <TextInput
+      icon={icon}
+      label={label}
+      value={value}
+      placeholder={placeholder}
+      onChange={onChange}
+      darkBg
+    />
   )
 
 const Form: React.FC = () => {
   const { getLocale, filter, setFilter, currency } = useContextProvider()
 
   return (
-    <Flex
-      w="100%"
-      alignItems={{ base: 'flex-start', lg: 'center' }}
-      gap="24px"
-      color="white"
-      flexDir={{ base: 'column', lg: 'row' }}
+    <Stack
+      sx={{
+        width: '100%',
+        gap: '24px',
+        color: 'white',
+        flexDirection: { xs: 'column', lg: 'row' },
+        alignItems: { xs: 'flex-start', lg: 'center' },
+      }}
     >
-      <Box minW={{ base: '100%', lg: 'auto' }}>
+      <Box minWidth={{ xs: '100%', lg: 'auto' }}>
         <SearchField
           icon="/icons/quick_reference_all.png"
           label={getLocale('REF. NO')}
@@ -94,7 +84,7 @@ const Form: React.FC = () => {
         />
       </Box>
 
-      <Box minW={{ base: '100%', lg: 'auto' }}>
+      <Box minWidth={{ xs: '100%', lg: 'auto' }}>
         <SearchField
           icon="/icons/location_on.png"
           label={getLocale('Location')}
@@ -109,7 +99,7 @@ const Form: React.FC = () => {
         />
       </Box>
 
-      <Box minW={{ base: '100%', lg: 'auto' }}>
+      <Box minWidth={{ xs: '100%', lg: 'auto' }}>
         <SearchField
           icon="/icons/home_work.png"
           label={getLocale('Type')}
@@ -121,7 +111,7 @@ const Form: React.FC = () => {
         />
       </Box>
 
-      <Box minW={{ base: '100%', lg: 'auto' }}>
+      <Box minWidth={{ xs: '100%', lg: 'auto' }}>
         <SearchField
           icon="/icons/key.png"
           label={getLocale('Ownership')}
@@ -133,7 +123,7 @@ const Form: React.FC = () => {
         />
       </Box>
 
-      <Box minW={{ base: '100%', lg: '400px' }}>
+      <Box minWidth={{ xs: '100%', lg: '400px' }}>
         <PriceRange
           icon="/icons/sell.png"
           label={getLocale('Price Range')}
@@ -145,9 +135,10 @@ const Form: React.FC = () => {
             setFilter({ price_start: Number(start), price_end: Number(end) })
           }
           currency={currency}
+          darkBg
         />
       </Box>
-    </Flex>
+    </Stack>
   )
 }
 
@@ -157,72 +148,49 @@ const Actions: React.FC = () => {
   return (
     <>
       <Button
-        alignSelf={{ base: 'flex-start', md: 'flex-end' }}
-        marginTop={{ base: '18px', md: '32px' }}
-        backgroundColor="brand.primary"
-        color="white"
-        fontSize="24px"
-        fontWeight={600}
-        padding="8px 16px"
-        gap="12px"
         onClick={handleSearch}
-        display={{ base: 'none', md: 'none', lg: 'flex' }}
-        borderRadius={0}
+        sx={{
+          alignSelf: { xs: 'flex-start', md: 'flex-end' },
+          marginTop: { xs: '18px', md: '32px' },
+          display: { xs: 'none', lg: 'flex' },
+        }}
+        startIcon={<SearchIcon width={'24px'} height={'24px'} />}
       >
-        <Image src="/icons/search.png" alt="Search" width={24} height={24} />
-        <Text className="cormorant" textTransform="uppercase">
-          {cta || getLocale('Search')}
-        </Text>
+        {cta || getLocale('Search')}
       </Button>
 
       <Button
-        alignSelf={{ base: 'flex-start' }}
-        marginTop={{ base: '18px', md: '32px' }}
-        backgroundColor="brand.primary"
-        color="white"
-        fontSize="24px"
-        fontWeight={600}
-        padding="8px 16px"
-        gap="12px"
         onClick={() => setOpen(true)}
-        display={{ base: 'flex', md: 'flex', lg: 'none' }}
-        borderRadius={0}
+        sx={{
+          alignSelf: { xs: 'flex-start' },
+          marginTop: { xs: '18px', md: '32px' },
+          display: { xs: 'flex', lg: 'none' },
+        }}
+        startIcon={<SearchIcon width={'24px'} height={'24px'} />}
       >
-        <Image src="/icons/search.png" alt="Search" width={24} height={24} />
-        <Text className="cormorant" textTransform="uppercase">
-          {cta || getLocale('Search Property')}
-        </Text>
+        {cta || getLocale('Search Property')}
       </Button>
 
       <Modal isOpen={open} onClose={() => setOpen(false)} size="full">
-        <VStack
-          minH="100vh"
-          pt={{ base: '100px', md: '200px' }}
-          pb={{ base: '32px', md: '64px' }}
-          px={{ base: '32px', md: '64px' }}
+        <Stack
+          minHeight="100vh"
+          pt={{ xs: '100px', md: '200px' }}
+          pb={{ xs: '32px', md: '64px' }}
+          px={{ xs: '32px', md: '64px' }}
           justifyContent="space-between"
           alignItems="flex-start"
         >
           <Form />
           <Button
-            backgroundColor="brand.primary"
-            color="white"
-            fontSize="24px"
-            fontWeight={600}
-            padding="8px 16px"
-            gap="12px"
             onClick={() => {
               setOpen(false)
               handleSearch()
             }}
-            borderRadius={0}
+            startIcon={<SearchIcon width={'24px'} height={'24px'} />}
           >
-            <Image src="/icons/search.png" alt="Search" width={24} height={24} />
-            <Text className="cormorant" textTransform="uppercase">
-              {cta || getLocale('Search Property')}
-            </Text>
+            {cta || getLocale('Search Property')}
           </Button>
-        </VStack>
+        </Stack>
       </Modal>
     </>
   )
@@ -230,12 +198,17 @@ const Actions: React.FC = () => {
 
 const SearchForm: React.FC = () => {
   return (
-    <Flex as="form" flexDirection="column" marginTop={{ base: '18px', md: '64px' }} width="100%">
-      <Box display={{ base: 'none', md: 'none', lg: 'block' }}>
+    <Stack
+      component="form"
+      flexDirection="column"
+      marginTop={{ xs: '18px', md: '64px' }}
+      width="100%"
+    >
+      <Box display={{ xs: 'none', md: 'none', lg: 'block' }}>
         <Form />
       </Box>
       <Actions />
-    </Flex>
+    </Stack>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Box } from '@chakra-ui/react'
+import Box from '@mui/material/Box'
 
 const Margin: React.FC<{
   background_color: string
@@ -7,8 +7,10 @@ const Margin: React.FC<{
 }> = ({ background_color, margin_desktop, margin_mobile }) => {
   return (
     <Box
-      backgroundColor={background_color || 'transparent'}
-      height={{ base: `${margin_mobile || 0}px`, lg: `${margin_desktop || 0}px` }}
+      sx={{
+        backgroundColor: background_color || 'transparent',
+        height: { xs: `${margin_mobile || 0}px`, lg: `${margin_desktop || 0}px` },
+      }}
     />
   )
 }

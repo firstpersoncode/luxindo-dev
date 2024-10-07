@@ -1,49 +1,59 @@
-import { useMemo } from 'react';
-import { Box, Flex, Divider } from '@chakra-ui/react';
-import NavItem from './NavItem';
-import LanguageSelector from './LanguageSelector';
-import { useContextProvider } from '@/modules/frontend/globals/providers';
+import { useMemo } from 'react'
+import NavItem from './NavItem'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
 
-import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic'
+import Divider from '@mui/material/Divider'
+import Stack from '@mui/material/Stack'
+import Box from '@mui/material/Box'
+
+const LanguageSelector = dynamic(() => import('./LanguageSelector'), {
+  ssr: false,
+})
 const CurrencySelector = dynamic(() => import('./CurrencySelector'), {
   ssr: false,
-});
+})
 
 const DesktopNavigation: React.FC = () => {
-  const { data } = useContextProvider();
-  const header = useMemo(() => data?.header, [data?.header]);
+  const { data } = useContextProvider()
+  const header = useMemo(() => data?.header, [data?.header])
 
   return (
-    <Flex
-      alignSelf='stretch'
-      alignItems='center'
+    <Stack
+      flexDirection="row"
+      alignSelf="stretch"
+      alignItems="center"
       gap={{ base: '16px', md: '32px' }}
-      justifyContent='flex-start'
-      flexWrap='wrap'
-      minWidth='240px'
-      display={{ base: 'none', md: 'none', lg: 'flex' }}
+      justifyContent="flex-start"
+      flexWrap="wrap"
+      minWidth="240px"
+      display={{ xs: 'none', md: 'none', lg: 'flex' }}
     >
-      <Flex
-        alignSelf='stretch'
-        alignItems='center'
-        gap={{ base: '20px', md: '40px' }}
-        justifyContent='flex-start'
-        flexWrap='wrap'
-        minWidth='240px'
-        color='white'
+      <Stack
+        alignSelf="stretch"
+        alignItems="center"
+        gap={{ xs: '20px', md: '40px' }}
+        justifyContent="flex-start"
+        flexWrap="wrap"
+        minWidth="240px"
+        color="white"
+        flexDirection="row"
       >
         {header?.navigations?.map((item: any, index: number) => (
           <NavItem key={index} {...item} />
         ))}
-      </Flex>
-      <Divider orientation='vertical' borderColor='white' alignSelf='stretch' />
-      <Flex alignItems='center'>
+      </Stack>
+      <Divider
+        orientation="vertical"
+        sx={{ borderColor: 'rgba(255,255,255,0.5)', alignSelf: 'stretch' }}
+      />
+      <Stack flexDirection="row" alignItems="center">
         <LanguageSelector />
-        <Box mx='8px'>•</Box>
+        <Box mx="4px">•</Box>
         <CurrencySelector />
-      </Flex>
-    </Flex>
-  );
-};
+      </Stack>
+    </Stack>
+  )
+}
 
-export default DesktopNavigation;
+export default DesktopNavigation

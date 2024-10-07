@@ -1,18 +1,20 @@
-import { Text, Button } from '@chakra-ui/react'
 import Link from 'next/link'
 import { cormorant, inter } from '@/modules/frontend/globals/fonts'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
 
 const NavItem: React.FC<any> = ({ title, value }) => {
   return (
     <Link href={value}>
-      <Button minWidth={0} as="nav" variant="link" color="inherit">
-        <Text
+      <Button sx={{ minWidth: 0 }} component="nav" variant="text" color="inherit">
+        <Typography
           textTransform="uppercase"
-          fontFamily={{ base: cormorant.style.fontFamily, lg: inter.style.fontFamily }}
-          fontSize={{ base: '30px', md: '48px', lg: '12px' }}
+          fontFamily={{ xs: cormorant.style.fontFamily, lg: inter.style.fontFamily }}
+          fontSize={{ xs: '30px', md: '48px', lg: '12px' }}
+          fontWeight={600}
         >
           {title}
-        </Text>
+        </Typography>
       </Button>
     </Link>
   )

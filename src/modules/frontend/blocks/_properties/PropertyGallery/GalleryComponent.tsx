@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
 import {
   Box,
-  Button,
-  Container,
   Flex,
   Grid,
   IconButton,
@@ -16,6 +14,9 @@ import Modal from '@/modules/frontend/_components/Modal'
 import Slider from 'react-slick'
 import { AddIcon, ChevronLeftIcon, ChevronRightIcon, MinusIcon, RepeatIcon } from '@chakra-ui/icons'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
+import Container from '@mui/material/Container'
+import RefreshIcon from '@mui/icons-material/Refresh'
+import Button from '@/modules/frontend/_components/Button'
 
 interface GalleryComponentProps {
   images: any[]
@@ -28,7 +29,7 @@ const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
   const { getLocale } = useContextProvider()
   return (
     <>
-      <Container maxW="container.xl" mt="64px" px={{ base: '24px', md: '48px' }}>
+      <Container maxWidth="lg" sx={{ mt: '64px', px: { xs: '24px', md: '48px' } }}>
         {images.length > 0 && (
           <Grid templateColumns="repeat(2, 1fr)" templateRows="auto" gap="18px">
             {images.slice(0, 5).map((image, index) => (
@@ -47,21 +48,14 @@ const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
 
         <Box textAlign="center">
           <Button
-            backgroundColor="brand.primary"
-            color="#FFF"
-            fontSize="24px"
-            fontWeight="600"
-            marginTop="48px"
-            borderRadius={0}
-            gap="12px"
-            alignItems="center"
             onClick={onToggle}
-            py="25px"
+            sx={{
+              gap: '12px',
+              mt: '48px',
+            }}
+            endIcon={<RefreshIcon />}
           >
-            <Text className="cormorant" lineHeight={1}>
-              {getLocale('LOAD MORE')}
-            </Text>
-            <RepeatIcon color="white" />
+            {getLocale('LOAD MORE')}
           </Button>
         </Box>
       </Container>
@@ -118,18 +112,16 @@ const GalleryComponent: React.FC<GalleryComponentProps> = ({ images }) => {
             right={'32px'}
           >
             <Button
-              bg="brand.primary"
-              color="white"
+              variant="contained"
               onClick={() => setScale((v) => (v += 0.5))}
-              leftIcon={<AddIcon />}
+              startIcon={<AddIcon />}
             >
               Zoom In
             </Button>
             <Button
-              bg="brand.primary"
-              color="white"
+              variant="contained"
               onClick={() => setScale((v) => (v > 1 ? (v -= 0.5) : v))}
-              leftIcon={<MinusIcon />}
+              startIcon={<MinusIcon />}
             >
               Zoom Out
             </Button>

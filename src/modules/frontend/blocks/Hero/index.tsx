@@ -1,6 +1,7 @@
-import React from 'react'
-import { Box, Heading, Text, VStack } from '@chakra-ui/react'
-import Image from '../../_components/Image'
+import Image from '@/modules/frontend/_components/Image'
+import Typography from '@mui/material/Typography'
+import Stack from '@mui/material/Stack'
+import Box from '@mui/material/Box'
 
 interface HeroProps {
   image: any
@@ -21,14 +22,14 @@ const Hero: React.FC<HeroProps> = ({ image }) => {
       <Box position="absolute" width="100%" height="100%" top={0} left={0}>
         <Image src={image.url} alt={image.alt || ''} fill style={{ objectFit: 'cover' }} />
       </Box>
-      <VStack spacing={4} position="relative" zIndex={1}>
-        <Heading as="h1" fontSize="90px" fontWeight="400" color="#FFFFFF">
+      <Stack spacing={4} position="relative" zIndex={1}>
+        <Typography component="h1" fontSize="90px" fontWeight="400" color="white">
           Contact Us
-        </Heading>
-        <Text fontSize="48px" fontWeight="500" color="#FFFFFF">
+        </Typography>
+        <Typography fontSize="48px" fontWeight="500" color="white">
           WE ARE HERE FOR YOU
-        </Text>
-      </VStack>
+        </Typography>
+      </Stack>
     </Box>
   )
 }

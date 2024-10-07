@@ -66,7 +66,7 @@ const context: IContext = {
 const Context = createContext(context)
 
 const useController = (_context: IContext) => {
-  const { replace, push, asPath } = useRouter()
+  const { push, asPath } = useRouter()
 
   const [isReady, setIsReady] = useState(_context.isReady)
   const [isLoading, setIsLoading] = useState(_context.isLoading)
@@ -144,7 +144,6 @@ const useController = (_context: IContext) => {
   }, [])
 
   useEffect(() => {
-    if (!isReady) return
     const _filter = { ...qsFilter }
     // _setFilter((v: any) => ({ ...v, ..._filter }))
     if (qsFilter.currency) _context.setCurrency(qsFilter.currency)
@@ -161,7 +160,7 @@ const useController = (_context: IContext) => {
     return () => {
       if (fetchList) fetchList.cancel()
     }
-  }, [isReady, qsFilter, _context.setCurrency, createFetchList])
+  }, [qsFilter, _context.setCurrency, createFetchList])
 
   useEffect(() => {
     _setFilter((v: any) => {
@@ -185,14 +184,8 @@ const useController = (_context: IContext) => {
   }, [_context.currency, _context.exchange_rates])
 
   const isDirty = useMemo(() => {
-    console.log('_filter', filter)
-    console.log('_lastFilter', lastFilter)
-
     if (!lastFilter) return true
     if (Object.keys(lastFilter).length !== Object.keys(filter).length) return true
-    // let _filter = { ...filter }
-    // let _lastFilter: any = { ...lastFilter as any }
-
     const sortFields = Object.keys(filter)
     let _lastFilter: any = {}
     Object.keys(filter).forEach((key) => {
@@ -211,18 +204,7 @@ const useController = (_context: IContext) => {
     setIsSearching(true)
   }, [isDirty, isAutoSearch])
 
-  useEffect(() => {
-    if (!isSearching) return
-    if (page === 1) return
-
-    const fetchList = createFetchList(filter, page)
-    fetchList()
-
-    return () => {
-      fetchList.cancel()
-      setIsSearching(false)
-    }
-  }, [isSearching, page, filter, createFetchList])
+  
 
   useEffect(() => {
     if (isFirstLoad) return
@@ -259,6 +241,19 @@ const useController = (_context: IContext) => {
       { shallow: true, scroll: false },
     )
   }, [isFirstLoad, isSearching, page, filter, push])
+
+  useEffect(() => {
+    if (!isSearching) return
+    if (page === 1) return
+
+    const fetchList = createFetchList(filter, page)
+    fetchList()
+
+    return () => {
+      fetchList.cancel()
+      setIsSearching(false)
+    }
+  }, [isSearching, page, filter, createFetchList])
 
   const handleNextPage = useCallback(() => {
     if (isLastPage || isLoading) return

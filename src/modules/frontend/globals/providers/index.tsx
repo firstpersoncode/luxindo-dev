@@ -4,6 +4,7 @@ import { useRouter } from 'next/router'
 // import createPersistedState from 'use-persisted-state'
 import { LOCALES } from '@/modules/locales'
 import { DEFAULT_CURRENCY } from '@/modules/options'
+import { createTheme, ThemeProvider } from '@mui/material'
 
 // const useCurrencyState = createPersistedState('currency')
 
@@ -11,11 +12,8 @@ export interface IContext {
   isReady?: boolean
   isLoading?: boolean
   isRouteChanging?: boolean
-  isScrolledToTop?: boolean
   locales: { [key: string]: { [key: string]: string } }
   locale: string
-  // exchangeRateIDR_USD: number
-  // exchangeRateUSD_IDR: number
   exchange_rates: any
   data: any
   currency: string
@@ -28,7 +26,6 @@ const context: IContext = {
   isReady: false,
   isLoading: true,
   isRouteChanging: false,
-  isScrolledToTop: true,
   locale: 'en',
   locales: {},
   currency: DEFAULT_CURRENCY,
@@ -48,12 +45,10 @@ const Context = createContext(context)
 const useController = (_context: IContext) => {
   const [isLoading, setIsLoading] = useState(_context.isLoading)
   const [isRouteChanging, setIsRouteChanging] = useState(_context.isRouteChanging)
-  const [isScrolledToTop, setIsScrolledToTop] = useState(_context.isScrolledToTop)
   const [locale, setLocale] = useState(_context.locale)
-  const [previousPathname, setPreviousPathname] = useState('')
   const router = useRouter()
   const [currency, setCurrency] = useState(_context.currency)
-  // const [previousPathname, setPreviousPathname] = useState('')
+  
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false)
@@ -76,15 +71,6 @@ const useController = (_context: IContext) => {
     }
   }, [router])
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolledToTop(window.scrollY === 0)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
 
   const getLocale = useMemo(() => {
     return (key: string) =>
@@ -95,7 +81,6 @@ const useController = (_context: IContext) => {
     ..._context,
     isLoading,
     isRouteChanging,
-    isScrolledToTop,
     locale,
     currency: currency as string,
     setLocale,
@@ -109,7 +94,6 @@ export default function Providers({
   context: _context,
 }: Readonly<{ children: React.ReactNode; context: IContext }>) {
   const value = useController({ ...context, ..._context, locales: LOCALES })
-  const ref = useRef<HTMLDivElement>(null)
   const theme = extendTheme({
     colors: {
       primary: {
@@ -129,19 +113,29 @@ export default function Providers({
 
   return (
     <ChakraProvider
-      portalZIndex={100}
-      toastOptions={{
-        portalProps: {
-          containerRef: ref,
-        },
-      }}
       theme={theme}
       cssVarsRoot="body"
     >
-      <Context.Provider value={value}>
-        {children}
-        <div ref={ref} />
-      </Context.Provider>
+      <ThemeProvider
+        theme={createTheme({
+          palette: {
+            primary: {
+              main: '#C1A283',
+            },
+            secondary: {
+              main: '#333333',
+            },
+            background: {
+              default: '#181818',
+              paper: '#f8f7f4',
+            },
+          },
+        })}
+      >
+        <Context.Provider value={value}>
+          {children}
+        </Context.Provider>
+      </ThemeProvider>
     </ChakraProvider>
   )
 }

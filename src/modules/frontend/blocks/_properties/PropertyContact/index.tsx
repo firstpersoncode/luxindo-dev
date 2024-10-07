@@ -1,18 +1,12 @@
 import React from 'react'
-import {
-  Box,
-  Flex,
-  Text,
-  VStack,
-  Input,
-  Textarea,
-  Button,
-  Container,
-  Image as CKImage,
-} from '@chakra-ui/react'
+import { Box, Flex, Text, VStack } from '@chakra-ui/react'
 import Link from 'next/link'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Image from '@/modules/frontend/_components/Image'
+import Container from '@mui/material/Container'
+import TextInput from '@/modules/frontend/_components/TextInput'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import Button from '@/modules/frontend/_components/Button'
 
 interface ContactAgentProps {
   agentName: string
@@ -25,7 +19,13 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
   const { getLocale } = useContextProvider()
   return (
     <Box bg="brand.background" py="128px">
-      <Container pt="100px" maxW="container.xl" px={{ base: '24px', md: '48px' }}>
+      <Container
+        sx={{
+          pt: '100px',
+          px: { xs: '24px', md: '48px' },
+        }}
+        maxWidth="lg"
+      >
         <Flex flexWrap="wrap" justifyContent="space-between" gap={{ base: '40px', md: '100px' }}>
           <VStack alignItems="flex-start" mb="32px">
             <Text
@@ -68,94 +68,46 @@ const ContactAgent: React.FC<ContactAgentProps> = ({ agentName, agentTitle, imag
             </Link>
           </VStack>
           <VStack spacing="48px" alignItems="stretch">
-            <VStack spacing="16px" alignItems="stretch">
-              <Text
-                fontSize="12px"
-                fontWeight="500"
-                letterSpacing="1.2px"
-                textTransform="uppercase"
-                color="white"
-              >
-                {getLocale('YOUR NAME')}
-              </Text>
-              <Input
-                variant="flushed"
+            <VStack spacing="16px" alignItems="stretch" color="white">
+              <TextInput
+                fullWidth
+                label={getLocale('YOUR NAME')}
                 placeholder="e.g. John Thomas"
-                borderColor="rgba(255,255,255,0.3)"
-                color="white"
-                _placeholder={{ color: 'rgba(255, 255, 255, 0.5)' }}
+                darkBg
               />
             </VStack>
             <Flex gap="48px">
-              <VStack spacing="16px" alignItems="stretch" flex="1">
-                <Text
-                  fontSize="12px"
-                  fontWeight="500"
-                  letterSpacing="1.2px"
-                  textTransform="uppercase"
-                  color="white"
-                >
-                  {getLocale('PHONE NUMBER')}
-                </Text>
-                <Input
-                  variant="flushed"
+              <VStack spacing="16px" alignItems="stretch" flex="1" color="white">
+                <TextInput
+                  label={getLocale('PHONE NUMBER')}
                   placeholder="e.g. +62 888 221223"
-                  borderColor="rgba(255,255,255,0.3)"
-                  color="white"
-                  _placeholder={{ color: 'rgba(255, 255, 255, 0.5)' }}
+                  darkBg
                 />
               </VStack>
-              <VStack spacing="16px" alignItems="stretch" flex="1">
-                <Text
-                  fontSize="12px"
-                  fontWeight="500"
-                  letterSpacing="1.2px"
-                  textTransform="uppercase"
-                  color="white"
-                >
-                  {getLocale('EMAIL')}
-                </Text>
-                <Input
-                  variant="flushed"
+              <VStack spacing="16px" alignItems="stretch" flex="1" color="white">
+                <TextInput
+                  label={getLocale('EMAIL')}
                   placeholder="e.g. teito@luxindoproperty.com"
-                  borderColor="rgba(255,255,255,0.3)"
-                  color="white"
-                  _placeholder={{ color: 'rgba(255, 255, 255, 0.5)' }}
+                  darkBg
                 />
               </VStack>
             </Flex>
-            <VStack spacing="16px" alignItems="stretch">
-              <Text
-                fontSize="12px"
-                fontWeight="500"
-                letterSpacing="1.2px"
-                textTransform="uppercase"
-                color="white"
-              >
-                {getLocale('MESSAGE')}
-              </Text>
-              <Textarea
-                variant="flushed"
+            <VStack spacing="16px" alignItems="stretch" color="white">
+              <TextInput
+                multi
+                label={getLocale('MESSAGE')}
                 placeholder="Type your message..."
-                borderColor="rgba(255,255,255,0.3)"
-                color="white"
-                _placeholder={{ color: 'rgba(255, 255, 255, 0.5)' }}
+                darkBg
               />
             </VStack>
+
             <Button
-              alignSelf="flex-start"
-              bg="#C1A283"
-              color="white"
-              fontSize="24px"
-              fontWeight="600"
-              letterSpacing="-0.48px"
-              px="16px"
-              py="8px"
-              borderRadius="0"
-              _hover={{ bg: '#A88A6E' }}
+              sx={{
+                alignSelf: 'flex-start',
+              }}
+              endIcon={<ArrowForwardIcon />}
             >
               {getLocale('SUBMIT')}
-              <Image src="/icons/arrow_forward.png" width={24} height={24} />
             </Button>
           </VStack>
         </Flex>

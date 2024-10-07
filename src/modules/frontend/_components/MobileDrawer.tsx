@@ -1,101 +1,77 @@
-import {
-  useDisclosure,
-  Button,
-  Text,
-  VStack,
-  Flex,
-  Box,
-} from '@chakra-ui/react';
-import { HamburgerIcon } from '@chakra-ui/icons';
-import { useEffect, useMemo, useRef } from 'react';
-import { useContextProvider } from '@/modules/frontend/globals/providers';
-import NavItem from './NavItem';
-import LanguageSelector from './LanguageSelector';
+import { useEffect, useMemo, useState } from 'react'
+import { useContextProvider } from '@/modules/frontend/globals/providers'
+import NavItem from './NavItem'
 
-import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic'
+import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
+import MenuIcon from '@mui/icons-material/Menu'
+import Stack from '@mui/material/Stack'
+import Box from '@mui/material/Box'
 
-const Modal = dynamic(() => import('./Modal'), { ssr: false });
-
+const Modal = dynamic(() => import('./Modal'), { ssr: false })
+const LanguageSelector = dynamic(() => import('./LanguageSelector'), {
+  ssr: false,
+})
 const CurrencySelector = dynamic(() => import('./CurrencySelector'), {
   ssr: false,
-});
+})
 
 export default function MobileDrawer() {
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const btnRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false)
+  const onOpen = () => setIsOpen(true)
+  const onClose = () => setIsOpen(false)
 
-  const { data, isRouteChanging } = useContextProvider();
-  const header = useMemo(() => data?.header, [data?.header]);
+  const { data, isRouteChanging } = useContextProvider()
+  const header = useMemo(() => data?.header, [data?.header])
 
   useEffect(() => {
     if (isRouteChanging) {
-      onClose();
+      onClose()
     }
-  }, [isRouteChanging]);
+  }, [isRouteChanging])
 
   return (
     <>
       <Button
-        ref={btnRef}
-        display={{ base: 'flex', md: 'flex', lg: 'none' }}
-        alignItems='center'
-        gap='8px'
-        minW={0}
-        variant='link'
-        color='white'
         onClick={onOpen}
+        variant="text"
+        sx={{
+          display: { xs: 'flex', md: 'flex', lg: 'none' },
+          alignItems: 'center',
+          gap: '8px',
+          minWidth: 0,
+          color: 'white',
+          fontSize: '12px',
+        }}
+        endIcon={<MenuIcon width={'20px'} height={'20px'} />}
       >
-        <Text fontSize='12px'>MENU</Text>
-        <HamburgerIcon width={'20px'} height={'20px'} />
+        <Typography fontSize="12px">MENU</Typography>
       </Button>
 
-      <Modal isOpen={isOpen} onClose={onClose} size='full'>
-        <VStack
-          minH='100vh'
-          pt='200px'
-          pb='64px'
-          px={{ base: '18px', md: '64px' }}
-          justifyContent='space-between'
-          alignItems='flex-start'
+      <Modal isOpen={isOpen} onClose={onClose} size="full">
+        <Stack
+          sx={{
+            minHeight: '100vh',
+            pt: '200px',
+            pb: '64px',
+            px: { xs: '18px', md: '64px' },
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+          }}
         >
-          <VStack
-            alignItems='flex-start'
-            gap={{ base: '18px', md: '32px' }}
-            color='white'
-          >
+          <Stack alignItems="flex-start" gap={{ xs: '18px', md: '32px' }} color="white">
             {header?.navigations?.map((item: any, index: number) => (
               <NavItem key={index} {...item} />
             ))}
-          </VStack>
-          <Flex alignItems='center' color='white'>
+          </Stack>
+          <Stack flexDirection="row" alignItems="center" color="white">
             <LanguageSelector />
-            <Box mx='8px'>•</Box>
+            <Box mx="8px">•</Box>
             <CurrencySelector />
-          </Flex>
-        </VStack>
+          </Stack>
+        </Stack>
       </Modal>
-
-      {/* <Drawer isOpen={isOpen} placement="right" onClose={onClose} finalFocusRef={btnRef as any}>
-        <DrawerOverlay />
-        <DrawerContent background="brand.secondary" color="white">
-          <DrawerCloseButton />
-          <DrawerHeader>MENU</DrawerHeader>
-
-          <DrawerBody>
-            <VStack alignItems="flex-start">
-              {header?.navigations?.map((item: any, index: number) => (
-                <NavItem key={index} {...item} />
-              ))}
-            </VStack>
-            <Divider my="18px" />
-            <Flex alignItems="center">
-              <LanguageSelector />
-              <Box mx="8px">•</Box>
-              <CurrencySelector />
-            </Flex>
-          </DrawerBody>
-        </DrawerContent>
-      </Drawer> */}
     </>
-  );
+  )
 }
