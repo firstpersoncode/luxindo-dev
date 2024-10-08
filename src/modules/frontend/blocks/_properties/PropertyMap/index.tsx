@@ -1,5 +1,5 @@
-import { Box, Flex, Image } from '@chakra-ui/react'
 import Container from '@mui/material/Container'
+import Box from '@mui/material/Box'
 
 interface MapComponentProps {
   lat: string
@@ -8,7 +8,7 @@ interface MapComponentProps {
 
 const MapComponent: React.FC<MapComponentProps> = ({ lat, lng }) => {
   return (
-    <Box bg="brand.surface">
+    <Box sx={{ background: (theme) => theme.palette.background.paper }}>
       <Container sx={{ px: { xs: '24px', md: '48px' }, mb: '-100px' }} maxWidth="lg">
         <Box
           position="relative"
