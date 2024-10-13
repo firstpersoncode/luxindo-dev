@@ -244,7 +244,7 @@ const useController = (_context: IContext) => {
     if (!isDirty) return
     if (isFirstLoad) return
     if (!isSearching) return
-    if (page !== 1) return
+    if (page !== 0) return
 
     let params = { ...filter }
     Object.keys(params).forEach((key) => {
@@ -273,11 +273,11 @@ const useController = (_context: IContext) => {
         search: qs ? qs : '',
       },
       undefined,
-      { shallow: true, scroll: false, unstable_skipClientCache: false },
+      { shallow: true, scroll: false },
     )
 
     // window.history.pushState(null, '', qs ? qs : '')
-  }, [isAutoSearch, isDirty, isFirstLoad, isSearching, page, filter, push])
+  }, [isAutoSearch, isDirty, isFirstLoad, page, isSearching, filter, push])
 
   useEffect(() => {
     if (!isSearching) return
