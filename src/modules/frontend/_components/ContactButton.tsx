@@ -2,11 +2,20 @@ import Button from '@mui/material/Button'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
 import Typography from '@mui/material/Typography'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
+import { useMemo } from 'react'
+import Link from 'next/link'
 
 const ContactButton: React.FC = () => {
-  const { getLocale } = useContextProvider()
+  const { getLocale, data } = useContextProvider()
+  const footer = useMemo(() => data?.footer, [data?.footer])
+  if (!footer?.whatsapp_number) return null
   return (
     <Button
+      LinkComponent={Link}
+      href={`https://wa.me/${footer.whatsapp_number}/?text=${encodeURIComponent(
+        "Hello, I'm interested in your property",
+      )}`}
+      target="_blank"
       sx={{
         backgroundColor: (theme) => theme.palette.background.default,
         color: 'white',

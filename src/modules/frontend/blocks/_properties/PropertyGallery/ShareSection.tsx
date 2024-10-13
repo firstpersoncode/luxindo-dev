@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import { VStack, Flex } from '@chakra-ui/react'
 import Link from 'next/link'
-import InstagramIcon from '@mui/icons-material/Instagram'
+import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import FacebookIcon from '@mui/icons-material/Facebook'
 import XIcon from '@mui/icons-material/X'
 import { useRouter } from 'next/router'
@@ -9,16 +9,31 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import IconButton from '@mui/material/IconButton'
 import { useContextProvider } from '@/modules/frontend/globals/providers'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 const ShareSection: React.FC<any> = ({ title }) => {
   const { getLocale } = useContextProvider()
   const { asPath } = useRouter()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
 
   const shareButtons = useMemo(() => {
+    const whatsappUr = isMobile ? 'whatsapp://send' : 'https://web.whatsapp.com/send'
+    const whatsappText =
+      typeof window !== 'undefined'
+        ? `${title}\n
+${window.location.href}
+      `
+        : `${title}\n
+${process.env.NEXT_PUBLIC_APP_URL + asPath}
+      `
+
     const socmeds = [
       {
-        url: 'https://www.instagram.com',
-        icon: InstagramIcon,
+        url: whatsappUr + `?text=${encodeURIComponent(whatsappText)}`,
+        icon: WhatsAppIcon,
+        dataAction: 'share/whatsapp/share',
       },
       {
         url:
@@ -60,6 +75,7 @@ const ShareSection: React.FC<any> = ({ title }) => {
             LinkComponent={Link}
             href={socmed.url}
             target="_blank"
+            data-action={socmed.dataAction}
           >
             <socmed.icon height="24px" width="24px" />
           </IconButton>

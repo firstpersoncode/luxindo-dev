@@ -9,11 +9,13 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import KeyIcon from '@mui/icons-material/Key'
 import IconButton from '@mui/material/IconButton'
-import InstagramIcon from '@mui/icons-material/Instagram'
+import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import FacebookIcon from '@mui/icons-material/Facebook'
 import XIcon from '@mui/icons-material/X'
 import { useMemo } from 'react'
 import { useRouter } from 'next/router'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface InfoProps {
   amenities: any[]
@@ -38,11 +40,23 @@ const Info: React.FC<InfoProps> = ({
 }) => {
   const { getLocale } = useContextProvider()
   const { asPath } = useRouter()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
   const shareButtons = useMemo(() => {
+    const whatsappUr = isMobile ? 'whatsapp://send' : 'https://web.whatsapp.com/send'
+    const whatsappText =
+      typeof window !== 'undefined'
+        ? `${title}\n
+${window.location.href}
+      `
+        : `${title}\n
+${process.env.NEXT_PUBLIC_APP_URL + asPath}
+      `
     const socmeds = [
       {
-        url: 'https://www.instagram.com',
-        icon: InstagramIcon,
+        url: whatsappUr + `?text=${encodeURIComponent(whatsappText)}`,
+        icon: WhatsAppIcon,
+        dataAction: 'share/whatsapp/share',
       },
       {
         url:
@@ -101,6 +115,7 @@ const Info: React.FC<InfoProps> = ({
                     LinkComponent={Link}
                     href={socmed.url}
                     target="_blank"
+                    data-action={socmed.dataAction}
                   >
                     <socmed.icon sx={{ color: 'white' }} height="24px" width="24px" />
                   </IconButton>
