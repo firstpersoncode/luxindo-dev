@@ -80,7 +80,7 @@ export const count = async (req: NextRequest) => {
     }
 
     if (query.agent_id) {
-      propertiesQuery = propertiesQuery.eq('agent.id', Number(query.agent_id))
+      propertiesQuery = propertiesQuery.eq('agent_id', Number(query.agent_id))
     }
 
     let { count: totalDocs } = await propertiesQuery
