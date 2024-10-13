@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useContextProvider } from './providers'
 import Divider from '@mui/material/Divider'
-import CircularProgress from '@mui/material/CircularProgress'
 import LinearProgress from '@mui/material/LinearProgress'
 import SortForm from './SortForm'
 import Form from './Form'
@@ -16,9 +15,6 @@ const SearchForm: React.FC = () => {
       <Stack
         sx={{
           background: 'white',
-          transition: 'all .3s',
-          opacity: isLoading ? 0 : 1,
-          position: isLoading ? 'absolute' : 'relative',
         }}
         component="form"
         flexDirection="column"
@@ -51,36 +47,8 @@ const SearchForm: React.FC = () => {
             {getLocale('Showing')} {totalDocs} {getLocale('Results')}
           </Typography>
         </Stack>
+        {isLoading && <LinearProgress />}
       </Stack>
-
-      <Box
-        sx={{
-          opacity: isLoading ? 1 : 0,
-          transition: 'all .3s',
-          position: isLoading ? 'relative' : 'absolute',
-        }}
-      >
-        <Stack
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="center"
-          gap="18px"
-          padding="18px"
-          minHeight="150px"
-          sx={{ background: 'white' }}
-        >
-          <CircularProgress size="30px" />
-          <Typography
-            textTransform="uppercase"
-            className="cormorant"
-            color="brand.secondary"
-            fontSize={{ xs: '18px', lg: '24px' }}
-          >
-            {getLocale('Loading Results')}
-          </Typography>
-        </Stack>
-        <LinearProgress />
-      </Box>
     </Box>
   )
 }

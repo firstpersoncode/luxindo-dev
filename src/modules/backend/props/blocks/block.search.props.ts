@@ -1,5 +1,7 @@
 import { LOCATIONS, MAX_PRICES } from '@/modules/options'
 import { GetStaticPropsContext } from 'next'
+import supabaseClient from '@/modules/backend/utils/supabaseClient'
+import { normalize } from '@/modules/backend/utils/normalizeProperties'
 
 export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any, payload: any) => {
   if (!data.sections) return
@@ -7,120 +9,164 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
   if (!blocks.length) return
 
   for (const block of blocks) {
-    const filter: any = {
-      area_1: block.filter_area?.split(',').length ? block.filter_area.split(',') : undefined,
-      area_2: block.filter_sub_area?.split(',').length
-        ? block.filter_sub_area.split(',')
-        : undefined,
-      type: block.filter_types.length ? block.filter_types : undefined,
-      ownership: block.filter_ownerships.length ? block.filter_ownerships : undefined,
-      price_start: block.filter_price_start,
-      price_end: block.filter_price_end,
-      sort: block.filter_sort,
+    try {
+      let propertiesQueryCount = supabaseClient
+        .from('properties')
+        .select('id', { count: 'exact', head: true })
+
+      let propertiesQuery = supabaseClient.from('properties').select(
+        `
+        id,
+        slug,
+        sku,
+        type,
+        ownership,
+        price,
+        currency,
+        area_1,
+        area_2,
+        created_at,
+        images: properties_images (
+          file: media (
+            filename
+          )
+        ),
+        properties_locales (
+          title
+        ),
+        properties_spaces (
+          properties_spaces_locales (
+            title,
+            value
+          )
+        ),
+        properties_plans (
+          properties_plans_locales (
+            title,
+            value
+          )
+        )
+        `,
+      )
+
+      const filter: any = {
+        area_1: block.filter_area?.split(',').length ? block.filter_area.split(',') : undefined,
+        area_2: block.filter_sub_area?.split(',').length
+          ? block.filter_sub_area.split(',')
+          : undefined,
+        type: block.filter_types.length ? block.filter_types : undefined,
+        ownership: block.filter_ownerships.length ? block.filter_ownerships : undefined,
+        price_start: block.filter_price_start,
+        price_end: block.filter_price_end,
+        sort: block.filter_sort,
+      }
+
+      if (filter.type) {
+        propertiesQueryCount = propertiesQueryCount.in('type', filter.type)
+        propertiesQuery = propertiesQuery.in('type', filter.type)
+      }
+
+      if (filter.ownership) {
+        propertiesQueryCount = propertiesQueryCount.in('ownership', filter.ownership)
+        propertiesQuery = propertiesQuery.in('ownership', filter.ownership)
+      }
+
+      if (filter.area_1 || filter.area_2) {
+        let mainAreas: any[] = []
+        let subAreas: any[] = []
+
+        if (filter.area_1) {
+          mainAreas = filter.area_1
+        }
+
+        if (filter.area_2) {
+          const areas = filter.area_2
+          areas.forEach((area: string) => {
+            const options = LOCATIONS
+            const parent = options.find((o) => o.children?.find((c) => c.value === area))
+            mainAreas = mainAreas.filter((a: any) => a !== parent?.value)
+            subAreas.push(area)
+          })
+        }
+
+        if (mainAreas.length > 0) {
+          propertiesQueryCount = propertiesQueryCount.in('area_1', mainAreas)
+          propertiesQuery = propertiesQuery.in('area_1', mainAreas)
+        }
+
+        if (subAreas.length > 0) {
+          propertiesQueryCount = propertiesQueryCount.in('area_2', subAreas)
+          propertiesQuery = propertiesQuery.in('area_2', subAreas)
+        }
+      }
+
+      if (filter.price_start || filter.price_end) {
+        const appContext = resp.props.appContext
+        const currency = appContext.currency
+        const idrToUsd = Number(appContext.exchange_rates.idr.usd)
+        const usdToIdr = Number(appContext.exchange_rates.usd.idr)
+
+        if (filter.price_start) {
+          let priceStartIDR =
+            currency === 'IDR' ? Number(filter.price_start) : Number(filter.price_start) * usdToIdr
+          let priceStartUSD =
+            currency === 'USD' ? Number(filter.price_start) : Number(filter.price_start) * idrToUsd
+
+          propertiesQueryCount = propertiesQueryCount.or(
+            `price.eq.0,and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
+          )
+          propertiesQuery = propertiesQuery.or(
+            `price.eq.0,and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
+          )
+        }
+
+        if (filter.price_end && Number(filter.price_end) !== MAX_PRICES[currency.toLowerCase()]) {
+          let priceEndIDR =
+            currency === 'IDR' ? Number(filter.price_end) : Number(filter.price_end) * usdToIdr
+          let priceEndUSD =
+            currency === 'USD' ? Number(filter.price_end) : Number(filter.price_end) * idrToUsd
+
+          propertiesQueryCount = propertiesQueryCount.or(
+            `price.eq.0,and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
+          )
+          propertiesQuery = propertiesQuery.or(
+            `price.eq.0,and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
+          )
+        }
+      }
+
+      let { count: totalDocs } = await propertiesQueryCount
+
+      if (filter.sort) {
+        const camelCaseToDashCase = filter.sort.replace(
+          /([A-Z])/g,
+          (g: string) => `_${g[0].toLowerCase()}`,
+        )
+        const isDesc = camelCaseToDashCase.startsWith('-')
+        const sort = isDesc ? camelCaseToDashCase.slice(1) : camelCaseToDashCase
+        propertiesQuery = propertiesQuery.order(sort, {
+          ascending: !isDesc,
+        })
+      }
+
+      const rangeFrom = 0
+      const rangeTo = 9
+
+      let { data: properties, error: _error } = await propertiesQuery.range(rangeFrom, rangeTo)
+      if (_error) throw _error
+
+      if (properties?.length) {
+        properties.forEach(normalize)
+      }
+
+      block.docs = properties
+      block.totalDocs = totalDocs
+      block.filter = filter
+      const blockIndex = data.sections.findIndex((s: any) => s.id === block.id)
+      data.sections[blockIndex] = block
+    } catch (err) {
+      console.error(err)
+      continue
     }
-
-    let where: any = {}
-    where.and = []
-    if (filter.type) {
-      const types = filter.type
-      where.and.push({ type: { in: types } })
-    }
-
-    if (filter.ownership) {
-      const ownerships = filter.ownership
-      where.and.push({ ownership: { in: ownerships } })
-    }
-
-    let or: any[] = []
-
-    if (filter.area_1) {
-      const areas = filter.area_1
-      areas.forEach((area: any) => {
-        or.push({ area_1: { equals: area } })
-      })
-    }
-
-    if (filter.area_2) {
-      const areas = filter.area_2
-      areas.forEach((area: any) => {
-        const options = LOCATIONS
-        const parent = options.find((o) => o.children?.find((c) => c.value === area))
-        or = or.filter((a: any) => a.area_1?.equals !== parent?.value)
-        or.push({ area_2: { equals: area } })
-      })
-    }
-
-    if (or.length > 0) where.and.push({ or })
-
-    // if (filter.price_start) where.and.push({ price: { greater_than_equal: filter.price_start } })
-    // if (filter.price_end) where.and.push({ price: { less_than_equal: filter.price_end } })
-    const appContext = resp.props.appContext
-    const currency = appContext.currency
-    const idrToUsd = Number(appContext.exchange_rates.idr.usd)
-    const usdToIdr = Number(appContext.exchange_rates.usd.idr)
-
-    if (filter.price_start) {
-      let priceStartIDR =
-        currency === 'IDR' ? Number(filter.price_start) : Number(filter.price_start) * usdToIdr
-      let priceStartUSD =
-        currency === 'USD' ? Number(filter.price_start) : Number(filter.price_start) * idrToUsd
-      where.and.push({
-        or: [
-          { price: { exists: false } },
-          { currency: { exists: false } },
-          { price: { equals: 0 } },
-          {
-            and: [
-              { price: { greater_than_equal: priceStartIDR } },
-              { currency: { equals: 'IDR' } },
-            ],
-          },
-          {
-            and: [
-              { price: { greater_than_equal: priceStartUSD } },
-              { currency: { equals: 'USD' } },
-            ],
-          },
-        ],
-      })
-    }
-
-    if (filter.price_end && Number(filter.price_end) !== MAX_PRICES[currency.toLowerCase()]) {
-      let priceEndIDR =
-        currency === 'IDR' ? Number(filter.price_end) : Number(filter.price_end) * usdToIdr
-      let priceEndUSD =
-        currency === 'USD' ? Number(filter.price_end) : Number(filter.price_end) * idrToUsd
-      where.and.push({
-        or: [
-          { price: { exists: false } },
-          { currency: { exists: false } },
-          { price: { equals: 0 } },
-          {
-            and: [{ price: { less_than_equal: priceEndIDR } }, { currency: { equals: 'IDR' } }],
-          },
-          {
-            and: [{ price: { less_than_equal: priceEndUSD } }, { currency: { equals: 'USD' } }],
-          },
-        ],
-      })
-    }
-
-    const searchResult = await payload.find({
-      collection: 'properties', // required
-      ...(where.and.length > 0 ? { where: where.and.length === 1 ? where.and[0] : where } : {}),
-      // depth: 2,
-      locale: (ctx.locale || '') as 'en' | 'id' | 'fr' | 'all' | undefined,
-      fallbackLocale: 'en',
-      sort: filter.sort || 'price',
-      // user: dummyUser,
-      // overrideAccess: false,
-      // showHiddenFields: true,
-    })
-
-    block.docs = searchResult.docs
-    block.totalDocs = searchResult.totalDocs
-    block.filter = filter
-    const blockIndex = data.sections.findIndex((s: any) => s.id === block.id)
-    data.sections[blockIndex] = block
   }
 }

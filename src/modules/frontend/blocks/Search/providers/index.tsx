@@ -5,6 +5,7 @@ import { useRouter } from 'next/router'
 import { DEFAULT_CURRENCY, MAX_PRICES, MIN_PRICE } from '@/modules/options'
 import { search } from './search.service'
 import debounce from 'lodash.debounce'
+import { count } from './count.service'
 
 export interface IContext {
   isReady?: boolean
@@ -64,7 +65,7 @@ const context: IContext = {
 const Context = createContext(context)
 
 const useController = (_context: IContext) => {
-  const { push, asPath } = useRouter()
+  const { asPath } = useRouter()
 
   const [isReady, setIsReady] = useState(_context.isReady)
   const [isLoading, setIsLoading] = useState(_context.isLoading)
@@ -76,7 +77,6 @@ const useController = (_context: IContext) => {
   const [isAutoSearch, setIsAutoSearch] = useState(true)
 
   const [page, setPage] = useState(0)
-  const [isLastPage, setIsLastPage] = useState(false)
   const [isSearching, setIsSearching] = useState(false)
 
   const searchParams = useMemo(() => new URLSearchParams(asPath.split('?')[1]), [asPath])
@@ -122,6 +122,23 @@ const useController = (_context: IContext) => {
     return JSON.stringify(_lastFilter) !== JSON.stringify(filter)
   }, [filter, lastFilter])
 
+  const isLastPage = useMemo(() => {
+    return docs.length === totalDocs
+  }, [totalDocs, docs])
+
+  const createFetchCount = useCallback(
+    (filter: any) =>
+      debounce(async () => {
+        const res = await count({
+          ...filter,
+          idr_usd: _context.exchange_rates.idr.usd,
+          usd_idr: _context.exchange_rates.usd.idr,
+        })
+        setTotalDocs(res.totalDocs)
+      }, 500),
+    [_context.exchange_rates],
+  )
+
   const createFetchList = useCallback(
     (filter: any, page: number) =>
       debounce(async () => {
@@ -136,10 +153,8 @@ const useController = (_context: IContext) => {
         if (res?.docs) {
           setDocs((arr) => {
             const currDocs = page > 1 ? [...arr, ...res.docs] : res.docs
-            if (currDocs.length === res.totalDocs) setIsLastPage(true)
             return currDocs
           })
-          setTotalDocs(res.totalDocs)
         }
         setIsLoading(false)
         setIsFirstLoad(false)
@@ -172,20 +187,24 @@ const useController = (_context: IContext) => {
     if (!isReady) return
     if (!isFirstLoad) return
 
+    let fetchCount: any
     let fetchList: any
+
     _setFilter((v: any) => {
       let currFilter = { ...v, ...qsFilter }
-
+      fetchCount = createFetchCount(currFilter)
       fetchList = createFetchList(currFilter, 1)
+      fetchCount()
       fetchList()
 
       return currFilter
     })
 
     return () => {
+      if (fetchCount) fetchCount.cancel()
       if (fetchList) fetchList.cancel()
     }
-  }, [isReady, isFirstLoad, qsFilter, createFetchList])
+  }, [isReady, isFirstLoad, qsFilter, createFetchCount, createFetchList])
 
   useEffect(() => {
     if (qsFilter.currency) _context.setCurrency(qsFilter.currency)
@@ -213,10 +232,12 @@ const useController = (_context: IContext) => {
   }, [_context.currency, _context.exchange_rates])
 
   useEffect(() => {
+    console.log(isAutoSearch, isDirty)
     if (!isAutoSearch) return
     if (!isDirty) return
 
-    setIsLastPage(false)
+    console.log('KONTOL')
+
     setPage(1)
     setIsSearching(true)
   }, [isDirty, isAutoSearch])
@@ -249,28 +270,32 @@ const useController = (_context: IContext) => {
 
     // setIsSearching(false)
 
-    push(
-      {
-        pathname: window.location.pathname,
-        search: qs ? qs : '',
-      },
-      undefined,
-      { shallow: true, scroll: false },
-    )
+    // push(
+    //   {
+    //     pathname: window.location.pathname,
+    //     search: qs ? qs : '',
+    //   },
+    //   undefined,
+    //   { shallow: true, scroll: false },
+    // )
+
+    window.history.pushState({}, '', qs ? qs : '')
   }, [isAutoSearch, isDirty, isFirstLoad, isSearching, page, filter])
 
   useEffect(() => {
     if (!isSearching) return
-    if (page === 1) return
-
+    // if (page === 1) return
+    const fetchCount = createFetchCount(filter)
     const fetchList = createFetchList(filter, page)
+    fetchCount()
     fetchList()
 
     return () => {
+      fetchCount.cancel()
       fetchList.cancel()
       setIsSearching(false)
     }
-  }, [isSearching, page, filter, createFetchList])
+  }, [isSearching, page, filter, createFetchCount, createFetchList])
 
   return {
     ..._context,

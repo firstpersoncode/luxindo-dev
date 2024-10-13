@@ -28,7 +28,7 @@ const PropertyCard: React.FC<any> = ({
   }, [price, currency, _currency, exchange_rates])
 
   const infos = useMemo(() => {
-    if (!plans?.length) return spaces
+    if (!plans?.length) return spaces || []
 
     const landSize = spaces?.find((space: any) => space.title === 'Land Size')
     if (landSize) plans = [landSize, ...plans]

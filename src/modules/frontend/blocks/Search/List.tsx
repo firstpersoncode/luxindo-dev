@@ -5,7 +5,6 @@ import Box from '@mui/material/Box'
 import { useContextProvider } from './providers'
 import Link from 'next/link'
 import PropertyCard from '@/modules/frontend/_components/Card'
-import Collapse from '@mui/material/Collapse'
 import CircularProgress from '@mui/material/CircularProgress'
 
 const PropertyList: React.FC = () => {
@@ -33,28 +32,24 @@ const PropertyList: React.FC = () => {
 
   return (
     <Box my="32px">
-      <Collapse
-        in={!isFirstLoad}
-        {...(!isFirstLoad ? { timeout: 1000 } : {})}
-        collapsedSize={0}
-        orientation="vertical"
-        sx={{ overflow: 'hidden' }}
+      <Box
+        display="grid"
+        gridAutoRows={{ xs: '0fr', lg: '1fr' }}
+        gridTemplateColumns={{ xs: '1fr', lg: '1fr 1fr' }}
+        gap="18px"
+        sx={{
+          opacity: isFirstLoad ? 0.5 : 1,
+          transition: 'all .3s',
+        }}
       >
-        <Box
-          display="grid"
-          gridAutoRows={{ xs: '0fr', lg: '1fr' }}
-          gridTemplateColumns={{ xs: '1fr', lg: '1fr 1fr' }}
-          gap="18px"
-        >
-          {docs.map((property: any, index: number) => (
-            <Box key={index} sx={{ '& .link': { display: 'grid', height: '100%' } }}>
-              <Link className="link" href={`/${property.slug}`} locale={locale}>
-                <PropertyCard key={index} {...property} />
-              </Link>
-            </Box>
-          ))}
-        </Box>
-      </Collapse>
+        {docs.map((property: any, index: number) => (
+          <Box key={index} sx={{ '& .link': { display: 'grid', height: '100%' } }}>
+            <Link className="link" href={`/${property.slug}`} locale={locale}>
+              <PropertyCard key={index} {...property} />
+            </Link>
+          </Box>
+        ))}
+      </Box>
 
       {!isFirstLoad && (
         <Stack id="NextPage" minHeight="80px" py="32px" mb="32px" gap="18px" alignItems="center">

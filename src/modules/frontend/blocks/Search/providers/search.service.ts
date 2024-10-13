@@ -25,6 +25,6 @@ export const search = async (params: any): Promise<any> => {
     return res.data
   } catch (err) {
     console.error(err)
-    return []
+    return { docs: [] }
   }
 }
