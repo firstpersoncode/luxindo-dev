@@ -55,12 +55,12 @@ export const search = async (req: NextRequest) => {
 
     if (query.type) {
       const types = query.type.split('|')
-      propertiesQuery = propertiesQuery.in('type', types)
+      propertiesQuery.in('type', types)
     }
 
     if (query.ownership) {
       const ownerships = query.ownership.split('|')
-      propertiesQuery = propertiesQuery.in('ownership', ownerships)
+      propertiesQuery.in('ownership', ownerships)
     }
 
     if (query.area_1 || query.area_2) {
@@ -74,20 +74,29 @@ export const search = async (req: NextRequest) => {
 
       if (query.area_2) {
         const areas = query.area_2.split('|')
-        areas.forEach((area) => {
-          const options = LOCATIONS
-          const parent = options.find((o) => o.children?.find((c) => c.value === area))
-          mainAreas = mainAreas.filter((a: any) => a !== parent?.value)
-          subAreas.push(area)
-        })
+        subAreas = areas
       }
 
-      if (mainAreas.length > 0) {
-        propertiesQuery = propertiesQuery.in('area_1', mainAreas)
+      if (mainAreas.length > 0 && !subAreas.length) {
+        propertiesQuery.in('area_1', mainAreas)
       }
 
       if (subAreas.length > 0) {
-        propertiesQuery = propertiesQuery.in('area_2', subAreas)
+        const selectedParents = LOCATIONS.filter((o) =>
+          o.children?.find((c) => subAreas.includes(c.value)),
+        )
+        selectedParents.forEach((parent) => {
+          if (parent.children) {
+            const selectedChildren = parent.children.filter((c) => subAreas.includes(c.value))
+            if (selectedChildren.length !== parent.children.length)
+              mainAreas = mainAreas.filter((a: any) => a !== parent.value)
+            else subAreas = subAreas.filter((a: any) => !parent.children.includes(a))
+          }
+        })
+
+        if (subAreas.length > 0)
+          propertiesQuery.or(`area_1.in.(${mainAreas.join(',')}),area_2.in.(${subAreas.join(',')})`)
+        else propertiesQuery.in('area_1', mainAreas)
       }
     }
 
@@ -102,8 +111,8 @@ export const search = async (req: NextRequest) => {
         let priceStartUSD =
           currency === 'USD' ? Number(query.price_start) : Number(query.price_start) * idrToUsd
 
-        propertiesQuery = propertiesQuery.or(
-          `price.eq.0,and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
+        propertiesQuery.or(
+          `and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
         )
       }
 
@@ -112,28 +121,29 @@ export const search = async (req: NextRequest) => {
           currency === 'IDR' ? Number(query.price_end) : Number(query.price_end) * usdToIdr
         let priceEndUSD =
           currency === 'USD' ? Number(query.price_end) : Number(query.price_end) * idrToUsd
-        propertiesQuery = propertiesQuery.or(
-          `price.eq.0,and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
+        propertiesQuery.or(
+          `and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
         )
       }
     }
 
     if (query.agent_id) {
-      propertiesQuery = propertiesQuery.eq('agent_id', Number(query.agent_id))
+      propertiesQuery.eq('agent_id', Number(query.agent_id))
     }
 
     if (query.sort) {
       const camelCaseToDashCase = query.sort.replace(/([A-Z])/g, (g) => `_${g[0].toLowerCase()}`)
       const isDesc = camelCaseToDashCase.startsWith('-')
       const sort = isDesc ? camelCaseToDashCase.slice(1) : camelCaseToDashCase
-      propertiesQuery = propertiesQuery.order(sort, {
+      propertiesQuery.order(sort, {
         ascending: !isDesc,
       })
     }
 
-    const limit = 9
-    const rangeFrom = (Number(query.page ?? 1) - 1) * limit
-    const rangeTo = rangeFrom + limit
+    const page = Number(query.page ?? 0)
+    const limit = 10
+    const rangeFrom = page * limit
+    const rangeTo = rangeFrom + limit - 1
 
     let { data: properties, error: _error } = await propertiesQuery.range(rangeFrom, rangeTo)
 

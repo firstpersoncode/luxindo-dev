@@ -62,13 +62,13 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
       }
 
       if (filter.type) {
-        propertiesQueryCount = propertiesQueryCount.in('type', filter.type)
-        propertiesQuery = propertiesQuery.in('type', filter.type)
+        propertiesQueryCount.in('type', filter.type)
+        propertiesQuery.in('type', filter.type)
       }
 
       if (filter.ownership) {
-        propertiesQueryCount = propertiesQueryCount.in('ownership', filter.ownership)
-        propertiesQuery = propertiesQuery.in('ownership', filter.ownership)
+        propertiesQueryCount.in('ownership', filter.ownership)
+        propertiesQuery.in('ownership', filter.ownership)
       }
 
       if (filter.area_1 || filter.area_2) {
@@ -80,23 +80,51 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
         }
 
         if (filter.area_2) {
-          const areas = filter.area_2
-          areas.forEach((area: string) => {
-            const options = LOCATIONS
-            const parent = options.find((o) => o.children?.find((c) => c.value === area))
-            mainAreas = mainAreas.filter((a: any) => a !== parent?.value)
-            subAreas.push(area)
-          })
+          subAreas = filter.area_2
         }
 
-        if (mainAreas.length > 0) {
-          propertiesQueryCount = propertiesQueryCount.in('area_1', mainAreas)
-          propertiesQuery = propertiesQuery.in('area_1', mainAreas)
+        if (mainAreas.length > 0 && !subAreas.length) {
+          propertiesQueryCount.in('area_1', mainAreas)
+          propertiesQuery.in('area_1', mainAreas)
         }
 
         if (subAreas.length > 0) {
-          propertiesQueryCount = propertiesQueryCount.in('area_2', subAreas)
-          propertiesQuery = propertiesQuery.in('area_2', subAreas)
+          propertiesQueryCount.or(
+            `area_1.in.(${mainAreas.join(',')}),area_2.in.(${subAreas.join(',')})`,
+          )
+
+          propertiesQuery.or(`area_1.in.(${mainAreas.join(',')}),area_2.in.(${subAreas.join(',')})`)
+        }
+
+        if (mainAreas.length > 0 && !subAreas.length) {
+          propertiesQueryCount.in('area_1', mainAreas)
+          propertiesQuery.in('area_1', mainAreas)
+        }
+
+        if (subAreas.length > 0) {
+          const selectedParents = LOCATIONS.filter((o) =>
+            o.children?.find((c) => subAreas.includes(c.value)),
+          )
+          selectedParents.forEach((parent) => {
+            if (parent.children) {
+              const selectedChildren = parent.children.filter((c) => subAreas.includes(c.value))
+              if (selectedChildren.length !== parent.children.length)
+                mainAreas = mainAreas.filter((a: any) => a !== parent.value)
+              else subAreas = subAreas.filter((a: any) => !parent.children.includes(a))
+            }
+          })
+
+          if (subAreas.length > 0) {
+            propertiesQueryCount.or(
+              `area_1.in.(${mainAreas.join(',')}),area_2.in.(${subAreas.join(',')})`,
+            )
+            propertiesQuery.or(
+              `area_1.in.(${mainAreas.join(',')}),area_2.in.(${subAreas.join(',')})`,
+            )
+          } else {
+            propertiesQueryCount.in('area_1', mainAreas)
+            propertiesQuery.in('area_1', mainAreas)
+          }
         }
       }
 
@@ -112,11 +140,11 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
           let priceStartUSD =
             currency === 'USD' ? Number(filter.price_start) : Number(filter.price_start) * idrToUsd
 
-          propertiesQueryCount = propertiesQueryCount.or(
-            `price.eq.0,and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
+          propertiesQueryCount.or(
+            `and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
           )
-          propertiesQuery = propertiesQuery.or(
-            `price.eq.0,and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
+          propertiesQuery.or(
+            `and(price.gte.${priceStartIDR},currency.eq.IDR),and(price.gte.${priceStartUSD},currency.eq.USD)`,
           )
         }
 
@@ -126,11 +154,11 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
           let priceEndUSD =
             currency === 'USD' ? Number(filter.price_end) : Number(filter.price_end) * idrToUsd
 
-          propertiesQueryCount = propertiesQueryCount.or(
-            `price.eq.0,and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
+          propertiesQueryCount.or(
+            `and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
           )
-          propertiesQuery = propertiesQuery.or(
-            `price.eq.0,and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
+          propertiesQuery.or(
+            `and(price.lte.${priceEndIDR},currency.eq.IDR),and(price.lte.${priceEndUSD},currency.eq.USD)`,
           )
         }
       }
@@ -144,7 +172,7 @@ export const getProps = async (resp: any, ctx: GetStaticPropsContext, data: any,
         )
         const isDesc = camelCaseToDashCase.startsWith('-')
         const sort = isDesc ? camelCaseToDashCase.slice(1) : camelCaseToDashCase
-        propertiesQuery = propertiesQuery.order(sort, {
+        propertiesQuery.order(sort, {
           ascending: !isDesc,
         })
       }

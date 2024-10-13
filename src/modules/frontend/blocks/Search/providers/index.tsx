@@ -65,7 +65,7 @@ const context: IContext = {
 const Context = createContext(context)
 
 const useController = (_context: IContext) => {
-  const { asPath } = useRouter()
+  const { push, asPath } = useRouter()
 
   const [isReady, setIsReady] = useState(_context.isReady)
   const [isLoading, setIsLoading] = useState(_context.isLoading)
@@ -152,7 +152,7 @@ const useController = (_context: IContext) => {
         })
         if (res?.docs) {
           setDocs((arr) => {
-            const currDocs = page > 1 ? [...arr, ...res.docs] : res.docs
+            const currDocs = page > 0 ? [...arr, ...res.docs] : res.docs
             return currDocs
           })
         }
@@ -193,7 +193,7 @@ const useController = (_context: IContext) => {
     _setFilter((v: any) => {
       let currFilter = { ...v, ...qsFilter }
       fetchCount = createFetchCount(currFilter)
-      fetchList = createFetchList(currFilter, 1)
+      fetchList = createFetchList(currFilter, 0)
       fetchCount()
       fetchList()
 
@@ -232,13 +232,10 @@ const useController = (_context: IContext) => {
   }, [_context.currency, _context.exchange_rates])
 
   useEffect(() => {
-    console.log(isAutoSearch, isDirty)
     if (!isAutoSearch) return
     if (!isDirty) return
 
-    console.log('KONTOL')
-
-    setPage(1)
+    setPage(0)
     setIsSearching(true)
   }, [isDirty, isAutoSearch])
 
@@ -270,17 +267,17 @@ const useController = (_context: IContext) => {
 
     // setIsSearching(false)
 
-    // push(
-    //   {
-    //     pathname: window.location.pathname,
-    //     search: qs ? qs : '',
-    //   },
-    //   undefined,
-    //   { shallow: true, scroll: false },
-    // )
+    push(
+      {
+        pathname: window.location.pathname,
+        search: qs ? qs : '',
+      },
+      undefined,
+      { shallow: true, scroll: false, unstable_skipClientCache: false },
+    )
 
-    window.history.pushState({}, '', qs ? qs : '')
-  }, [isAutoSearch, isDirty, isFirstLoad, isSearching, page, filter])
+    // window.history.pushState(null, '', qs ? qs : '')
+  }, [isAutoSearch, isDirty, isFirstLoad, isSearching, page, filter, push])
 
   useEffect(() => {
     if (!isSearching) return
