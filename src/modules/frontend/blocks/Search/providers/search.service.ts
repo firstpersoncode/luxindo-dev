@@ -1,4 +1,4 @@
-import axios from 'axios'
+// import axios from 'axios'
 
 export const search = async (params: any): Promise<any> => {
   try {
@@ -21,8 +21,11 @@ export const search = async (params: any): Promise<any> => {
         .join('&')
 
     // const res = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_APP_URL}/api/modules/search${qs}`)
-    const res = await axios.get(`/api/modules/search${qs}`)
-    return res.data
+    // const res = await axios.get(`/api/modules/search${qs}`)
+    // return res.data
+    const res = await fetch(`/api/modules/search${qs}`, { next: { revalidate: 3600 } })
+    const data = await res.json()
+    return data
   } catch (err) {
     console.error(err)
     return { docs: [] }

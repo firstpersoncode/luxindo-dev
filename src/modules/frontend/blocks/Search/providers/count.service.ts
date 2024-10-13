@@ -1,4 +1,4 @@
-import axios from 'axios'
+// import axios from 'axios'
 
 export const count = async (params: any): Promise<any> => {
   try {
@@ -21,8 +21,11 @@ export const count = async (params: any): Promise<any> => {
         .join('&')
 
     // const res = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_APP_URL}/api/modules/count${qs}`)
-    const res = await axios.get(`/api/modules/count${qs}`)
-    return res.data
+    // const res = await axios.get(`/api/modules/count${qs}`)
+    // return res.data
+    const res = await fetch(`/api/modules/count${qs}`, { next: { revalidate: 3600 } })
+    const data = await res.json()
+    return data
   } catch (err) {
     console.error(err)
     return { totalDocs: 0 }
