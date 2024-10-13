@@ -53,6 +53,7 @@ const useController = (_context: IContext) => {
     setTimeout(() => {
       setIsLoading(false)
     }, 1000)
+    window.history.scrollRestoration = "manual";
   }, [])
 
   useEffect(() => {

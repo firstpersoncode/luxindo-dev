@@ -33,6 +33,7 @@ const PropertyList: React.FC = () => {
   return (
     <Box my="32px">
       <Box
+        id="search-results"
         display="grid"
         gridAutoRows={{ xs: '0fr', lg: '1fr' }}
         gridTemplateColumns={{ xs: '1fr', lg: '1fr 1fr' }}

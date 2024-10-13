@@ -187,6 +187,11 @@ const useController = (_context: IContext) => {
     if (!isReady) return
     if (!isFirstLoad) return
 
+    const searchResults = document.getElementById('search-results')
+    if (searchResults) {
+      window.scrollTo({ top: searchResults.offsetTop, behavior: 'smooth' })
+    }
+
     let fetchCount: any
     let fetchList: any
 
